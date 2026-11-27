@@ -5151,11 +5151,12 @@ section[id]:not(#hero) {
 </section>
 
 <!-- ─── WHY US ─── -->
-<section id="why" class="section">
+<section id="why" class="section" aria-label="Nosotros">
   <style>
     #why {
       padding-block: clamp(32px, 6svh, 72px);
       background: #fff;
+      overflow: clip;
     }
 
     #why .why-section-shell {
@@ -5177,6 +5178,42 @@ section[id]:not(#hero) {
       grid-area: photo;
       position: relative;
     }
+
+    #why .why-photo-motion {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      isolation: isolate;
+      container-type: inline-size;
+    }
+
+    #why.why-awaiting .why-photo-motion {
+      visibility: hidden;
+    }
+
+    #why.why-entering .why-photo-motion { z-index: 3; }
+
+    #why.why-awaiting [data-why-reveal],
+    #why.why-entering [data-why-reveal] {
+      opacity: 0;
+    }
+
+    #why .why-photo-title {
+      position: absolute;
+      inset: 0;
+      display: none;
+      place-items: center;
+      color: #fff;
+      background: radial-gradient(ellipse at center, rgba(7,22,41,.55), rgba(7,22,41,.2));
+      font-family: 'Century Gothic', 'DM Sans', sans-serif;
+      font-size: clamp(1.85rem, 14cqw, 4.65rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -.055em;
+      text-shadow: 0 3px 20px rgba(7,22,41,.38);
+    }
+
+    #why.why-entering .why-photo-title { display: grid; }
 
     #why .why-photo img {
       position: absolute;
@@ -5267,19 +5304,18 @@ section[id]:not(#hero) {
     @media (max-width: 768px) {
       #why .why-section-shell {
         grid-template-columns: minmax(0, 1fr);
-        grid-template-areas: "intro" "photo" "purpose";
+        grid-template-areas: "photo" "intro" "purpose";
       }
 
-      #why .why-photo { width: min(100%, 280px); }
-      #why .why-photo img { position: static; height: auto; }
+      #why .why-photo { width: min(100%, 280px); aspect-ratio: 777 / 1200; }
       #why .why-purpose-grid { grid-template-columns: 1fr; }
     }
   </style>
 
   <div class="container">
     <div class="why-section-shell">
-      <div class="why-intro fade-up visible">
-        <div class="why-intro-copy">
+      <div class="why-intro">
+        <div class="why-intro-copy" data-why-reveal>
           <span class="label">Una mirada integral</span>
           <h2>
             <span>Experiencia<br> que <strong>resuelve.</strong></span>
@@ -5287,10 +5323,10 @@ section[id]:not(#hero) {
           </h2>
         </div>
         <div class="why-intro-details">
-          <div class="why-team-copy">
+          <div class="why-team-copy" data-why-reveal>
             <p>Nuestro equipo de arquitectos e ingenieros diseña y construye piscinas y fuentes con atención directa. Contamos con formación en Operación de Piscinas, <strong>constancia DC-3</strong> y el estándar de competencia. Trabajamos conforme a la normativa aplicable, los criterios técnicos y los estándares de seguridad.</p>
           </div>
-          <div class="why-intro-metrics">
+          <div class="why-intro-metrics" data-why-reveal>
             <div class="why-metric">
               <strong>25+</strong>
               <span>Años de experiencia especializada en piscinas y fuentes</span>
@@ -5304,10 +5340,13 @@ section[id]:not(#hero) {
       </div>
 
       <div class="why-photo">
-        <img src="assets/images/equipo-calidad-21-en-obra.webp" alt="Integrante del equipo aplicando un recubrimiento en obra" width="777" height="1200" loading="lazy" decoding="async">
+        <div class="why-photo-motion">
+          <img src="assets/images/equipo-calidad-21-en-obra.webp" alt="Integrante del equipo aplicando un recubrimiento en obra" width="777" height="1200" loading="lazy" decoding="async">
+          <span class="why-photo-title" aria-hidden="true">NOSOTROS</span>
+        </div>
       </div>
 
-      <div class="why-purpose fade-up visible">
+      <div class="why-purpose" data-why-reveal>
         <div class="why-purpose-grid">
           <div class="why-purpose-block">
             <h3>Misión</h3>
@@ -5628,6 +5667,112 @@ const mobileClose = document.getElementById('mobileClose');
 ham.addEventListener('click', () => mobileNav.classList.add('open'));
 mobileClose.addEventListener('click', () => mobileNav.classList.remove('open'));
 function closeMobile() { mobileNav.classList.remove('open'); }
+
+(function initAboutEntrance() {
+  const section = document.querySelector('#why');
+  if (!section || !window.IntersectionObserver || !Element.prototype.animate) return;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (reducedMotion.matches) return;
+
+  const photo = section.querySelector('.why-photo');
+  const motion = photo.querySelector('.why-photo-motion');
+  const image = motion.querySelector('img');
+  const title = motion.querySelector('.why-photo-title');
+  const shell = section.querySelector('.why-section-shell');
+  const copy = [...section.querySelectorAll('[data-why-reveal]')];
+  const navbar = document.querySelector('#navbar');
+  let inView = false;
+  let started = false;
+  let settled = false;
+  let animations = [];
+
+  const entry = new IntersectionObserver(function ([record]) {
+    inView = record.isIntersecting;
+    if (inView) begin();
+  }, { rootMargin: '0px 0px -31% 0px' });
+  const loader = new MutationObserver(function () {
+    if (document.body.classList.contains('preloading')) return;
+    loader.disconnect();
+    if (inView) begin();
+  });
+
+  function finish() {
+    if (settled) return;
+    settled = true;
+    entry.disconnect();
+    loader.disconnect();
+    section.classList.remove('why-awaiting', 'why-entering');
+    animations.forEach(animation => animation.cancel());
+    window.removeEventListener('resize', finish);
+    reducedMotion.removeEventListener('change', finish);
+  }
+
+  async function begin() {
+    if (started || settled || document.body.classList.contains('preloading')) return;
+    started = true;
+    entry.disconnect();
+    window.addEventListener('resize', finish, { once: true });
+
+    // Wait briefly for the full-resolution image before showing its entrance.
+    if (!image.complete || !image.naturalWidth) {
+      const ready = await Promise.race([
+        image.decode().then(() => true, () => false),
+        new Promise(resolve => window.setTimeout(() => resolve(false), 1500))
+      ]);
+      if (!ready) return finish();
+    }
+    if (settled) return;
+
+    const sectionBox = section.getBoundingClientRect();
+    const photoBox = photo.getBoundingClientRect();
+    const navHeight = navbar ? navbar.getBoundingClientRect().height : 0;
+    const available = Math.min(sectionBox.height, window.innerHeight - navHeight);
+    const square = Math.round(Math.min(360, sectionBox.width - 44, available * .66));
+    if (square < 140 || photoBox.width === 0 || photoBox.height === 0) return finish();
+
+    const initial = {
+      left: ((sectionBox.width - square) / 2 + sectionBox.left - photoBox.left) + 'px',
+      top: ((available - square) / 2 + sectionBox.top - photoBox.top) + 'px',
+      width: square + 'px',
+      height: square + 'px'
+    };
+    const final = { left: '0px', top: '0px', width: photoBox.width + 'px', height: photoBox.height + 'px' };
+    const glide = { duration: 1420, fill: 'both', easing: 'linear' };
+
+    section.classList.replace('why-awaiting', 'why-entering');
+    animations = [
+      motion.animate([
+        initial,
+        { ...initial, offset: .27, easing: 'cubic-bezier(.62,.03,.21,1)' },
+        final
+      ], glide),
+      image.animate([
+        { transform: 'scale(1.075)', objectPosition: '64% 58%' },
+        { transform: 'scale(1.075)', objectPosition: '64% 58%', offset: .27, easing: 'ease-out' },
+        { transform: 'scale(1)', objectPosition: '64% 50%' }
+      ], glide),
+      title.animate([
+        { opacity: 1 },
+        { opacity: 1, offset: .24 },
+        { opacity: 0, offset: .62 },
+        { opacity: 0 }
+      ], glide),
+      ...copy.map((element, index) => element.animate([
+        { opacity: 0, transform: 'translateY(15px)' },
+        { opacity: 1, transform: 'translateY(0)' }
+      ], { delay: 720 + index * 135, duration: 465, fill: 'both', easing: 'ease-out' }))
+    ];
+
+    await Promise.allSettled(animations.map(animation => animation.finished));
+    finish();
+  }
+
+  section.classList.add('why-awaiting');
+  reducedMotion.addEventListener('change', finish);
+  loader.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  entry.observe(shell);
+})();
 
 (function initServiceScenes() {
   const section = document.querySelector('#services');
