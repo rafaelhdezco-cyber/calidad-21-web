@@ -5035,7 +5035,7 @@ section[id]:not(#hero) {
   <style>
     #why {
       padding-block: clamp(32px, 6svh, 72px);
-      background: linear-gradient(180deg, #f0f7fc, #fbfdff);
+      background: #fff;
     }
 
     #why .why-section-shell {
@@ -5045,15 +5045,25 @@ section[id]:not(#hero) {
 
     #why .why-intro {
       display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-      gap: clamp(24px, 5vw, 72px);
+      grid-template-columns: minmax(0, 0.56fr) minmax(0, 1.05fr) minmax(0, 1.1fr);
+      grid-template-areas: "photo heading details";
+      gap: clamp(20px, 2.6vw, 38px);
       align-items: center;
+    }
+
+    #why .why-intro-copy { grid-area: heading; }
+    #why .why-intro-details { grid-area: details; }
+    #why .why-intro-photo {
+      display: block;
+      grid-area: photo;
+      width: 100%;
+      height: auto;
+      border-radius: 0;
     }
 
     #why .why-intro-copy h2 {
       display: grid;
       gap: clamp(12px, 2vw, 24px);
-      margin-bottom: 18px;
       color: var(--royal-dark);
       font-family: 'Century Gothic', 'DM Sans', sans-serif;
       font-weight: 400;
@@ -5064,7 +5074,6 @@ section[id]:not(#hero) {
 
     #why .why-intro-copy h2 strong { font-weight: 700; }
 
-    #why .why-intro-copy p { max-width: 44ch; }
     #why .why-intro-details, #why .why-team-copy { display: grid; gap: 12px; }
     #why .why-team-copy strong { color: var(--royal-dark); }
 
@@ -5127,9 +5136,25 @@ section[id]:not(#hero) {
       #why .why-purpose { padding-top: 14px; }
     }
 
+    @media (max-width: 960px) {
+      #why .why-intro {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+        grid-template-areas: "photo heading" "photo details";
+        align-items: start;
+      }
+    }
+
     @media (max-width: 768px) {
-      #why .why-intro,
       #why .why-purpose-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      #why .why-intro {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "heading" "details" "photo";
+      }
+
+      #why .why-intro-photo { width: min(100%, 280px); }
     }
   </style>
 
@@ -5160,6 +5185,7 @@ section[id]:not(#hero) {
             </div>
           </div>
         </div>
+        <img class="why-intro-photo" src="assets/images/equipo-calidad-21-en-obra.webp" alt="Integrante del equipo aplicando un recubrimiento en obra" width="777" height="1200" loading="lazy" decoding="async">
       </div>
 
       <div class="why-purpose fade-up visible">
