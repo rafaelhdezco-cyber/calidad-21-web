@@ -5080,12 +5080,35 @@ section[id]:not(#hero) {
       display: grid;
       grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
       gap: 28px;
-      align-items: end;
+      align-items: start;
     }
 
     #why .why-intro-copy h2 {
+      display: grid;
+      gap: clamp(12px, 2vw, 24px);
+      margin-bottom: 20px;
       color: var(--royal-dark);
-      margin-bottom: 14px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(1.85rem, 3.8vw, 3.55rem);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+    }
+
+    #why .why-intro-details {
+      display: grid;
+      gap: 16px;
+      align-self: center;
+      min-width: 0;
+    }
+
+    #why .why-team-copy {
+      display: grid;
+      gap: 10px;
+      color: var(--text-mid);
+    }
+
+    #why .why-team-copy strong {
+      color: var(--royal-dark);
     }
 
     #why .why-intro-copy p {
@@ -5317,26 +5340,27 @@ section[id]:not(#hero) {
     <div class="why-section-shell">
       <div class="why-intro-card fade-up visible">
         <div class="why-intro-copy">
-          <span class="label">Acerca de Nosotros</span>
-          <h2>Diseñamos confianza alrededor del agua.</h2>
-          <p>Con más de 25 años de experiencia, en Calidad 21 desarrollamos piscinas y fuentes con un enfoque técnico, cercano y personalizado. Esa trayectoria se traduce en procesos claros y resultados confiables, con atención directa en cada proyecto.</p>
+          <span class="label">Una mirada integral</span>
+          <h2>
+            <span>Experiencia<br> que <strong>resuelve.</strong></span>
+            <span>Seguridad<br> en <strong>cada etapa.</strong></span>
+          </h2>
+          <p>En Calidad 21 diseñamos y construimos piscinas y fuentes con atención directa en cada proyecto.</p>
         </div>
-        <div class="why-intro-metrics">
-          <div class="why-metric">
-            <strong>25+</strong>
-            <span>Años de experiencia especializada en piscinas y fuentes</span>
+        <div class="why-intro-details">
+          <div class="why-team-copy">
+            <p>Arquitectos e ingenieros integran nuestro equipo. Contamos con formación en Operación de Piscinas y con <strong>constancia DC-3</strong>.</p>
+            <p>Nos apegamos a la normativa aplicable, los criterios técnicos y las indicaciones del fabricante.</p>
           </div>
-          <div class="why-metric">
-            <strong>100+</strong>
-            <span>Proyectos ejecutados con seguimiento y atención personalizada</span>
-          </div>
-          <div class="why-metric">
-            <strong>Premium</strong>
-            <span>Enfoque en detalle, ejecución y estética de alto nivel</span>
-          </div>
-          <div class="why-metric">
-            <strong>Certeza</strong>
-            <span>Procesos claros, profesionalismo y seguridad en cada etapa</span>
+          <div class="why-intro-metrics">
+            <div class="why-metric">
+              <strong>25+</strong>
+              <span>Años de experiencia especializada en piscinas y fuentes</span>
+            </div>
+            <div class="why-metric">
+              <strong>100+</strong>
+              <span>Proyectos ejecutados con seguimiento y atención personalizada</span>
+            </div>
           </div>
         </div>
       </div>
