@@ -4124,190 +4124,326 @@ section[id]:not(#hero) {
 
 <!-- ─── PROBLEM / SOLUTION ─── -->
 <!-- ─── SERVICES ─── -->
-<section id="services" class="section">
-  <div class="container">
-    <div class="section-header fade-up visible">
-      <span class="label">Nuestros servicios</span>
-      <h2>Todo para tu piscina,<br> jacuzzi y fuente</h2>
-      <p>Qu&iacute;micos, equipos, accesorios, remodelaci&oacute;n y servicio t&eacute;cnico especializado, todo en un solo lugar.</p>
-    </div>
-    <div class="services-gallery">
-      <div class="services-scroll-container" id="servicesScroll">
-        <div class="services-grid">
+<section id="services" class="section" aria-label="Nuestros servicios">
+  <style>
+    #services.section {
+      padding: 0;
+      background: #fff;
+      overflow: hidden;
+    }
+    #services .service-scenes {
+      display: grid;
+      isolation: isolate;
+      overflow: hidden;
+      touch-action: pan-y;
+    }
+    #services .service-scene {
+      grid-area: 1 / 1;
+      position: relative;
+      display: grid;
+      align-items: center;
+      isolation: isolate;
+      visibility: hidden;
+      min-height: clamp(485px, calc(100svh - 158px), 680px);
+      padding-block: clamp(34px, 7svh, 76px);
+      background: #102645;
+      color: #fff;
+    }
+    #services .service-scene.is-current,
+    #services .service-scene.is-entering {
+      visibility: visible;
+    }
+    #services .service-scene.is-entering { z-index: 1; }
+    #services .service-scene > .container { width: 100%; }
+    #services .service-scene-image,
+    #services .service-scene--photo::after {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      width: 100%;
+      height: 100%;
+    }
+    #services .service-scene-image {
+      object-fit: cover;
+      object-position: var(--scene-focus, 60% 50%);
+    }
+    #services .service-scene--photo::after {
+      content: '';
+      background: linear-gradient(90deg, rgba(7,21,43,.93), rgba(7,21,43,.78) 33%, rgba(7,21,43,.16) 72%, rgba(7,21,43,.08));
+    }
+    #services .service-scene--construction { --scene-focus: 60% 55%; }
+    #services .service-scene-copy { max-width: 590px; }
+    #services .service-scene .label {
+      margin-bottom: 10px;
+      color: #a9dcff;
+    }
+    #services .service-scene h2 {
+      margin: 0 0 16px;
+      font-size: clamp(2.25rem, 5vw, 4.6rem);
+      line-height: 1;
+      text-wrap: balance;
+    }
+    #services .service-scene p {
+      color: inherit;
+      font-size: 1rem;
+    }
+    #services .service-scene-list {
+      display: grid;
+      gap: 5px;
+      margin: 16px 0 0;
+      list-style: none;
+    }
+    #services .service-scene-link {
+      display: inline-block;
+      max-width: 100%;
+      padding: 4px 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+    }
+    #services .service-scene-link:hover { text-decoration-thickness: 2px; }
+    #services .service-scene-feature {
+      margin-bottom: 12px;
+      padding: 4px 0 4px 15px;
+      border-left: 2px solid #83cdfd;
+    }
+    #services .service-scene-feature .service-scene-link {
+      color: #bde5ff;
+      font-size: 1.22rem;
+      font-weight: 700;
+    }
+    #services .service-scene-feature p { font-size: .94rem; }
+    #services .service-scene--products {
+      background: #fff;
+      color: #102645;
+      align-content: center;
+      gap: clamp(18px, 4svh, 38px);
+      padding-block: clamp(28px, 4svh, 52px);
+    }
+    #services .service-scene--products .service-scene-copy {
+      margin-inline: auto;
+      max-width: 850px;
+      text-align: center;
+    }
+    #services .service-scene--products .label { color: #235783; }
+    #services .service-scene--products .service-scene-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px 24px;
+      margin-top: 8px;
+    }
+    #services .service-scene-products {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: clamp(10px, 2vw, 30px);
+      width: min(100% - 36px, 1320px);
+      margin-inline: auto;
+    }
+    #services .service-scene-group {
+      display: grid;
+      align-content: end;
+      position: relative;
+      isolation: isolate;
+      min-width: 0;
+    }
+    #services .service-scene-group::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      inset: auto 7% 5px;
+      height: 16%;
+      background: radial-gradient(ellipse, rgba(17,39,62,.23), transparent 68%);
+    }
+    #services .service-scene-group img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      object-fit: contain;
+      object-position: center bottom;
+    }
+    #services .service-scene-group--chemicals,
+    #services .service-scene-group--equipment {
+      display: flex;
+      justify-content: center;
+      align-items: end;
+      flex-wrap: wrap;
+      gap: 6px 2px;
+    }
+    #services .service-scene-group--chemicals img {
+      width: calc(25% - 2px);
+      height: clamp(58px, 12svh, 114px);
+    }
+    #services .service-scene-group--accessories img {
+      height: clamp(94px, 25svh, 205px);
+    }
+    #services .service-scene-controls {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-height: 52px;
+      background: #fff;
+    }
+    #services .service-scene-dot,
+    #services .service-scene-toggle {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      background: transparent;
+      color: #17365b;
+      cursor: pointer;
+    }
+    #services .service-scene-dot::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #69839a;
+      transition: transform .28s ease, background .28s ease;
+    }
+    #services .service-scene-dot[aria-current="true"]::before {
+      transform: scale(1.65);
+      background: #183d64;
+    }
+    #services .service-scene-toggle {
+      position: absolute;
+      right: max(12px, calc((100% - 1152px) / 2));
+      font-size: .96rem;
+    }
+    #services .service-scene-toggle[hidden] { display: none; }
+    #services .service-scene-link:focus-visible,
+    #services .service-scene-controls button:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 3px;
+    }
+    @media (max-width: 650px) {
+      #services .service-scene {
+        min-height: clamp(485px, calc(100svh - 112px), 620px);
+      }
+      #services .service-scene--photo { align-items: end; }
+      #services .service-scene--photo::after {
+        background: linear-gradient(0deg, rgba(7,21,43,.96), rgba(7,21,43,.8) 43%, rgba(7,21,43,.15) 85%);
+      }
+      #services .service-scene-products { gap: 8px; width: calc(100% - 24px); }
+      #services .service-scene-group--chemicals img { width: calc(33.333% - 2px); height: clamp(40px, 9svh, 65px); }
+      #services .service-scene-group--accessories img { height: clamp(75px, 16svh, 114px); }
+      #services .service-scene--products .service-scene-list { gap: 2px 14px; }
+    }
 
-          <div class="service-card service-card--product fade-up visible" data-service-modal="venta-quimicos" role="button" tabindex="0">
-            <div class="service-icon service-icon--product" aria-hidden="true"></div>
-            <h3>Venta de qu&iacute;micos</h3>
-            <p>El agua clara no siempre es perfecta. Te ayudamos a lograr el balance correcto para una operaci&oacute;n segura.</p>
-            <ul class="service-list">
-              <li>Tratamiento y desinfecci&oacute;n</li>
-              <li>Balance de pH y alcalinidad</li>
-              <li>Control de algas</li>
-              <li>Asesor&iacute;a de dosificaci&oacute;n</li>
-            </ul>
-            <a href="https://wa.me/5215550602915?text=Hola%2C%20quiero%20cotizar%20productos%20para%20mi%20piscina" class="service-card-link" target="_blank">Cotizar &rarr;</a>
-            <button class="service-plus-btn" aria-label="M&aacute;s informaci&oacute;n sobre venta de qu&iacute;micos">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><path d="m24 16.5h-4.5v-4.5c0-.8286-.6719-1.5-1.5-1.5s-1.5.6714-1.5 1.5v4.5h-4.5c-.8281 0-1.5.6714-1.5 1.5s.6719 1.5 1.5 1.5h4.5v4.5c0 .8286.6719 1.5 1.5 1.5s1.5-.6714 1.5-1.5v-4.5h4.5c.8281 0 1.5-.6714 1.5-1.5s-.6719-1.5-1.5-1.5z"/></svg>
-            </button>
+    #services .service-scene-group--equipment {
+      --equipment-height: clamp(90px, 25svh, 220px);
+      align-items: flex-end;
+      flex-wrap: nowrap;
+    }
+    #services .service-equipment-item {
+      position: relative;
+      isolation: isolate;
+      width: calc((100% - 4px) / 3);
+      height: var(--equipment-height);
+    }
+    #services .service-equipment-item::before {
+      content: '';
+      position: absolute;
+      inset: auto 5% -4% 5%;
+      height: 19%;
+      background: radial-gradient(ellipse at center, rgba(20,34,52,.36), rgba(20,34,52,.1) 38%, transparent 72%);
+    }
+    #services .service-equipment-item img {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      mix-blend-mode: multiply;
+      filter: brightness(1.04) saturate(.94);
+    }
+    #services .service-equipment-item--heater img { transform: translateY(13%); }
+    @media (max-width: 650px) {
+      #services .service-scene-group--equipment {
+        --equipment-height: clamp(62px, 14svh, 108px);
+      }
+    }
+  </style>
+  <div class="service-scenes">
+    <article class="service-scene service-scene--photo is-current" id="service-maintenance" aria-labelledby="service-maintenance-title">
+      <img src="assets/images/SERVICIOS/ESCENAS/mantenimiento.jpg" alt="" width="1920" height="1440" decoding="async" class="service-scene-image" loading="lazy">
+      <div class="container">
+        <div class="service-scene-copy">
+          <span class="label">Nuestros servicios</span>
+          <h2 id="service-maintenance-title">Mantenimiento y reparación</h2>
+          <div class="service-scene-feature">
+            <button type="button" class="service-scene-link" data-service-modal="contratos-condominios">Pólizas Anuales</button>
+            <p>Visitas programadas, reportes y atención prioritaria para piscinas y fuentes.</p>
           </div>
-
-          <div class="service-card fade-up visible" data-service-modal="evaluacion-instalaciones" role="button" tabindex="0">
-            <div class="service-icon" aria-hidden="true"></div>
-            <h3>Evaluaci&oacute;n de Instalaciones</h3>
-            <p>Diagn&oacute;stico t&eacute;cnico de instalaciones acu&aacute;ticas para detectar riesgos, optimizar funcionamiento y definir acciones correctivas con precisi&oacute;n.</p>
-            <ul class="service-list">
-              <li>Revisi&oacute;n hidr&aacute;ulica</li>
-              <li>Evaluaci&oacute;n de equipos</li>
-              <li>Detecci&oacute;n de riesgos</li>
-              <li>Plan de acciones correctivas</li>
-            </ul>
-            <a href="https://wa.me/5215550602915?text=Hola%2C%20quiero%20cotizar%20una%20evaluaci%C3%B3n%20de%20instalaciones" class="service-card-link" target="_blank">Cotizar servicio &rarr;</a>
-            <button class="service-plus-btn" aria-label="M&aacute;s informaci&oacute;n sobre Evaluaci&oacute;n de Instalaciones">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><path d="m24 16.5h-4.5v-4.5c0-.8286-.6719-1.5-1.5-1.5s-1.5.6714-1.5 1.5v4.5h-4.5c-.8281 0-1.5.6714-1.5 1.5s.6719 1.5 1.5 1.5h4.5v4.5c0 .8286.6719 1.5 1.5 1.5s1.5-.6714 1.5-1.5v-4.5h4.5c.8281 0 1.5-.6714 1.5-1.5s-.6719-1.5-1.5-1.5z"/></svg>
-            </button>
-          </div>
-
-          <div class="service-card fade-up visible" data-service-modal="capacitacion" role="button" tabindex="0">
-            <div class="service-icon" aria-hidden="true"></div>
-            <h3>Capacitaci&oacute;n</h3>
-            <p>Formamos al personal t&eacute;cnico de condominios y empresas para el cuidado correcto de piscinas.</p>
-            <ul class="service-list">
-              <li>Personal de condominio</li>
-              <li>Uso de qu&iacute;micos</li>
-              <li>Operaci&oacute;n de equipos</li>
-              <li>Protocolos de seguridad</li>
-            </ul>
-            <a href="https://wa.me/5215550602915?text=Hola%2C%20me%20interesa%20cotizar%20Capacitaci%C3%B3n" class="service-card-link" target="_blank">Cotizar servicio &rarr;</a>
-            <button class="service-plus-btn" aria-label="M&aacute;s informaci&oacute;n sobre Capacitaci&oacute;n">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><path d="m24 16.5h-4.5v-4.5c0-.8286-.6719-1.5-1.5-1.5s-1.5.6714-1.5 1.5v4.5h-4.5c-.8281 0-1.5.6714-1.5 1.5s.6719 1.5 1.5 1.5h4.5v4.5c0 .8286.6719 1.5 1.5 1.5s1.5-.6714 1.5-1.5v-4.5h4.5c.8281 0 1.5-.6714 1.5-1.5s-.6719-1.5-1.5-1.5z"/></svg>
-            </button>
-          </div>
-
-          <div class="service-card fade-up visible" data-service-modal="rehabilitacion-equipos" role="button" tabindex="0">
-            <div class="service-icon" aria-hidden="true"></div>
-            <h3>Revisi&oacute;n, rehabilitaci&oacute;n y reparaci&oacute;n t&eacute;cnica de equipos</h3>
-            <p>Recuperamos el coraz&oacute;n de tu piscina con reparaci&oacute;n y rehabilitaci&oacute;n t&eacute;cnica especializada.</p>
-            <ul class="service-list">
-              <li>Revisi&oacute;n de funcionamiento</li>
-              <li>Rehabilitaci&oacute;n de componentes</li>
-              <li>Reparaci&oacute;n especializada</li>
-              <li>Pruebas de operaci&oacute;n</li>
-            </ul>
-            <a href="https://wa.me/5215550602915?text=Hola%2C%20quiero%20revisar%20o%20reparar%20mis%20equipos%20de%20piscina" class="service-card-link" target="_blank">Cotizar servicio &rarr;</a>
-            <button class="service-plus-btn" aria-label="M&aacute;s informaci&oacute;n sobre rehabilitaci&oacute;n y reparaci&oacute;n de equipos">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><path d="m24 16.5h-4.5v-4.5c0-.8286-.6719-1.5-1.5-1.5s-1.5.6714-1.5 1.5v4.5h-4.5c-.8281 0-1.5.6714-1.5 1.5s.6719 1.5 1.5 1.5h4.5v4.5c0 .8286.6719 1.5 1.5 1.5s1.5-.6714 1.5-1.5v-4.5h4.5c.8281 0 1.5-.6714 1.5-1.5s-.6719-1.5-1.5-1.5z"/></svg>
-            </button>
-          </div>
-
-          <div class="service-card fade-up visible" data-service-modal="venta-accesorios" role="button" tabindex="0">
-            <div class="service-icon" aria-hidden="true"></div>
-            <h3>Venta de accesorios</h3>
-            <p>Todo para una limpieza eficiente, con soluciones manuales y autom&aacute;ticas.</p>
-            <ul class="service-list">
-              <li>Limpieza y aspirado</li>
-              <li>Medici&oacute;n de agua</li>
-              <li>Cepillos, redes y mangueras</li>
-              <li>Automatizaci&oacute;n de limpieza</li>
-            </ul>
-            <a href="https://wa.me/5215550602915?text=Hola%2C%20quiero%20cotizar%20accesorios%20para%20mi%20piscina" class="service-card-link" target="_blank">Cotizar servicio &rarr;</a>
-            <button class="service-plus-btn" aria-label="M&aacute;s informaci&oacute;n sobre venta de accesorios">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><path d="m24 16.5h-4.5v-4.5c0-.8286-.6719-1.5-1.5-1.5s-1.5.6714-1.5 1.5v4.5h-4.5c-.8281 0-1.5.6714-1.5 1.5s.6719 1.5 1.5 1.5h4.5v4.5c0 .8286.6719 1.5 1.5 1.5s1.5-.6714 1.5-1.5v-4.5h4.5c.8281 0 1.5-.6714 1.5-1.5s-.6719-1.5-1.5-1.5z"/></svg>
-            </button>
-          </div>
-
-          <div class="service-card fade-up visible" data-service-modal="contratos-condominios" role="button" tabindex="0">
-            <div class="service-icon" aria-hidden="true"></div>
-            <h3>P&oacute;lizas Anuales</h3>
-            <p>Servicios especializados para administradores de condominios. Un solo proveedor, total tranquilidad.</p>
-            <ul class="service-list">
-              <li>Visitas programadas</li>
-              <li>Reporte mensual</li>
-              <li>Atenci&oacute;n prioritaria</li>
-              <li>Piscinas y fuentes</li>
-            </ul>
-            <a href="https://wa.me/5215550602915?text=Hola%2C%20me%20interesa%20cotizar%20P%C3%B3lizas%20Anuales" class="service-card-link" target="_blank">Cotizar servicio &rarr;</a>
-            <button class="service-plus-btn" aria-label="M&aacute;s informaci&oacute;n sobre P&oacute;lizas Anuales">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><path d="m24 16.5h-4.5v-4.5c0-.8286-.6719-1.5-1.5-1.5s-1.5.6714-1.5 1.5v4.5h-4.5c-.8281 0-1.5.6714-1.5 1.5s.6719 1.5 1.5 1.5h4.5v4.5c0 .8286.6719 1.5 1.5 1.5s1.5-.6714 1.5-1.5v-4.5h4.5c.8281 0 1.5-.6714 1.5-1.5s-.6719-1.5-1.5-1.5z"/></svg>
-            </button>
-          </div>
-
-          <div class="service-card fade-up visible" data-service-modal="venta-equipos" role="button" tabindex="0">
-            <div class="service-icon" aria-hidden="true"></div>
-            <h3>Venta de equipos</h3>
-            <p>Equipos que hacen la diferencia para piscinas, fuentes y jacuzzis.</p>
-            <ul class="service-list">
-              <li>Bombas y filtros</li>
-              <li>Calentadores</li>
-              <li>Cloradores</li>
-              <li>Asesor&iacute;a de selecci&oacute;n</li>
-            </ul>
-            <a href="https://wa.me/5215550602915?text=Hola%2C%20quiero%20cotizar%20equipos%20para%20mi%20piscina" class="service-card-link" target="_blank">Cotizar servicio &rarr;</a>
-            <button class="service-plus-btn" aria-label="M&aacute;s informaci&oacute;n sobre venta de equipos">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><path d="m24 16.5h-4.5v-4.5c0-.8286-.6719-1.5-1.5-1.5s-1.5.6714-1.5 1.5v4.5h-4.5c-.8281 0-1.5.6714-1.5 1.5s.6719 1.5 1.5 1.5h4.5v4.5c0 .8286.6719 1.5 1.5 1.5s1.5-.6714 1.5-1.5v-4.5h4.5c.8281 0 1.5-.6714 1.5-1.5s-.6719-1.5-1.5-1.5z"/></svg>
-            </button>
-          </div>
-
-          <div class="service-card fade-up visible" data-service-modal="remodelacion" role="button" tabindex="0">
-            <div class="service-icon" aria-hidden="true"></div>
-            <h3>Remodelaci&oacute;n</h3>
-            <p>Remodelamos tu piscina y actualizamos tu espacio con cambio de recubrimiento y renovaci&oacute;n integral.</p>
-            <ul class="service-list">
-              <li>Diagn&oacute;stico del estado actual</li>
-              <li>Renovaci&oacute;n de acabados</li>
-              <li>Actualizaci&oacute;n de instalaciones</li>
-              <li>Ejecuci&oacute;n por etapas</li>
-            </ul>
-            <a href="https://wa.me/5215550602915?text=Hola%2C%20quiero%20cotizar%20la%20remodelaci%C3%B3n%20de%20mi%20piscina" class="service-card-link" target="_blank">Cotizar servicio &rarr;</a>
-            <button class="service-plus-btn" aria-label="M&aacute;s informaci&oacute;n sobre remodelaci&oacute;n">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><path d="m24 16.5h-4.5v-4.5c0-.8286-.6719-1.5-1.5-1.5s-1.5.6714-1.5 1.5v4.5h-4.5c-.8281 0-1.5.6714-1.5 1.5s.6719 1.5 1.5 1.5h4.5v4.5c0 .8286.6719 1.5 1.5 1.5s1.5-.6714 1.5-1.5v-4.5h4.5c.8281 0 1.5-.6714 1.5-1.5s-.6719-1.5-1.5-1.5z"/></svg>
-            </button>
-          </div>
-
-          <div class="service-card fade-up visible" style="background:var(--royal);border-color:transparent;" data-service-modal="mosaico-rediseno" role="button" tabindex="0">
-            <div class="service-icon" style="background:rgba(255,255,255,0.12);" aria-hidden="true"></div>
-            <h3 style="color:var(--white);">Mosaico y redise&ntilde;o</h3>
-            <p style="color:rgba(255,255,255,0.6);">Renovaci&oacute;n de mosaico veneciano y redise&ntilde;o visual con acabados precisos y durables.</p>
-            <ul class="service-list" style="margin-top:14px;">
-              <li style="color:rgba(255,255,255,0.7);">Mosaico veneciano</li>
-              <li style="color:rgba(255,255,255,0.7);">Acabados premium</li>
-              <li style="color:rgba(255,255,255,0.7);">Redise&ntilde;o de acabados</li>
-            </ul>
-            <a href="https://wa.me/5215550602915?text=Hola%2C%20me%20interesa%20cotizar%20Instalaci%C3%B3n%20de%20Mosaico" class="service-card-link service-card-link--light" target="_blank">Cotizar servicio &rarr;</a>
-            <button class="service-plus-btn" style="background:rgba(255,255,255,0.15);border-color:rgba(255,255,255,0.25);" aria-label="M&aacute;s informaci&oacute;n sobre mosaico y redise&ntilde;o">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" style="fill:rgba(255,255,255,0.9);"><path d="m24 16.5h-4.5v-4.5c0-.8286-.6719-1.5-1.5-1.5s-1.5.6714-1.5 1.5v4.5h-4.5c-.8281 0-1.5.6714-1.5 1.5s.6719 1.5 1.5 1.5h4.5v4.5c0 .8286.6719 1.5 1.5 1.5s1.5-.6714 1.5-1.5v-4.5h4.5c.8281 0 1.5-.6714 1.5-1.5s-.6719-1.5-1.5-1.5z"/></svg>
-            </button>
-          </div>
-
+          <ul class="service-scene-list">
+            <li><button type="button" class="service-scene-link" data-service-modal="evaluacion-instalaciones">Evaluación de instalaciones</button></li>
+            <li><button type="button" class="service-scene-link" data-service-modal="rehabilitacion-equipos">Revisión, rehabilitación y reparación técnica de equipos</button></li>
+          </ul>
         </div>
       </div>
-      <div class="services-paddlenav">
-        <button class="paddle-btn" id="servicesPrev" aria-label="Anterior">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><path d="m20 25c-.3838 0-.7676-.1465-1.0605-.4395l-5.5-5.5c-.5859-.5854-.5859-1.5356 0-2.1211l5.5-5.5c.5859-.5859 1.5352-.5859 2.1211 0 .5859.5854.5859 1.5356 0 2.1211l-4.4395 4.4395 4.4395 4.4395c.5859.5854.5859 1.5356 0 2.1211-.293.293-.6768.4395-1.0605.4395z"/></svg>
-        </button>
-        <button class="paddle-btn" id="servicesNext" aria-label="Siguiente">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><path d="m22.5597 16.9375-5.5076-5.5c-.5854-.5854-1.5323-.5825-2.1157.0039-.5835.5869-.5815 1.5366.0039 2.1211l4.4438 4.4375-4.4438 4.4375c-.5854.5845-.5874 1.5342-.0039 2.1211.2922.2944.676.4414 1.0598.4414.3818 0 .7637-.1455 1.0559-.4375l5.5076-5.5c.2815-.2812.4403-.6636.4403-1.0625s-.1588-.7812-.4403-1.0625z"/></svg>
-        </button>
-      </div>
-    </div>
+    </article>
 
-    <!-- ── CTA block below carousel ── -->
-    <div class="services-cta-block fade-up visible">
-      <div class="services-cta-inner">
-        <div class="services-cta-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24">
-            <path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-            <path d="M8 9h8"></path>
-            <path d="M8 13h5"></path>
-          </svg>
+    <article class="service-scene service-scene--products" id="service-products" aria-labelledby="service-products-title" aria-hidden="true" inert>
+      <div class="container">
+        <div class="service-scene-copy">
+          <span class="label">Nuestros servicios</span>
+          <h2 id="service-products-title">Químicos, equipos e instalaciones</h2>
+          <ul class="service-scene-list">
+            <li><button type="button" class="service-scene-link" data-service-modal="venta-quimicos">Venta de químicos</button></li>
+            <li><button type="button" class="service-scene-link" data-service-modal="venta-accesorios">Venta de accesorios</button></li>
+            <li><button type="button" class="service-scene-link" data-service-modal="venta-equipos">Venta de equipos</button></li>
+          </ul>
         </div>
-        <div class="services-cta-copy">
-          <h3>¿Necesitas algo más?</h3>
-          <p>Cuéntanos tu caso. Ofrecemos soluciones a la medida para cada proyecto, con asesoría incluida y sin intermediarios.</p>
-        </div>
-        <a href="https://wa.me/5215550602915?text=Hola%2C%20tengo%20una%20consulta%20sobre%20mi%20proyecto" class="btn btn-primary" target="_blank">Consultar por WhatsApp</a>
       </div>
-    </div>
+      <div class="service-scene-products">
+        <div class="service-scene-group service-scene-group--chemicals">
+          <img src="assets/images/SERVICIOS/ESCENAS/hit-ok.png" alt="Hit OK, 20 kg" width="420" height="420" decoding="async">
+          <img src="assets/images/SERVICIOS/ESCENAS/krystal-blue.png" alt="Krystal Blue, 20 L" width="420" height="420" decoding="async">
+          <img src="assets/images/SERVICIOS/ESCENAS/tricloro-granular.png" alt="Tricloro granular, 20 kg" width="420" height="420" decoding="async">
+          <img src="assets/images/SERVICIOS/ESCENAS/algisol.png" alt="Algisol, 20 L" width="420" height="420" decoding="async">
+          <img src="assets/images/SERVICIOS/ESCENAS/clorizide.png" alt="Clorizide 91" width="420" height="420" decoding="async">
+          <img src="assets/images/SERVICIOS/ESCENAS/shock-correctivo.png" alt="Shock Correctivo, 1 kg" width="420" height="420" decoding="async">
+          <img src="assets/images/SERVICIOS/ESCENAS/cristalin.png" alt="Cristalin Platinum, 5 L" width="420" height="420" decoding="async">
+        </div>
+        <div class="service-scene-group service-scene-group--accessories">
+          <img src="assets/images/SERVICIOS/MONTAJES/montaje-accesorios.png" alt="Accesorios para limpieza y cuidado de piscinas" decoding="async">
+        </div>
+        <div class="service-scene-group service-scene-group--equipment">
+          <div class="service-equipment-item"><img src="assets/images/SERVICIOS/ESCENAS/filtro.png" alt="Filtro Hayward" width="363" height="480" decoding="async"></div>
+          <div class="service-equipment-item service-equipment-item--heater"><img src="assets/images/SERVICIOS/ESCENAS/caldera.png" alt="Caldera Hayward" width="363" height="480" decoding="async"></div>
+          <div class="service-equipment-item"><img src="assets/images/SERVICIOS/ESCENAS/bomba-calor.png" alt="Bomba de calor Hayward" width="480" height="480" decoding="async"></div>
+        </div>
+      </div>
+    </article>
 
+    <article class="service-scene service-scene--photo service-scene--construction" id="service-construction" aria-labelledby="service-construction-title" aria-hidden="true" inert>
+      <img src="assets/images/SERVICIOS/ESCENAS/remodelacion.jpg" alt="" width="1280" height="960" decoding="async" class="service-scene-image" loading="lazy">
+      <div class="container">
+        <div class="service-scene-copy">
+          <span class="label">Nuestros servicios</span>
+          <h2 id="service-construction-title">Construcción y remodelación</h2>
+          <p>Renovamos piscinas y fuentes, desde los acabados hasta el rediseño del espacio.</p>
+          <ul class="service-scene-list">
+            <li><button type="button" class="service-scene-link" data-service-modal="remodelacion">Remodelación</button></li>
+            <li><button type="button" class="service-scene-link" data-service-modal="mosaico-rediseno">Mosaico y rediseño</button></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+  </div>
+  <div class="service-scene-controls" role="group" aria-label="Seleccionar sección de servicios">
+    <button type="button" class="service-scene-dot" aria-label="Mantenimiento y reparación" aria-controls="service-maintenance" aria-current="true"></button>
+    <button type="button" class="service-scene-dot" aria-label="Químicos, equipos e instalaciones" aria-controls="service-products"></button>
+    <button type="button" class="service-scene-dot" aria-label="Construcción y remodelación" aria-controls="service-construction"></button>
+    <button type="button" class="service-scene-toggle" aria-label="Pausar carrusel" hidden>Ⅱ</button>
   </div>
 </section>
 
@@ -5659,94 +5795,131 @@ ham.addEventListener('click', () => mobileNav.classList.add('open'));
 mobileClose.addEventListener('click', () => mobileNav.classList.remove('open'));
 function closeMobile() { mobileNav.classList.remove('open'); }
 
-(function() {
-  var sc = document.getElementById('servicesScroll');
-  var prev = document.getElementById('servicesPrev');
-  var next = document.getElementById('servicesNext');
-  if (!sc || !prev || !next) return;
-  var grid = sc.querySelector('.services-grid');
-  var pointerActive = false;
-  var dragMoved = false;
-  var startX = 0;
-  var startScrollLeft = 0;
-  var activePointerId = null;
-  var suppressClick = false;
+(function initServiceScenes() {
+  const section = document.querySelector('#services');
+  const stage = section && section.querySelector('.service-scenes');
+  if (!stage) return;
 
-  function getStep() {
-    var card = sc.querySelector('.service-card');
-    if (!card) return 320;
-    var gap = 0;
-    if (grid) {
-      var styles = window.getComputedStyle(grid);
-      gap = parseFloat(styles.columnGap || styles.gap || 0) || 0;
-    }
-    return Math.round(card.getBoundingClientRect().width + gap);
-  }
+  const panels = Array.from(stage.querySelectorAll('.service-scene'));
+  const dots = Array.from(section.querySelectorAll('.service-scene-dot'));
+  const toggle = section.querySelector('.service-scene-toggle');
+  const modal = document.getElementById('servicesModal');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let active = 0;
+  let inView = false;
+  let paused = reducedMotion.matches;
+  let moving = false;
+  let timer;
+  let touchStart = null;
 
-  function scrollByStep(direction) {
-    sc.scrollBy({ left: getStep() * direction, behavior: 'smooth' });
-  }
-
-  function endDrag() {
-    if (!pointerActive) return;
-    pointerActive = false;
-    sc.classList.remove('is-dragging');
-    if (dragMoved) suppressClick = true;
-    dragMoved = false;
-    if (activePointerId !== null && sc.releasePointerCapture) {
-      try {
-        sc.releasePointerCapture(activePointerId);
-      } catch (error) {}
-    }
-    activePointerId = null;
-  }
-
-  prev.addEventListener('click', function() {
-    scrollByStep(-1);
-  });
-  next.addEventListener('click', function() {
-    scrollByStep(1);
-  });
-
-  sc.addEventListener('pointerdown', function(event) {
-    if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
-    if (event.button !== 0) return;
-    pointerActive = true;
-    dragMoved = false;
-    startX = event.clientX;
-    startScrollLeft = sc.scrollLeft;
-    activePointerId = event.pointerId;
-  });
-
-  sc.addEventListener('pointermove', function(event) {
-    if (!pointerActive) return;
-    var delta = event.clientX - startX;
-    if (!dragMoved && Math.abs(delta) > 8) {
-      dragMoved = true;
-      sc.classList.add('is-dragging');
-      if (sc.setPointerCapture) {
-        try {
-          sc.setPointerCapture(event.pointerId);
-        } catch (error) {}
+  function schedule() {
+    window.clearTimeout(timer);
+    if (!inView || paused || moving || document.hidden) return;
+    timer = window.setTimeout(function () {
+      if (stage.contains(document.activeElement) || modal.classList.contains('is-open')) {
+        schedule();
+        return;
       }
+      select((active + 1) % panels.length, 1);
+    }, 5000);
+  }
+
+  function setCurrent(index) {
+    active = index;
+    panels.forEach(function (panel, i) {
+      panel.inert = i !== index;
+      panel.setAttribute('aria-hidden', String(i !== index));
+      if (i === index) dots[i].setAttribute('aria-current', 'true');
+      else dots[i].removeAttribute('aria-current');
+    });
+  }
+
+  function select(index, direction) {
+    if (moving || index === active) return;
+    window.clearTimeout(timer);
+    const previous = panels[active];
+    const next = panels[index];
+    if (previous.contains(document.activeElement)) dots[index].focus({ preventScroll: true });
+    if (reducedMotion.matches || !next.animate) {
+      previous.classList.remove('is-current');
+      next.classList.add('is-current');
+      setCurrent(index);
+      schedule();
+      return;
     }
-    if (!dragMoved) return;
-    event.preventDefault();
-    sc.scrollLeft = startScrollLeft - delta;
+
+    moving = true;
+    const duration = 1000;
+    const fadeOptions = { duration: duration, easing: 'linear', fill: 'both' };
+    next.classList.add('is-entering');
+    const oldSlide = previous.animate([
+      { transform: 'translateX(0)' },
+      { transform: 'translateX(' + (-100 * direction) + '%)' }
+    ], fadeOptions);
+    const newSlide = next.animate([
+      { transform: 'translateX(' + (100 * direction) + '%)' },
+      { transform: 'translateX(0)' }
+    ], fadeOptions);
+    const oldText = previous.querySelector('.service-scene-copy').animate([
+      { opacity: 1 }, { opacity: 0, offset: 0.38 }, { opacity: 0 }
+    ], fadeOptions);
+    const newText = next.querySelector('.service-scene-copy').animate([
+      { opacity: 0 }, { opacity: 0, offset: 0.5 }, { opacity: 1, offset: 0.93 }, { opacity: 1 }
+    ], fadeOptions);
+
+    window.setTimeout(function () { setCurrent(index); }, duration / 2);
+    newSlide.finished.then(function () {
+      previous.classList.remove('is-current');
+      next.classList.replace('is-entering', 'is-current');
+      setCurrent(index);
+      [oldSlide, newSlide, oldText, newText].forEach(function (animation) { animation.cancel(); });
+      moving = false;
+      schedule();
+    });
+  }
+
+  function updateToggle() {
+    toggle.textContent = paused ? '▶' : 'Ⅱ';
+    toggle.setAttribute('aria-label', paused ? 'Reproducir carrusel' : 'Pausar carrusel');
+  }
+
+  dots.forEach(function (dot, index) {
+    dot.addEventListener('click', function () { select(index, index >= active ? 1 : -1); });
   });
-
-  sc.addEventListener('pointerup', endDrag);
-  sc.addEventListener('pointercancel', endDrag);
-  sc.addEventListener('lostpointercapture', endDrag);
-  window.addEventListener('pointerup', endDrag);
-  window.addEventListener('blur', endDrag);
-
-  sc.addEventListener('click', function(event) {
-    if (!suppressClick) return;
-    event.preventDefault();
-    event.stopPropagation();
-    suppressClick = false;
-  }, true);
+  toggle.hidden = false;
+  updateToggle();
+  toggle.addEventListener('click', function () {
+    paused = !paused;
+    updateToggle();
+    schedule();
+  });
+  reducedMotion.addEventListener('change', function (event) {
+    paused = event.matches;
+    updateToggle();
+    schedule();
+  });
+  document.addEventListener('visibilitychange', schedule);
+  stage.addEventListener('focusout', schedule);
+  stage.addEventListener('touchstart', function (event) {
+    const finger = event.changedTouches[0];
+    touchStart = { x: finger.clientX, y: finger.clientY };
+  }, { passive: true });
+  stage.addEventListener('touchcancel', function () { touchStart = null; });
+  stage.addEventListener('touchend', function (event) {
+    if (!touchStart) return;
+    const finger = event.changedTouches[0];
+    const horizontal = finger.clientX - touchStart.x;
+    const vertical = finger.clientY - touchStart.y;
+    touchStart = null;
+    if (Math.abs(horizontal) < 55 || Math.abs(horizontal) <= Math.abs(vertical) * 1.4) return;
+    const direction = horizontal < 0 ? 1 : -1;
+    select((active + direction + panels.length) % panels.length, direction);
+  }, { passive: true });
+  const observer = new IntersectionObserver(function (entries) {
+    inView = entries[0].isIntersecting;
+    schedule();
+  }, { threshold: 0.35 });
+  observer.observe(stage);
 })();
 
 (function() {
