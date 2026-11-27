@@ -5040,25 +5040,32 @@ section[id]:not(#hero) {
 
     #why .why-section-shell {
       display: grid;
-      gap: clamp(26px, 5svh, 52px);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 3.3fr);
+      grid-template-areas: "photo intro" "photo purpose";
+      gap: clamp(22px, 4svh, 42px) clamp(20px, 2.6vw, 38px);
     }
 
     #why .why-intro {
       display: grid;
-      grid-template-columns: minmax(0, 0.56fr) minmax(0, 1.05fr) minmax(0, 1.1fr);
-      grid-template-areas: "photo heading details";
+      grid-area: intro;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: clamp(20px, 2.6vw, 38px);
       align-items: center;
     }
 
-    #why .why-intro-copy { grid-area: heading; }
-    #why .why-intro-details { grid-area: details; }
-    #why .why-intro-photo {
-      display: block;
+    #why .why-photo {
       grid-area: photo;
+      position: relative;
+    }
+
+    #why .why-photo img {
+      position: absolute;
+      inset: 0;
+      display: block;
       width: 100%;
-      height: auto;
-      border-radius: 0;
+      height: 100%;
+      object-fit: cover;
+      object-position: 64% center;
     }
 
     #why .why-intro-copy h2 {
@@ -5105,6 +5112,7 @@ section[id]:not(#hero) {
     }
 
     #why .why-purpose {
+      grid-area: purpose;
       border-top: 1px solid rgba(26,58,110,0.18);
       padding-top: clamp(18px, 3svh, 32px);
     }
@@ -5132,29 +5140,23 @@ section[id]:not(#hero) {
 
     @media (min-width: 769px) and (max-height: 760px) {
       #why { padding-block: 24px; }
-      #why .why-section-shell { gap: 22px; }
+      #why .why-section-shell { row-gap: 22px; }
       #why .why-purpose { padding-top: 14px; }
     }
 
     @media (max-width: 960px) {
-      #why .why-intro {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-        grid-template-areas: "photo heading" "photo details";
-        align-items: start;
-      }
+      #why .why-intro { grid-template-columns: minmax(0, 1fr); }
     }
 
     @media (max-width: 768px) {
-      #why .why-purpose-grid { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 640px) {
-      #why .why-intro {
+      #why .why-section-shell {
         grid-template-columns: minmax(0, 1fr);
-        grid-template-areas: "heading" "details" "photo";
+        grid-template-areas: "intro" "photo" "purpose";
       }
 
-      #why .why-intro-photo { width: min(100%, 280px); }
+      #why .why-photo { width: min(100%, 280px); }
+      #why .why-photo img { position: static; height: auto; }
+      #why .why-purpose-grid { grid-template-columns: 1fr; }
     }
   </style>
 
@@ -5185,7 +5187,10 @@ section[id]:not(#hero) {
             </div>
           </div>
         </div>
-        <img class="why-intro-photo" src="assets/images/equipo-calidad-21-en-obra.webp" alt="Integrante del equipo aplicando un recubrimiento en obra" width="777" height="1200" loading="lazy" decoding="async">
+      </div>
+
+      <div class="why-photo">
+        <img src="assets/images/equipo-calidad-21-en-obra.webp" alt="Integrante del equipo aplicando un recubrimiento en obra" width="777" height="1200" loading="lazy" decoding="async">
       </div>
 
       <div class="why-purpose fade-up visible">
