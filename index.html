@@ -4121,7 +4121,7 @@ section[id]:not(#hero) {
     #services .service-accessory-robot { --left: 33%; --width: 62%; --height: 63%; }
     #services .service-accessory-head { --left: 61%; --width: 36%; --height: 26%; }
     #services .service-equipment-filter { --left: 1%; --width: 42%; --height: 90%; }
-    #services .service-equipment-pump { --left: 53%; --width: 47%; --height: 75%; }
+    #services .service-equipment-pump { --left: 53%; --width: 47%; --height: 75%; z-index: 1; }
     #services .service-equipment-heater {
       --left: 26%;
       --bottom: -10%;
@@ -4162,7 +4162,7 @@ section[id]:not(#hero) {
       transform: scale(1.65);
       background: #183d64;
     }
-    #services .service-scene-toggle { position: absolute; right: max(12px, calc((100% - 1152px) / 2)); }
+    #services .service-scene-toggle { position: absolute; left: calc(50% + 76px); }
     #services .service-scene-toggle[hidden] { display: none; }
     #services .service-scene-quote:focus-visible,
     #services .service-scene-controls button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
