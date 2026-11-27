@@ -5363,6 +5363,154 @@ section[id]:not(#hero) {
   </div>
 </section>
 
+<!-- ─── TRAYECTORIA ─── -->
+<section id="trayectoria" class="section" aria-labelledby="trayectoria-title">
+  <style>
+    #trayectoria {
+      padding-block: clamp(32px, 6vw, 76px);
+      background: #fff;
+    }
+
+    #trayectoria .trajectory-header {
+      margin-bottom: clamp(18px, 3vw, 34px);
+      padding-top: clamp(18px, 2.5vw, 32px);
+      border-top: 1px solid #d5dee6;
+    }
+
+    #trayectoria .trajectory-header h2 {
+      color: var(--royal-dark);
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      line-height: .98;
+      letter-spacing: -.035em;
+    }
+
+    #trayectoria .trajectory-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px;
+      list-style: none;
+    }
+
+    #trayectoria .trajectory-entry {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px;
+      min-height: clamp(215px, 20vw, 285px);
+    }
+
+    #trayectoria .trajectory-entry:nth-child(2) .trajectory-photo,
+    #trayectoria .trajectory-entry:nth-child(3) .trajectory-photo { grid-column: 1; grid-row: 1; }
+
+    #trayectoria .trajectory-entry:nth-child(2) .trajectory-copy,
+    #trayectoria .trajectory-entry:nth-child(3) .trajectory-copy { grid-column: 2; grid-row: 1; }
+
+    #trayectoria .trajectory-entry:last-child {
+      grid-column: 1 / -1;
+      grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+    }
+
+    #trayectoria .trajectory-copy {
+      display: grid;
+      align-content: center;
+      gap: 10px;
+      padding: clamp(16px, 2.25vw, 30px);
+      background: #f6f9fb;
+    }
+
+    #trayectoria .trajectory-copy h3 {
+      color: var(--royal-dark);
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(1rem, 1.4vw, 1.26rem);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    #trayectoria .trajectory-copy p {
+      color: var(--text-mid);
+      font-size: clamp(.87rem, 1.05vw, .99rem);
+      line-height: 1.55;
+    }
+
+    #trayectoria .trajectory-photo {
+      position: relative;
+      min-width: 0;
+      background: #dfe8ee;
+    }
+
+    #trayectoria .trajectory-entry:nth-child(2n) .trajectory-photo,
+    #trayectoria .trajectory-entry:last-child .trajectory-photo:last-child { background: #e9eff3; }
+
+    #trayectoria .trajectory-photo img {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @media (max-width: 980px) {
+      #trayectoria .trajectory-grid { grid-template-columns: minmax(0, 1fr); }
+      #trayectoria .trajectory-entry { min-height: 195px; }
+    }
+
+    @media (max-width: 540px) {
+      #trayectoria .trajectory-entry { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
+      #trayectoria .trajectory-entry:nth-child(2),
+      #trayectoria .trajectory-entry:nth-child(3) {
+        grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+      }
+
+      #trayectoria .trajectory-entry:last-child { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #trayectoria .trajectory-entry:last-child .trajectory-copy { grid-column: 1 / -1; }
+      #trayectoria .trajectory-entry:last-child .trajectory-photo { min-height: 115px; }
+    }
+  </style>
+  <div class="container">
+    <header class="trajectory-header">
+      <h2 id="trayectoria-title">Nuestra trayectoria</h2>
+    </header>
+    <ol class="trajectory-grid">
+      <li class="trajectory-entry">
+        <div class="trajectory-copy">
+          <h3>La fundación de Calidad 21</h3>
+          <p>Calidad 21 nació con la visión de elevar la calidad del servicio en piscinas y fuentes, con atención directa y rigor técnico.</p>
+        </div>
+        <div class="trajectory-photo" data-photo-slot="fundacion"></div>
+      </li>
+      <li class="trajectory-entry">
+        <div class="trajectory-copy">
+          <h3>Los primeros servicios</h3>
+          <p>Comenzamos con el suministro de químicos para el cuidado del agua y con correcciones técnicas para mejorar la operación de las instalaciones.</p>
+        </div>
+        <div class="trajectory-photo" data-photo-slot="inicios"></div>
+      </li>
+      <li class="trajectory-entry">
+        <div class="trajectory-copy">
+          <h3>Instalaciones y proyectos para Televisa</h3>
+          <p>Nuestra experiencia técnica nos llevó a realizar instalaciones completas y a desarrollar proyectos para Televisa en producciones como <em>Sabadazo</em> y <em>Big Brother</em>, entre otras.</p>
+        </div>
+        <div class="trajectory-photo" data-photo-slot="televisa"></div>
+      </li>
+      <li class="trajectory-entry">
+        <div class="trajectory-copy">
+          <h3>Proyectos para TV Azteca</h3>
+          <p>También trabajamos con TV Azteca, ampliando nuestra experiencia en proyectos para televisión.</p>
+        </div>
+        <div class="trajectory-photo" data-photo-slot="tv-azteca"></div>
+      </li>
+      <li class="trajectory-entry">
+        <div class="trajectory-copy">
+          <h3>Clientes actuales</h3>
+          <p>Aeroméxico (AM Formación Interna), Veramonte, Monte Fénix, Residencial Privée Bosques, Condominio Magno Misión Catalá y Condominio BA, entre otros.</p>
+        </div>
+        <div class="trajectory-photo" data-photo-slot="clientes-actuales-1"></div>
+        <div class="trajectory-photo" data-photo-slot="clientes-actuales-2"></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
 <!-- ─── FOOTER ─── -->
 <footer id="footer">
   <div class="container">
