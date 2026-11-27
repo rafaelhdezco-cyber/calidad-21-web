@@ -894,175 +894,9 @@ p { font-size: 1rem; color: var(--text-mid); }
   color: var(--text-mid);
   line-height: 1.6;
 }
-#services .service-card[data-service-modal] {
-  cursor: pointer;
-}
-#services .service-card[data-service-modal]:focus-visible {
-  outline: 2px solid rgba(74,159,212,0.45);
-  outline-offset: 4px;
-}
-.services-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 1200;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 32px 20px;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity 0.35s ease, visibility 0s linear 0.35s;
-}
-.services-modal.is-open {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  transition: opacity 0.35s ease, visibility 0s linear 0s;
-}
-.services-modal-backdrop {
-  position: absolute;
-  inset: 0;
-  background: rgba(7,17,31,0.54);
-  backdrop-filter: blur(18px) saturate(120%);
-  -webkit-backdrop-filter: blur(18px) saturate(120%);
-}
-.services-modal-dialog {
-  position: relative;
-  width: min(100%, 1020px);
-  max-height: min(88vh, 820px);
-  overflow: auto;
-  border-radius: 30px;
-  background: #fff;
-  box-shadow: 0 30px 80px rgba(9,24,41,0.28);
-  padding: 48px 48px 42px;
-  transform: translateY(20px) scale(0.98);
-  transition: transform 0.35s cubic-bezier(0.25,0.46,0.45,0.94);
-}
-.services-modal.is-open .services-modal-dialog {
-  transform: translateY(0) scale(1);
-}
-.services-modal-close {
-  position: absolute;
-  top: 22px;
-  right: 22px;
-  width: 44px;
-  height: 44px;
-  border: 0;
-  border-radius: 50%;
-  background: #1d1d1f;
-  color: var(--white);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: transform 0.2s ease, background 0.2s ease;
-}
-.services-modal-close:hover {
-  transform: scale(1.05);
-  background: #000;
-}
-.services-modal-close svg {
-  width: 18px;
-  height: 18px;
-  fill: currentColor;
-}
-.services-modal-eyebrow {
-  display: block;
-  font-size: 0.88rem;
-  color: #1d1d1f;
-  margin-bottom: 16px;
-}
-.services-modal-title {
-  font-family: 'DM Sans', sans-serif;
-  font-size: clamp(2.3rem, 5vw, 4.2rem);
-  font-weight: 500;
-  line-height: 0.98;
-  letter-spacing: -0.04em;
-  color: #1d1d1f;
-  margin-bottom: 22px;
-  max-width: 11ch;
-}
-.services-modal-title.is-long {
-  font-size: clamp(1.85rem, 3.5vw, 3rem);
-  line-height: 1.04;
-  max-width: 17ch;
-}
-.services-modal-body {
-  max-width: 760px;
-  font-size: 1rem;
-  color: #2d3648;
-  line-height: 1.7;
-}
-.services-modal-body p + p {
-  margin-top: 12px;
-}
-.services-modal-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.85fr);
-  gap: 40px;
-  align-items: start;
-}
-.services-modal-side {
-  display: grid;
-  gap: 18px;
-}
-.services-modal-visual {
-  min-height: 230px;
-  margin: 0;
-  padding: 0;
-  overflow: visible;
-  background: transparent;
-  border: 0;
-}
-.services-modal-visual[hidden] { display: none; }
-.services-modal-visual img {
-  display: block;
-  width: 100%;
-  height: 245px;
-  object-fit: contain;
-  filter: drop-shadow(0 18px 22px rgba(26,58,110,0.14));
-}
-.services-modal-points {
-  list-style: none;
-  display: grid;
-  gap: 12px;
-}
-.services-modal-points li {
-  font-size: 0.92rem;
-  color: var(--text-mid);
-  padding: 14px 16px;
-  background: var(--off-white);
-  border: 1px solid rgba(26,58,110,0.08);
-  border-radius: 16px;
-}
-.services-modal-actions {
-  margin-top: 28px;
-  display: flex;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-.services-modal-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: #06c;
-  text-decoration: none;
-  font-size: 0.95rem;
-  font-weight: 500;
-}
-.services-modal-link:hover {
-  color: #004b99;
-}
 @media (max-width: 600px) {
   #services .services-cta-inner { padding: 24px 20px; gap: 16px; }
   #services .services-cta-inner .btn { width: 100%; justify-content: center; }
-  .services-modal-dialog { padding: 34px 22px 28px; border-radius: 24px; }
-  .services-modal-grid { grid-template-columns: 1fr; gap: 28px; }
-  .services-modal-visual { min-height: 190px; }
-  .services-modal-visual img { height: 205px; }
-  .services-modal-close { top: 16px; right: 16px; }
-  .services-modal-title { max-width: none; }
 }
 
 /* ─── PRODUCTS ─── */
@@ -4126,33 +3960,22 @@ section[id]:not(#hero) {
 <!-- ─── SERVICES ─── -->
 <section id="services" class="section" aria-label="Nuestros servicios">
   <style>
-    #services.section {
-      padding: 0;
-      background: #fff;
-      overflow: hidden;
-    }
-    #services .service-scenes {
-      display: grid;
-      isolation: isolate;
-      overflow: hidden;
-      touch-action: pan-y;
-    }
+    #services.section { padding: 0; background: #fff; overflow: hidden; }
+    #services .service-scenes { display: grid; isolation: isolate; overflow: hidden; touch-action: pan-y; }
     #services .service-scene {
       grid-area: 1 / 1;
       position: relative;
       display: grid;
-      align-items: center;
+      align-items: end;
       isolation: isolate;
       visibility: hidden;
-      min-height: clamp(485px, calc(100svh - 158px), 680px);
-      padding-block: clamp(34px, 7svh, 76px);
-      background: #102645;
+      min-height: clamp(490px, calc(100svh - 140px), 720px);
+      padding-block: clamp(28px, 5svh, 64px);
+      background: #14212b;
       color: #fff;
     }
     #services .service-scene.is-current,
-    #services .service-scene.is-entering {
-      visibility: visible;
-    }
+    #services .service-scene.is-entering { visibility: visible; }
     #services .service-scene.is-entering { z-index: 1; }
     #services .service-scene > .container { width: 100%; }
     #services .service-scene-image,
@@ -4163,126 +3986,155 @@ section[id]:not(#hero) {
       width: 100%;
       height: 100%;
     }
-    #services .service-scene-image {
-      object-fit: cover;
-      object-position: var(--scene-focus, 60% 50%);
-    }
+    #services .service-scene-image { object-fit: cover; object-position: var(--scene-focus, 65% 49%); }
     #services .service-scene--photo::after {
       content: '';
-      background: linear-gradient(90deg, rgba(7,21,43,.93), rgba(7,21,43,.78) 33%, rgba(7,21,43,.16) 72%, rgba(7,21,43,.08));
+      background:
+        linear-gradient(0deg, rgba(8,18,25,.96), rgba(8,18,25,.57) 34%, transparent 78%),
+        linear-gradient(90deg, rgba(8,18,25,.66), rgba(8,18,25,.16) 58%, transparent 83%);
     }
-    #services .service-scene--construction { --scene-focus: 60% 55%; }
-    #services .service-scene-copy { max-width: 590px; }
+    #services .service-scene--construction { --scene-focus: 54% 56%; }
     #services .service-scene .label {
-      margin-bottom: 10px;
-      color: #a9dcff;
+      margin-bottom: 12px;
+      padding-left: 0;
+      color: inherit;
+      font-size: .69rem;
+      letter-spacing: .22em;
     }
+    #services .service-scene .label::before { content: none; }
     #services .service-scene h2 {
-      margin: 0 0 16px;
-      font-size: clamp(2.25rem, 5vw, 4.6rem);
-      line-height: 1;
+      max-width: 12ch;
+      margin: 0;
+      color: inherit;
+      font-size: clamp(3rem, 6.5vw, 7rem);
+      line-height: .9;
+      letter-spacing: -.038em;
       text-wrap: balance;
     }
-    #services .service-scene p {
-      color: inherit;
-      font-size: 1rem;
-    }
-    #services .service-scene-list {
+    #services .service-scene-details {
       display: grid;
-      gap: 5px;
-      margin: 16px 0 0;
-      list-style: none;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: clamp(18px, 4vw, 50px);
+      row-gap: 14px;
+      max-width: 1020px;
+      margin-top: clamp(22px, 4.8svh, 48px);
+      padding-top: 17px;
+      border-top: 1px solid rgba(255,255,255,.42);
     }
-    #services .service-scene-link {
-      display: inline-block;
-      max-width: 100%;
-      padding: 4px 0;
-      border: 0;
-      background: transparent;
+    #services .service-scene--construction .service-scene-details {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      max-width: 730px;
+    }
+    #services .service-scene h3 {
+      margin: 0 0 5px;
       color: inherit;
-      font: inherit;
-      text-align: left;
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(.94rem, 1.5vw, 1.15rem);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    #services .service-scene p {
+      margin: 0;
+      color: inherit;
+      font-size: clamp(.81rem, 1.25vw, .98rem);
+      line-height: 1.46;
+    }
+    #services .service-scene-policy h3 { color: #bde5ff; }
+    #services .service-scene-quote {
+      display: inline-block;
+      margin-top: 12px;
+      color: inherit;
+      font-size: .81rem;
+      font-weight: 600;
       text-decoration: underline;
       text-underline-offset: 4px;
-      cursor: pointer;
     }
-    #services .service-scene-link:hover { text-decoration-thickness: 2px; }
-    #services .service-scene-feature {
-      margin-bottom: 12px;
-      padding: 4px 0 4px 15px;
-      border-left: 2px solid #83cdfd;
-    }
-    #services .service-scene-feature .service-scene-link {
-      color: #bde5ff;
-      font-size: 1.22rem;
-      font-weight: 700;
-    }
-    #services .service-scene-feature p { font-size: .94rem; }
     #services .service-scene--products {
+      align-items: center;
       background: #fff;
-      color: #102645;
-      align-content: center;
-      gap: clamp(18px, 4svh, 38px);
-      padding-block: clamp(28px, 4svh, 52px);
+      color: #152d50;
     }
-    #services .service-scene--products .service-scene-copy {
-      margin-inline: auto;
-      max-width: 850px;
-      text-align: center;
-    }
-    #services .service-scene--products .label { color: #235783; }
-    #services .service-scene--products .service-scene-list {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 4px 24px;
-      margin-top: 8px;
+    #services .service-scene--products h2 {
+      max-width: 18ch;
+      font-size: clamp(2.7rem, 5.7vw, 5.7rem);
     }
     #services .service-scene-products {
       display: grid;
-      grid-template-columns: 1.2fr 1fr 1fr;
-      gap: clamp(10px, 2vw, 30px);
-      width: min(100% - 36px, 1320px);
-      margin-inline: auto;
+      grid-template-columns: 1.08fr 1fr 1fr;
+      gap: clamp(20px, 3.5vw, 46px);
+      margin-top: clamp(13px, 2.4svh, 26px);
     }
-    #services .service-scene-group {
-      display: grid;
-      align-content: end;
+    #services .service-product-family { min-width: 0; }
+    #services .service-product-montage {
+      height: clamp(150px, 25svh, 245px);
       position: relative;
       isolation: isolate;
-      min-width: 0;
+      max-width: 320px;
+      margin-inline: auto;
     }
-    #services .service-scene-group::before {
+    #services .service-product-montage::before {
       content: '';
       position: absolute;
-      z-index: -1;
-      inset: auto 7% 5px;
-      height: 16%;
-      background: radial-gradient(ellipse, rgba(17,39,62,.23), transparent 68%);
+      inset: auto 9% 1% 9%;
+      height: 17%;
+      background: radial-gradient(ellipse, rgba(21,36,57,.29), rgba(21,36,57,.09) 42%, transparent 71%);
     }
-    #services .service-scene-group img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      min-height: 0;
+    #services .service-product-montage img {
+      position: absolute;
+      bottom: var(--bottom, 0%);
+      left: var(--left);
+      width: var(--width);
+      height: var(--height);
       object-fit: contain;
       object-position: center bottom;
+      filter: drop-shadow(2px 4px 3px rgba(26,38,53,.14));
     }
-    #services .service-scene-group--chemicals,
-    #services .service-scene-group--equipment {
-      display: flex;
-      justify-content: center;
-      align-items: end;
-      flex-wrap: wrap;
-      gap: 6px 2px;
+    #services .service-product-copy {
+      border-top: 1px solid #c7d1da;
+      padding-top: 11px;
+      margin-top: 12px;
     }
-    #services .service-scene-group--chemicals img {
+    #services .service-product-kicker {
+      margin-bottom: 4px;
+      font-size: .65rem;
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    #services .service-product-reference {
+      margin-top: 7px;
+      font-size: .72rem;
+      line-height: 1.45;
+    }
+    #services .service-product-reference a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    #services .service-chemical-a { --left: 0%; --bottom: 25%; --width: 39%; --height: 72%; }
+    #services .service-chemical-b { --left: 21%; --bottom: 28%; --width: 39%; --height: 70%; }
+    #services .service-chemical-c { --left: 43%; --bottom: 26%; --width: 39%; --height: 74%; }
+    #services .service-chemical-d { --left: 65%; --bottom: 24%; --width: 36%; --height: 67%; }
+    #services .service-chemical-e { --left: 6%; --width: 40%; --height: 61%; }
+    #services .service-chemical-f { --left: 32%; --width: 40%; --height: 55%; }
+    #services .service-chemical-g { --left: 57%; --width: 37%; --height: 56%; }
+    #services .service-montage--chemicals img { mix-blend-mode: multiply; }
+    #services .service-accessory-net { --left: 52%; --bottom: 26%; --width: 46%; --height: 70%; }
+    #services .service-accessory-brush { --left: 18%; --bottom: 32%; --width: 53%; --height: 55%; }
+    #services .service-accessory-hose { --left: 0%; --width: 57%; --height: 61%; }
+    #services .service-accessory-analyzer { --left: 3%; --bottom: 36%; --width: 40%; --height: 45%; }
+    #services .service-accessory-robot { --left: 33%; --width: 62%; --height: 63%; }
+    #services .service-accessory-head { --left: 61%; --width: 36%; --height: 26%; }
+    #services .service-equipment-filter { --left: 1%; --width: 42%; --height: 90%; }
+    #services .service-equipment-pump { --left: 53%; --width: 47%; --height: 75%; }
+    #services .service-equipment-heater {
+      --left: 26%;
+      --bottom: -10%;
+      --width: 49%;
+      --height: 91%;
       mix-blend-mode: multiply;
-      width: calc(25% - 2px);
-      height: clamp(58px, 12svh, 114px);
-    }
-    #services .service-scene-group--accessories img {
-      height: clamp(94px, 25svh, 205px);
+      filter: none;
     }
     #services .service-scene-controls {
       position: relative;
@@ -4316,127 +4168,122 @@ section[id]:not(#hero) {
       transform: scale(1.65);
       background: #183d64;
     }
-    #services .service-scene-toggle {
-      position: absolute;
-      right: max(12px, calc((100% - 1152px) / 2));
-      font-size: .96rem;
-    }
+    #services .service-scene-toggle { position: absolute; right: max(12px, calc((100% - 1152px) / 2)); }
     #services .service-scene-toggle[hidden] { display: none; }
-    #services .service-scene-link:focus-visible,
-    #services .service-scene-controls button:focus-visible {
-      outline: 2px solid currentColor;
-      outline-offset: 3px;
-    }
+    #services .service-scene-quote:focus-visible,
+    #services .service-scene-controls button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
     @media (max-width: 650px) {
-      #services .service-scene {
-        min-height: clamp(485px, calc(100svh - 112px), 620px);
-      }
-      #services .service-scene--photo { align-items: end; }
+      #services .service-scene { min-height: clamp(550px, calc(100svh - 112px), 690px); }
       #services .service-scene--photo::after {
-        background: linear-gradient(0deg, rgba(7,21,43,.96), rgba(7,21,43,.8) 43%, rgba(7,21,43,.15) 85%);
+        background: linear-gradient(0deg, rgba(8,18,25,.97), rgba(8,18,25,.84) 52%, rgba(8,18,25,.08) 94%);
       }
-      #services .service-scene-products { gap: 8px; width: calc(100% - 24px); }
-      #services .service-scene-group--chemicals img { width: calc(33.333% - 2px); height: clamp(40px, 9svh, 65px); }
-      #services .service-scene-group--accessories img { height: clamp(75px, 16svh, 114px); }
-      #services .service-scene--products .service-scene-list { gap: 2px 14px; }
-    }
-
-    #services .service-scene-group--equipment {
-      --equipment-height: clamp(90px, 25svh, 220px);
-      align-items: flex-end;
-      flex-wrap: nowrap;
-    }
-    #services .service-scene-group--equipment::before { content: none; }
-    #services .service-equipment-item {
-      position: relative;
-      isolation: isolate;
-      width: calc((100% - 4px) / 3);
-      height: var(--equipment-height);
-    }
-    #services .service-equipment-item::before {
-      content: '';
-      position: absolute;
-      inset: auto 5% -4% 5%;
-      height: 19%;
-      background: radial-gradient(ellipse at center, rgba(20,34,52,.36), rgba(20,34,52,.1) 38%, transparent 72%);
-    }
-    #services .service-equipment-item img {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      mix-blend-mode: multiply;
-      filter: brightness(1.04) saturate(.94);
-    }
-    #services .service-equipment-item--heater img { transform: translateY(13%); }
-    @media (max-width: 650px) {
-      #services .service-scene-group--equipment {
-        --equipment-height: clamp(62px, 14svh, 108px);
+      #services .service-scene h2 { font-size: clamp(2.75rem, 10vw, 4rem); }
+      #services .service-scene-details,
+      #services .service-scene--construction .service-scene-details { grid-template-columns: minmax(0, 1fr); }
+      #services .service-scene-details { margin-top: 20px; padding-top: 12px; }
+      #services .service-scene-products { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+      #services .service-product-family {
+        display: grid;
+        grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+        align-items: center;
+        gap: 12px;
+        border-top: 1px solid #d5dde4;
       }
+      #services .service-product-montage { width: 100%; height: clamp(89px, 13svh, 116px); }
+      #services .service-product-copy { border: 0; padding: 5px 0; margin: 0; }
     }
   </style>
   <div class="service-scenes">
     <article class="service-scene service-scene--photo is-current" id="service-maintenance" aria-labelledby="service-maintenance-title">
       <img src="assets/images/SERVICIOS/ESCENAS/mantenimiento.jpg" alt="" width="1920" height="1440" decoding="async" class="service-scene-image" loading="lazy">
-      <div class="container">
-        <div class="service-scene-copy">
-          <span class="label">Nuestros servicios</span>
-          <h2 id="service-maintenance-title">Mantenimiento y reparación</h2>
-          <div class="service-scene-feature">
-            <button type="button" class="service-scene-link" data-service-modal="contratos-condominios">Pólizas Anuales</button>
-            <p>Visitas programadas, reportes y atención prioritaria para piscinas y fuentes.</p>
-          </div>
-          <ul class="service-scene-list">
-            <li><button type="button" class="service-scene-link" data-service-modal="evaluacion-instalaciones">Evaluación de instalaciones</button></li>
-            <li><button type="button" class="service-scene-link" data-service-modal="rehabilitacion-equipos">Revisión, rehabilitación y reparación técnica de equipos</button></li>
-          </ul>
+      <div class="container service-scene-copy" data-scene-text>
+        <span class="label">Nuestros servicios</span>
+        <h2 id="service-maintenance-title">Mantenimiento y reparación</h2>
+        <div class="service-scene-details">
+            <div class="service-scene-policy">
+              <h3>Pólizas Anuales</h3>
+              <p>Mantenimiento programado para piscinas y fuentes, con visitas, reportes y atención prioritaria durante todo el año.</p>
+              <a class="service-scene-quote" href="https://wa.me/5215550602915?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20P%C3%B3lizas%20Anuales%20de%20Calidad%2021." target="_blank" rel="noopener noreferrer">Consultar pólizas</a>
+            </div>
+            <div>
+              <h3>Evaluación de instalaciones</h3>
+              <p>Revisamos sistemas hidráulicos, eléctricos y equipos. Identificamos riesgos y priorizamos las acciones correctivas.</p>
+            </div>
+            <div>
+              <h3>Revisión, rehabilitación y reparación de equipos</h3>
+              <p>Diagnosticamos bombas, filtros, calentadores y cloradores. Reparamos con refacciones compatibles y verificamos su operación.</p>
+            </div>
         </div>
       </div>
     </article>
 
     <article class="service-scene service-scene--products" id="service-products" aria-labelledby="service-products-title" aria-hidden="true" inert>
       <div class="container">
-        <div class="service-scene-copy">
+        <div class="service-scene-copy" data-scene-text>
           <span class="label">Nuestros servicios</span>
           <h2 id="service-products-title">Químicos, equipos e instalaciones</h2>
-          <ul class="service-scene-list">
-            <li><button type="button" class="service-scene-link" data-service-modal="venta-quimicos">Venta de químicos</button></li>
-            <li><button type="button" class="service-scene-link" data-service-modal="venta-accesorios">Venta de accesorios</button></li>
-            <li><button type="button" class="service-scene-link" data-service-modal="venta-equipos">Venta de equipos</button></li>
-          </ul>
         </div>
-      </div>
-      <div class="service-scene-products">
-        <div class="service-scene-group service-scene-group--chemicals">
-          <img src="assets/images/SERVICIOS/ESCENAS/hit-ok.png" alt="Hit OK, 20 kg" width="420" height="420" decoding="async">
-          <img src="assets/images/SERVICIOS/ESCENAS/krystal-blue.png" alt="Krystal Blue, 20 L" width="420" height="420" decoding="async">
-          <img src="assets/images/SERVICIOS/ESCENAS/tricloro-granular.png" alt="Tricloro granular, 20 kg" width="420" height="420" decoding="async">
-          <img src="assets/images/SERVICIOS/ESCENAS/algisol.png" alt="Algisol, 20 L" width="420" height="420" decoding="async">
-          <img src="assets/images/SERVICIOS/ESCENAS/clorizide.png" alt="Clorizide 91" width="420" height="420" decoding="async">
-          <img src="assets/images/SERVICIOS/ESCENAS/shock-correctivo.png" alt="Shock Correctivo, 1 kg" width="420" height="420" decoding="async">
-          <img src="assets/images/SERVICIOS/ESCENAS/cristalin.png" alt="Cristalin Platinum, 5 L" width="420" height="420" decoding="async">
-        </div>
-        <div class="service-scene-group service-scene-group--accessories">
-          <img src="assets/images/SERVICIOS/MONTAJES/montaje-accesorios.png" alt="Accesorios para limpieza y cuidado de piscinas" decoding="async">
-        </div>
-        <div class="service-scene-group service-scene-group--equipment">
-          <div class="service-equipment-item"><img src="assets/images/SERVICIOS/ESCENAS/filtro.png" alt="Filtro Hayward" width="363" height="480" decoding="async"></div>
-          <div class="service-equipment-item service-equipment-item--heater"><img src="assets/images/SERVICIOS/ESCENAS/caldera.png" alt="Caldera Hayward" width="363" height="480" decoding="async"></div>
-          <div class="service-equipment-item"><img src="assets/images/SERVICIOS/ESCENAS/bomba-calor.png" alt="Bomba de calor Hayward" width="480" height="480" decoding="async"></div>
+        <div class="service-scene-products">
+          <div class="service-product-family">
+            <div class="service-product-montage service-montage--chemicals">
+              <img class="service-chemical-a" src="assets/images/SERVICIOS/ESCENAS/hit-ok.png" alt="Hit OK, 20 kg" width="420" height="420" decoding="async">
+              <img class="service-chemical-b" src="assets/images/SERVICIOS/ESCENAS/krystal-blue.png" alt="Krystal Blue, 20 L" width="420" height="420" decoding="async">
+              <img class="service-chemical-c" src="assets/images/SERVICIOS/ESCENAS/tricloro-granular.png" alt="Tricloro granular, 20 kg" width="420" height="420" decoding="async">
+              <img class="service-chemical-d" src="assets/images/SERVICIOS/ESCENAS/algisol.png" alt="Algisol, 20 L" width="420" height="420" decoding="async">
+              <img class="service-chemical-e" src="assets/images/SERVICIOS/ESCENAS/clorizide.png" alt="Clorizide 91" width="420" height="420" decoding="async">
+              <img class="service-chemical-f" src="assets/images/SERVICIOS/ESCENAS/shock-correctivo.png" alt="Shock Correctivo, 1 kg" width="420" height="420" decoding="async">
+              <img class="service-chemical-g" src="assets/images/SERVICIOS/ESCENAS/cristalin.png" alt="Cristalin Platinum, 5 L" width="420" height="420" decoding="async">
+            </div>
+          <div class="service-product-copy" data-scene-text>
+            <p class="service-product-kicker">Químicos para el cuidado del agua</p>
+            <h3>El producto <strong>para cada necesidad.</strong></h3>
+            <p>Desinfección, balance de pH y alcalinidad, control de algas y asesoría para el tratamiento del agua.</p>
+            <p class="service-product-reference">SPIN Grupo cuenta con certificación <a href="https://spingrupo.mx/quimicos/" target="_blank" rel="noopener noreferrer">ISO 9001</a>. La hoja de seguridad de Algisol se elaboró conforme a la <a href="https://brunnen.com.mx/wp-content/uploads/MSDS-Algisol-biolim.pdf" target="_blank" rel="noopener noreferrer">NOM-018-STPS-2015</a>.</p>
+          </div>
+          </div>
+          <div class="service-product-family">
+            <div class="service-product-montage">
+              <img class="service-accessory-net" src="assets/images/SERVICIOS/ESCENAS/red.png" alt="Red para piscina" width="465" height="465" decoding="async">
+              <img class="service-accessory-brush" src="assets/images/SERVICIOS/ESCENAS/cepillo.png" alt="Cepillo para piscina" width="435" height="209" decoding="async">
+              <img class="service-accessory-hose" src="assets/images/SERVICIOS/ESCENAS/manguera.png" alt="Manguera de aspirado" width="520" height="442" decoding="async">
+              <img class="service-accessory-analyzer" src="assets/images/SERVICIOS/ESCENAS/analizador.png" alt="Analizador de agua" width="360" height="299" decoding="async">
+              <img class="service-accessory-robot" src="assets/images/SERVICIOS/ESCENAS/robot.png" alt="Robot Polaris" width="540" height="540" decoding="async">
+              <img class="service-accessory-head" src="assets/images/SERVICIOS/ESCENAS/cabezal.png" alt="Cabezal de aspirado" width="400" height="230" decoding="async">
+            </div>
+          <div class="service-product-copy" data-scene-text>
+            <h3>Venta de accesorios</h3>
+            <p>Cepillos, redes, mangueras, analizadores y sistemas de aspirado y limpieza automática. Te ayudamos a elegir los compatibles.</p>
+          </div>
+          </div>
+          <div class="service-product-family">
+            <div class="service-product-montage">
+              <img class="service-equipment-filter" src="assets/images/SERVICIOS/ESCENAS/filtro.png" alt="Filtro Hayward" width="363" height="480" decoding="async">
+              <img class="service-equipment-pump" src="assets/images/SERVICIOS/ESCENAS/bomba-calor.png" alt="Bomba de calor Hayward" width="480" height="480" decoding="async">
+              <img class="service-equipment-heater" src="assets/images/SERVICIOS/ESCENAS/caldera.png" alt="Caldera Hayward" width="363" height="480" decoding="async">
+            </div>
+          <div class="service-product-copy" data-scene-text>
+            <h3>Venta de equipos</h3>
+            <p>Bombas, filtros, válvulas, calentadores y cloradores. Te orientamos según la capacidad, el consumo y la compatibilidad.</p>
+          </div>
+          </div>
         </div>
       </div>
     </article>
 
     <article class="service-scene service-scene--photo service-scene--construction" id="service-construction" aria-labelledby="service-construction-title" aria-hidden="true" inert>
       <img src="assets/images/SERVICIOS/ESCENAS/remodelacion.jpg" alt="" width="1280" height="960" decoding="async" class="service-scene-image" loading="lazy">
-      <div class="container">
-        <div class="service-scene-copy">
-          <span class="label">Nuestros servicios</span>
-          <h2 id="service-construction-title">Construcción y remodelación</h2>
-          <p>Renovamos piscinas y fuentes, desde los acabados hasta el rediseño del espacio.</p>
-          <ul class="service-scene-list">
-            <li><button type="button" class="service-scene-link" data-service-modal="remodelacion">Remodelación</button></li>
-            <li><button type="button" class="service-scene-link" data-service-modal="mosaico-rediseno">Mosaico y rediseño</button></li>
-          </ul>
+      <div class="container service-scene-copy" data-scene-text>
+        <span class="label">Nuestros servicios</span>
+        <h2 id="service-construction-title">Construcción y remodelación</h2>
+        <div class="service-scene-details">
+            <div>
+              <h3>Remodelación</h3>
+              <p>Evaluamos el estado de la piscina y renovamos recubrimientos, acabados, instalaciones y equipos por etapas.</p>
+            </div>
+            <div>
+              <h3>Mosaico y rediseño</h3>
+              <p>Instalamos o reponemos mosaico veneciano. Te asesoramos en materiales, patrones y remates para un acabado uniforme y duradero.</p>
+            </div>
         </div>
       </div>
     </article>
@@ -4448,33 +4295,6 @@ section[id]:not(#hero) {
     <button type="button" class="service-scene-toggle" aria-label="Pausar carrusel" hidden>Ⅱ</button>
   </div>
 </section>
-
-<div class="services-modal" id="servicesModal" aria-hidden="true">
-  <div class="services-modal-backdrop" data-services-modal-close></div>
-  <div class="services-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="servicesModalTitle" tabindex="-1">
-    <button class="services-modal-close" type="button" aria-label="Cerrar ventana" data-services-modal-close>
-      <svg viewBox="0 0 36 36">
-        <path d="m20.1211 18 3.4395-3.4395c.5859-.5854.5859-1.5356 0-2.1211-.5859-.5859-1.5352-.5859-2.1211 0l-3.4395 3.4395-3.4395-3.4395c-.5859-.5859-1.5352-.5859-2.1211 0-.5859.5854-.5859 1.5356 0 2.1211l3.4395 3.4395-3.4395 3.4395c-.5859.5854-.5859 1.5356 0 2.1211.293.293.6768.4395 1.0605.4395s.7676-.1465 1.0605-.4395l3.4395-3.4395 3.4395 3.4395c.293.293.6768.4395 1.0605.4395s.7676-.1465 1.0605-.4395c.5859-.5854.5859-1.5356 0-2.1211l-3.4395-3.4395z"></path>
-      </svg>
-    </button>
-    <span class="services-modal-eyebrow" id="servicesModalEyebrow"></span>
-    <div class="services-modal-grid">
-      <div>
-        <h3 class="services-modal-title" id="servicesModalTitle"></h3>
-        <div class="services-modal-body" id="servicesModalBody"></div>
-        <div class="services-modal-actions">
-          <a class="services-modal-link" id="servicesModalLink" href="#" target="_blank" rel="noopener noreferrer">Cotizar por WhatsApp</a>
-        </div>
-      </div>
-      <div class="services-modal-side">
-        <figure class="services-modal-visual" id="servicesModalVisual" hidden>
-          <img id="servicesModalImage" alt="" loading="lazy">
-        </figure>
-        <ul class="services-modal-points" id="servicesModalPoints"></ul>
-      </div>
-    </div>
-  </div>
-</div>
 
 <!-- ─── PRODUCTS (integrated into #services carousel) ─── -->
 <section id="products" style="display:none;" aria-hidden="true"></section>
@@ -5805,7 +5625,6 @@ function closeMobile() { mobileNav.classList.remove('open'); }
   const panels = Array.from(stage.querySelectorAll('.service-scene'));
   const dots = Array.from(section.querySelectorAll('.service-scene-dot'));
   const toggle = section.querySelector('.service-scene-toggle');
-  const modal = document.getElementById('servicesModal');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let active = 0;
   let inView = false;
@@ -5818,7 +5637,7 @@ function closeMobile() { mobileNav.classList.remove('open'); }
     window.clearTimeout(timer);
     if (!inView || paused || moving || document.hidden) return;
     timer = window.setTimeout(function () {
-      if (stage.contains(document.activeElement) || modal.classList.contains('is-open')) {
+      if (stage.contains(document.activeElement)) {
         schedule();
         return;
       }
@@ -5862,19 +5681,24 @@ function closeMobile() { mobileNav.classList.remove('open'); }
       { transform: 'translateX(' + (100 * direction) + '%)' },
       { transform: 'translateX(0)' }
     ], fadeOptions);
-    const oldText = previous.querySelector('.service-scene-copy').animate([
+    function fadeText(panel, keyframes) {
+      return Array.from(panel.querySelectorAll('[data-scene-text]'), function (element) {
+        return element.animate(keyframes, fadeOptions);
+      });
+    }
+    const oldText = fadeText(previous, [
       { opacity: 1 }, { opacity: 0, offset: 0.38 }, { opacity: 0 }
-    ], fadeOptions);
-    const newText = next.querySelector('.service-scene-copy').animate([
+    ]);
+    const newText = fadeText(next, [
       { opacity: 0 }, { opacity: 0, offset: 0.5 }, { opacity: 1, offset: 0.93 }, { opacity: 1 }
-    ], fadeOptions);
+    ]);
 
     window.setTimeout(function () { setCurrent(index); }, duration / 2);
     newSlide.finished.then(function () {
       previous.classList.remove('is-current');
       next.classList.replace('is-entering', 'is-current');
       setCurrent(index);
-      [oldSlide, newSlide, oldText, newText].forEach(function (animation) { animation.cancel(); });
+      [oldSlide, newSlide, ...oldText, ...newText].forEach(function (animation) { animation.cancel(); });
       moving = false;
       schedule();
     });
@@ -5922,192 +5746,6 @@ function closeMobile() { mobileNav.classList.remove('open'); }
     schedule();
   }, { threshold: 0.35 });
   observer.observe(stage);
-})();
-
-(function() {
-  var modal = document.getElementById('servicesModal');
-  if (!modal) return;
-
-  var dialog = modal.querySelector('.services-modal-dialog');
-  var eyebrow = document.getElementById('servicesModalEyebrow');
-  var title = document.getElementById('servicesModalTitle');
-  var body = document.getElementById('servicesModalBody');
-  var points = document.getElementById('servicesModalPoints');
-  var visual = document.getElementById('servicesModalVisual');
-  var image = document.getElementById('servicesModalImage');
-  var link = document.getElementById('servicesModalLink');
-  var closeTargets = Array.prototype.slice.call(modal.querySelectorAll('[data-services-modal-close]'));
-  var cards = Array.prototype.slice.call(document.querySelectorAll('#services [data-service-modal]'));
-  var lastTrigger = null;
-
-  var details = {
-    'venta-quimicos': {
-      eyebrow: 'Venta de qu\u00edmicos',
-      title: 'El agua clara no siempre es perfecta.',
-      body: [
-        'Suministramos qu\u00edmicos profesionales para desinfecci\u00f3n, balance y control preventivo del agua.',
-        'Analizamos el volumen, el uso y las condiciones de tu piscina para lograr agua perfecta y confianza total.'
-      ],
-      points: ['Desinfecci\u00f3n y tratamiento', 'Balance de pH y alcalinidad', 'Prevenci\u00f3n y control de algas', 'Asesor\u00eda de dosificaci\u00f3n'],
-      image: 'assets/images/SERVICIOS/MONTAJES/montaje-quimicos.png',
-      imageAlt: 'Montaje de productos qu\u00edmicos para piscina',
-      href: 'https://wa.me/5215550602915?text=Hola%2C%20quiero%20cotizar%20productos%20qu%C3%ADmicos%20para%20mi%20piscina'
-    },
-    'evaluacion-instalaciones': {
-      eyebrow: 'Diagn\u00f3stico t\u00e9cnico',
-      title: 'Evaluaci\u00f3n precisa para tomar mejores decisiones.',
-      body: [
-        'Realizamos diagn\u00f3stico t\u00e9cnico de instalaciones acu\u00e1ticas para detectar riesgos, optimizar funcionamiento y definir acciones correctivas con precisi\u00f3n.',
-        'Es ideal para conocer el estado real del sistema antes de invertir en mantenimiento, recuperaci\u00f3n o reemplazo de equipo.'
-      ],
-      points: ['Revisi\u00f3n hidr\u00e1ulica y el\u00e9ctrica', 'Evaluaci\u00f3n de equipos instalados', 'Detecci\u00f3n de riesgos y fallas', 'Recomendaciones correctivas priorizadas'],
-      href: 'https://wa.me/5215550602915?text=Hola%2C%20quiero%20cotizar%20una%20evaluaci%C3%B3n%20de%20instalaciones'
-    },
-    'capacitacion': {
-      eyebrow: 'Formaci\u00f3n operativa',
-      title: 'Capacitamos al personal para operar mejor y con menos riesgo.',
-      body: [
-        'Entrenamos equipos de mantenimiento y personal de condominio para que entiendan la operaci\u00f3n b\u00e1sica, el uso correcto de qu\u00edmicos y las se\u00f1ales tempranas de una falla.',
-        'Esto reduce errores cotidianos y mejora la vida \u00fatil de los equipos.'
-      ],
-      points: ['Uso seguro de qu\u00edmicos', 'Rutinas de revisi\u00f3n diaria', 'Operaci\u00f3n b\u00e1sica de equipos', 'Protocolos de seguridad y reporte'],
-      href: 'https://wa.me/5215550602915?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20capacitaci%C3%B3n%20para%20mi%20personal'
-    },
-    'rehabilitacion-equipos': {
-      eyebrow: 'Reparaci\u00f3n y rehabilitaci\u00f3n t\u00e9cnica',
-      title: 'Recuperamos el coraz\u00f3n de tu piscina.',
-      body: [
-        'Diagnosticamos bombas, filtros, calentadores, cloradores y componentes hidr\u00e1ulicos antes de intervenir.',
-        'Reparamos o rehabilitamos lo necesario con soluciones que devuelven el flujo y el desempe\u00f1o al sistema.'
-      ],
-      points: ['Diagn\u00f3stico de funcionamiento', 'Rehabilitaci\u00f3n de componentes', 'Reparaci\u00f3n y refacciones compatibles', 'Pruebas finales de operaci\u00f3n'],
-      href: 'https://wa.me/5215550602915?text=Hola%2C%20quiero%20revisar%20o%20reparar%20mis%20equipos%20de%20piscina'
-    },
-    'venta-accesorios': {
-      eyebrow: 'Venta de accesorios',
-      title: 'Todo para una limpieza eficiente.',
-      body: [
-        'Contamos con soluciones manuales y autom\u00e1ticas para limpieza, aspirado, cepillado y medici\u00f3n del agua.',
-        'Te ayudamos a elegir accesorios compatibles con tu instalaci\u00f3n y con la rutina real de mantenimiento.'
-      ],
-      points: ['Cepillos, redes y mangueras', 'Cabezal y sistemas de aspirado', 'Analizadores de agua', 'Limpieza autom\u00e1tica'],
-      image: 'assets/images/SERVICIOS/MONTAJES/montaje-accesorios.png',
-      imageAlt: 'Montaje de accesorios para piscina',
-      href: 'https://wa.me/5215550602915?text=Hola%2C%20quiero%20cotizar%20accesorios%20para%20mi%20piscina'
-    },
-    'contratos-condominios': {
-      eyebrow: 'P\u00f3lizas anuales',
-      title: 'Mantenimiento programado con respaldo t\u00e9cnico anual.',
-      body: [
-        'Dise\u00f1amos p\u00f3lizas anuales con visitas programadas, seguimiento y atenci\u00f3n prioritaria para que la operaci\u00f3n tenga control real durante todo el a\u00f1o.',
-        'Es una soluci\u00f3n \u00fatil cuando se necesita constancia, previsi\u00f3n de costos y un punto de contacto responsable.'
-      ],
-      points: ['Visitas calendarizadas', 'Atenci\u00f3n a piscinas y fuentes', 'Reportes de seguimiento', 'Respuesta prioritaria ante incidencias'],
-      href: 'https://wa.me/5215550602915?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20p%C3%B3lizas%20anuales'
-    },
-    'venta-equipos': {
-      eyebrow: 'Venta de equipos',
-      title: 'Equipos que hacen la diferencia.',
-      body: [
-        'Suministramos bombas, filtros, calentadores y cloradores para piscinas, fuentes y jacuzzis.',
-        'Seleccionamos cada equipo seg\u00fan capacidad, consumo, compatibilidad y facilidad de mantenimiento.'
-      ],
-      points: ['Bombas de circulaci\u00f3n', 'Filtros y v\u00e1lvulas', 'Calentadores', 'Cloradores y dosificaci\u00f3n'],
-      image: 'assets/images/SERVICIOS/MONTAJES/montaje-equipos.png',
-      imageAlt: 'Montaje de equipos para piscina',
-      href: 'https://wa.me/5215550602915?text=Hola%2C%20quiero%20cotizar%20equipos%20para%20mi%20piscina'
-    },
-    'remodelacion': {
-      eyebrow: 'Remodelaci\u00f3n',
-      title: 'Remodelamos tu piscina, actualizamos tu espacio.',
-      body: [
-        'Realizamos cambio de recubrimiento y remodelaci\u00f3n para mejorar funcionamiento, apariencia y eficiencia.',
-        'Coordinamos acabados, instalaciones y equipos por etapas para darle nueva vida a tu piscina.'
-      ],
-      points: ['Evaluaci\u00f3n del estado actual', 'Renovaci\u00f3n de acabados', 'Actualizaci\u00f3n de instalaciones', 'Ejecuci\u00f3n coordinada por etapas'],
-      href: 'https://wa.me/5215550602915?text=Hola%2C%20quiero%20cotizar%20la%20remodelaci%C3%B3n%20de%20mi%20piscina'
-    },
-    'mosaico-rediseno': {
-      eyebrow: 'Acabados premium',
-      title: 'Mosaico y redise\u00f1o para renovar la imagen de tu piscina.',
-      body: [
-        'Instalamos y reponemos mosaico veneciano con control en alineaci\u00f3n, adherencia y acabado final para que la superficie se vea uniforme y durable.',
-        'Es ideal para proyectos nuevos o para rehabilitaciones donde el acabado visual ya no corresponde al nivel del espacio.'
-      ],
-      points: ['Instalaci\u00f3n completa o parcial', 'Reposici\u00f3n por zonas da\u00f1adas', 'Redise\u00f1o de patrones y remates', 'Asesor\u00eda en selecci\u00f3n de materiales'],
-      href: 'https://wa.me/5215550602915?text=Hola%2C%20quiero%20cotizar%20instalaci%C3%B3n%20de%20mosaico%20veneciano'
-    }
-  };
-
-  function openModal(id, trigger) {
-    var item = details[id];
-    if (!item) return;
-
-    lastTrigger = trigger || null;
-    eyebrow.textContent = item.eyebrow;
-    title.textContent = item.title;
-    title.classList.toggle('is-long', item.title.length > 46);
-    body.replaceChildren();
-    item.body.forEach(function(paragraph) {
-      var paragraphNode = document.createElement('p');
-      paragraphNode.textContent = paragraph;
-      body.appendChild(paragraphNode);
-    });
-    points.replaceChildren();
-    item.points.forEach(function(point) {
-      var pointNode = document.createElement('li');
-      pointNode.textContent = point;
-      points.appendChild(pointNode);
-    });
-    if (visual && image) {
-      if (item.image) {
-        image.src = item.image;
-        image.alt = item.imageAlt || '';
-        visual.hidden = false;
-      } else {
-        visual.hidden = true;
-        image.removeAttribute('src');
-        image.alt = '';
-      }
-    }
-    link.href = item.href;
-
-    modal.classList.add('is-open');
-    modal.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-    dialog.focus();
-  }
-
-  function closeModal() {
-    modal.classList.remove('is-open');
-    modal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-    if (lastTrigger) lastTrigger.focus();
-  }
-
-  cards.forEach(function(card) {
-    card.addEventListener('click', function(event) {
-      if (event.target.closest('a')) return;
-      openModal(card.getAttribute('data-service-modal'), card);
-    });
-
-    card.addEventListener('keydown', function(event) {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        openModal(card.getAttribute('data-service-modal'), card);
-      }
-    });
-  });
-
-  closeTargets.forEach(function(target) {
-    target.addEventListener('click', closeModal);
-  });
-
-  document.addEventListener('keydown', function(event) {
-    if (event.key === 'Escape' && modal.classList.contains('is-open')) {
-      closeModal();
-    }
-  });
 })();
 
 (function() {
