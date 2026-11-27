@@ -5936,8 +5936,6 @@ function closeMobile() { mobileNav.classList.remove('open'); }
   if (!section || !window.IntersectionObserver || !Element.prototype.animate) return;
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (reducedMotion.matches) return;
-
   const photo = section.querySelector('.why-photo');
   const motion = photo.querySelector('.why-photo-motion');
   const image = motion.querySelector('img');
@@ -5946,36 +5944,45 @@ function closeMobile() { mobileNav.classList.remove('open'); }
   const copy = [...section.querySelectorAll('[data-why-reveal]')];
   const navbar = document.querySelector('#navbar');
   let inView = false;
-  let started = false;
-  let settled = false;
+  let played = false;
+  let runId = 0;
   let animations = [];
 
   const entry = new IntersectionObserver(function ([record]) {
     inView = record.isIntersecting;
     if (inView) begin();
   }, { rootMargin: '0px 0px -31% 0px' });
+
+  // Rearm only after the whole section leaves the viewport, not at the trigger line.
+  const exit = new IntersectionObserver(function ([record]) {
+    if (record.isIntersecting) return;
+    clearEntrance();
+    played = false;
+    if (!reducedMotion.matches && record.rootBounds &&
+        record.boundingClientRect.top >= record.rootBounds.bottom) {
+      section.classList.add('why-awaiting');
+    }
+  });
+
   const loader = new MutationObserver(function () {
     if (document.body.classList.contains('preloading')) return;
     loader.disconnect();
     if (inView) begin();
   });
 
-  function finish() {
-    if (settled) return;
-    settled = true;
-    entry.disconnect();
-    loader.disconnect();
+  function clearEntrance() {
+    runId++;
     section.classList.remove('why-awaiting', 'why-entering');
     animations.forEach(animation => animation.cancel());
-    window.removeEventListener('resize', finish);
-    reducedMotion.removeEventListener('change', finish);
+    animations = [];
+    window.removeEventListener('resize', clearEntrance);
   }
 
   async function begin() {
-    if (started || settled || document.body.classList.contains('preloading')) return;
-    started = true;
-    entry.disconnect();
-    window.addEventListener('resize', finish, { once: true });
+    if (played || reducedMotion.matches || document.body.classList.contains('preloading')) return;
+    played = true;
+    const thisRun = ++runId;
+    window.addEventListener('resize', clearEntrance, { once: true });
 
     // Wait briefly for the full-resolution image before showing its entrance.
     if (!image.complete || !image.naturalWidth) {
@@ -5983,16 +5990,16 @@ function closeMobile() { mobileNav.classList.remove('open'); }
         image.decode().then(() => true, () => false),
         new Promise(resolve => window.setTimeout(() => resolve(false), 1500))
       ]);
-      if (!ready) return finish();
+      if (thisRun !== runId) return;
+      if (!ready) return clearEntrance();
     }
-    if (settled) return;
 
     const sectionBox = section.getBoundingClientRect();
     const photoBox = photo.getBoundingClientRect();
     const navHeight = navbar ? navbar.getBoundingClientRect().height : 0;
     const available = Math.min(sectionBox.height, window.innerHeight - navHeight);
     const square = Math.round(Math.min(360, sectionBox.width - 44, available * .66));
-    if (square < 140 || photoBox.width === 0 || photoBox.height === 0) return finish();
+    if (square < 140 || photoBox.width === 0 || photoBox.height === 0) return clearEntrance();
 
     const initial = {
       left: ((sectionBox.width - square) / 2 + sectionBox.left - photoBox.left) + 'px',
@@ -6003,8 +6010,9 @@ function closeMobile() { mobileNav.classList.remove('open'); }
     const final = { left: '0px', top: '0px', width: photoBox.width + 'px', height: photoBox.height + 'px' };
     const glide = { duration: 1420, fill: 'both', easing: 'linear' };
 
-    section.classList.replace('why-awaiting', 'why-entering');
-    animations = [
+    section.classList.remove('why-awaiting');
+    section.classList.add('why-entering');
+    const currentAnimations = animations = [
       motion.animate([
         initial,
         { ...initial, offset: .27, easing: 'cubic-bezier(.62,.03,.21,1)' },
@@ -6027,14 +6035,18 @@ function closeMobile() { mobileNav.classList.remove('open'); }
       ], { delay: 720 + index * 135, duration: 465, fill: 'both', easing: 'ease-out' }))
     ];
 
-    await Promise.allSettled(animations.map(animation => animation.finished));
-    finish();
+    await Promise.allSettled(currentAnimations.map(animation => animation.finished));
+    if (thisRun === runId) clearEntrance();
   }
 
-  section.classList.add('why-awaiting');
-  reducedMotion.addEventListener('change', finish);
-  loader.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  reducedMotion.addEventListener('change', function () {
+    if (reducedMotion.matches) clearEntrance();
+  });
+  if (document.body.classList.contains('preloading')) {
+    loader.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  }
   entry.observe(shell);
+  exit.observe(section);
 })();
 
 (function initServiceScenes() {
