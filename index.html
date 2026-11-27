@@ -5034,11 +5034,111 @@ section[id]:not(#hero) {
 
 <!-- ─── CONTACT ─── -->
 <section id="contact" class="section">
+  <style>
+    #contact.section {
+      padding-block: clamp(18px, 3.5svh, 48px);
+    }
+
+    #contact .contact-grid {
+      gap: clamp(22px, 4vw, 52px);
+      align-items: center;
+    }
+
+    #contact .contact-info h2 {
+      font-size: clamp(2.35rem, 4.3vw, 3.2rem);
+      line-height: 1.02;
+      margin-bottom: 10px;
+    }
+
+    #contact .contact-info > p { margin-bottom: 16px; }
+    #contact .contact-info .label { margin-bottom: 8px; }
+
+    #contact .contact-details {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 10px;
+      margin-bottom: 14px;
+    }
+
+    #contact .contact-detail { gap: 8px; }
+    #contact .contact-detail-icon { width: 32px; height: 32px; }
+    #contact .contact-detail-text { min-width: 0; }
+    #contact .contact-detail-text a,
+    #contact .contact-detail-text span { overflow-wrap: anywhere; }
+
+    #contact .contact-social-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    #contact .contact-social-actions .btn {
+      min-width: 0;
+      min-height: 40px;
+      padding: 8px 10px;
+      justify-content: center;
+      text-align: center;
+      white-space: normal;
+      font-size: .82rem;
+      line-height: 1.25;
+    }
+
+    #contact .contact-social-actions svg { flex: 0 0 auto; }
+
+    #contact .contact-form-wrap { padding: clamp(16px, 2.5vw, 32px); }
+    #contact .contact-form-intro { margin-bottom: 14px; font-size: .88rem; }
+    #contact .form-group { min-width: 0; margin-bottom: 10px; }
+    #contact .form-group label { margin-bottom: 4px; }
+    #contact .form-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    #contact .form-group input,
+    #contact .form-group textarea,
+    #contact .form-group select { padding: 9px 10px; min-height: 40px; }
+    #contact .form-group select {
+      display: block;
+      width: 100%;
+      border: 1.5px solid rgba(26,58,110,.1);
+      border-radius: 10px;
+      color: var(--text-dark);
+      background: var(--off-white);
+      font: inherit;
+      font-size: .92rem;
+      cursor: pointer;
+    }
+    #contact .form-group select:focus-visible { outline: 2px solid var(--royal); outline-offset: 2px; }
+    #contact .form-group textarea { display: block; height: clamp(62px, 11svh, 104px); }
+    #contact .form-submit { min-height: 42px; padding-block: 9px; }
+    #contact .form-note { margin-top: 7px; line-height: 1.4; }
+
+    @media (min-width: 820px) {
+      #contact .contact-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr); }
+    }
+
+    @media (max-width: 819px) {
+      #contact .contact-grid { gap: 18px; }
+      #contact .contact-info h2 br { display: none; }
+    }
+
+    @media (max-width: 540px) {
+      #contact.section { padding-block: 16px; }
+      #contact .contact-info h2 { font-size: clamp(1.95rem, 7.5vw, 2.55rem); }
+      #contact .contact-info > p { font-size: .9rem; line-height: 1.4; margin-bottom: 12px; }
+      #contact .contact-details { gap: 9px; margin-bottom: 10px; }
+      #contact .contact-detail-icon { display: none; }
+      #contact .contact-detail-text a,
+      #contact .contact-detail-text span { font-size: .82rem; line-height: 1.4; }
+      #contact .contact-form-wrap { padding: 14px 12px; }
+      #contact .contact-form-intro { margin-bottom: 10px; }
+      #contact .form-group label { font-size: .76rem; line-height: 1.35; }
+      #contact .form-group input,
+      #contact .form-group textarea,
+      #contact .form-group select { font-size: 16px; }
+    }
+  </style>
   <div class="container">
     <div class="contact-grid">
       <div class="contact-info fade-up visible">
         <span class="label">Contacto</span>
-        <h2>Estamos aquí<br>para ayudarte</h2>
+        <h2>Estamos aquí<br> para ayudarte</h2>
         <p>Cuéntanos tu proyecto o necesidad. Nuestro equipo técnico responderá con un diagnóstico claro y una propuesta honesta.</p>
         <div class="contact-details">
           <div class="contact-detail">
@@ -5085,7 +5185,7 @@ section[id]:not(#hero) {
             </div>
           </div>
         </div>
-        <div class="contact-social-actions" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;">
+        <div class="contact-social-actions">
           <a href="https://wa.me/5215550602915?text=Hola%2C%20quiero%20contactar%20a%20Calidad%2021" class="btn btn-wa" target="_blank" rel="noopener noreferrer">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>
             Escribir por WhatsApp
@@ -5106,7 +5206,7 @@ section[id]:not(#hero) {
       </div>
       <div class="contact-form-wrap fade-up visible">
         <h3 style="font-size:1.4rem;color:var(--royal-dark);margin-bottom:6px;">Envíanos un mensaje</h3>
-        <p style="font-size:0.88rem;margin-bottom:28px;">Te responderemos a la brevedad posible.</p>
+        <p class="contact-form-intro">Te responderemos a la brevedad posible.</p>
         <form id="contactForm" onsubmit="handleSubmit(event)">
           <div class="form-row">
             <div class="form-group">
@@ -5118,25 +5218,27 @@ section[id]:not(#hero) {
               <input type="tel" id="phone" placeholder="55 xxxx xxxx" required="">
             </div>
           </div>
-          <div class="form-group">
-            <label for="email">Correo electrónico</label>
-            <input type="email" id="email" placeholder="tu@correo.com">
-          </div>
-          <div class="form-group">
-            <label for="service">Servicio de interés</label>
-            <select id="service" style="width:100%;padding:13px 16px;border:1.5px solid rgba(26,58,110,0.1);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:0.92rem;color:var(--text-dark);background:var(--off-white);outline:none;cursor:pointer;">
-              <option value="">Seleccionar...</option>
-              <option>Venta de químicos</option>
-              <option>Evaluación de instalaciones</option>
-              <option>Capacitación</option>
-              <option>Revisión, rehabilitación y reparación técnica de equipos</option>
-              <option>Venta de accesorios</option>
-              <option>Venta de equipos</option>
-              <option>Pólizas anuales</option>
-              <option>Mosaico y rediseño</option>
-              <option>Remodelación</option>
-              <option>Otro</option>
-            </select>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Correo electrónico</label>
+              <input type="email" id="email" placeholder="tu@correo.com">
+            </div>
+            <div class="form-group">
+              <label for="service">Servicio de interés</label>
+              <select id="service">
+                <option value="">Seleccionar...</option>
+                <option>Venta de químicos</option>
+                <option>Evaluación de instalaciones</option>
+                <option>Capacitación</option>
+                <option>Revisión, rehabilitación y reparación técnica de equipos</option>
+                <option>Venta de accesorios</option>
+                <option>Venta de equipos</option>
+                <option>Pólizas anuales</option>
+                <option>Mosaico y rediseño</option>
+                <option>Remodelación</option>
+                <option>Otro</option>
+              </select>
+            </div>
           </div>
           <div class="form-group">
             <label for="msg">Tu proyecto o consulta</label>
