@@ -5034,59 +5034,26 @@ section[id]:not(#hero) {
 <section id="why" class="section">
   <style>
     #why {
-      position: relative;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 12% 18%, rgba(127, 191, 232, 0.18) 0%, transparent 32%),
-        linear-gradient(180deg, rgba(232, 244, 252, 0.9) 0%, rgba(247, 250, 253, 0.98) 100%);
-    }
-
-    #why::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(120deg, rgba(255,255,255,0.32) 0%, transparent 36%),
-        radial-gradient(circle at 80% 22%, rgba(74,159,212,0.08) 0%, transparent 28%);
-      pointer-events: none;
-    }
-
-    #why .container {
-      position: relative;
-      z-index: 2;
+      padding-block: clamp(32px, 6svh, 72px);
+      background: linear-gradient(180deg, #f0f7fc, #fbfdff);
     }
 
     #why .why-section-shell {
       display: grid;
-      gap: 28px;
+      gap: clamp(26px, 5svh, 52px);
     }
 
-    #why .why-intro-card,
-    #why .why-pillars-card,
-    #why .why-purpose-card,
-    #why .why-trust-card {
-      background: rgba(255,255,255,0.62);
-      border: 1px solid rgba(74,159,212,0.12);
-      border-radius: 28px;
-      backdrop-filter: blur(16px) saturate(140%);
-      -webkit-backdrop-filter: blur(16px) saturate(140%);
-      box-shadow:
-        0 12px 40px rgba(26,58,110,0.08),
-        inset 0 1px 0 rgba(255,255,255,0.65);
-    }
-
-    #why .why-intro-card {
-      padding: 42px;
+    #why .why-intro {
       display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
-      gap: 28px;
-      align-items: start;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: clamp(24px, 5vw, 72px);
+      align-items: center;
     }
 
     #why .why-intro-copy h2 {
       display: grid;
       gap: clamp(12px, 2vw, 24px);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       color: var(--royal-dark);
       font-family: 'DM Sans', sans-serif;
       font-size: clamp(1.85rem, 3.8vw, 3.55rem);
@@ -5094,251 +5061,72 @@ section[id]:not(#hero) {
       letter-spacing: -0.035em;
     }
 
-    #why .why-intro-details {
-      display: grid;
-      gap: 16px;
-      align-self: center;
-      min-width: 0;
-    }
-
-    #why .why-team-copy {
-      display: grid;
-      gap: 10px;
-      color: var(--text-mid);
-    }
-
-    #why .why-team-copy strong {
-      color: var(--royal-dark);
-    }
-
-    #why .why-intro-copy p {
-      max-width: 62ch;
-      font-size: 1.02rem;
-      line-height: 1.8;
-      color: var(--text-mid);
-    }
+    #why .why-intro-copy p { max-width: 44ch; }
+    #why .why-intro-details, #why .why-team-copy { display: grid; gap: 12px; }
+    #why .why-team-copy strong { color: var(--royal-dark); }
 
     #why .why-intro-metrics {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
+      gap: 16px;
+      margin-top: 6px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(26,58,110,0.18);
     }
 
-    #why .why-metric {
-      padding: 18px 20px;
-      border-radius: 20px;
-      background: rgba(232,244,252,0.65);
-      border: 1px solid rgba(74,159,212,0.12);
-    }
+    #why .why-metric { padding: 0; }
 
     #why .why-metric strong {
       display: block;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2rem;
-      line-height: 1;
       color: var(--royal);
-      margin-bottom: 6px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.75rem, 3vw, 2.3rem);
+      line-height: 1;
+      margin-bottom: 5px;
     }
 
     #why .why-metric span {
       display: block;
-      font-size: 0.86rem;
-      line-height: 1.5;
       color: var(--text-mid);
+      font-size: 0.87rem;
+      line-height: 1.45;
     }
 
-    #why .why-pillars-card {
-      padding: 34px;
+    #why .why-purpose {
+      border-top: 1px solid rgba(26,58,110,0.18);
+      padding-top: clamp(18px, 3svh, 32px);
     }
 
-    #why .why-pillars-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    #why .why-pillar {
-      padding: 22px 20px;
-      border-radius: 22px;
-      background: rgba(255,255,255,0.58);
-      border: 1px solid rgba(26,58,110,0.08);
-      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
-    }
-
-    #why .why-pillar:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 14px 30px rgba(26,58,110,0.08);
-      border-color: rgba(74,159,212,0.2);
-    }
-
-    #why .why-pillar-index {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 38px;
-      height: 38px;
-      margin-bottom: 16px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--royal), var(--sky));
-      color: var(--white);
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.05rem;
-      font-weight: 600;
-      box-shadow: 0 8px 18px rgba(26,58,110,0.16);
-    }
-
-    #why .why-pillar h3 {
-      font-size: 1.08rem;
+    #why .why-purpose > h3 {
+      margin-bottom: 14px;
       color: var(--royal-dark);
-      margin-bottom: 8px;
-    }
-
-    #why .why-pillar p {
-      font-size: 0.9rem;
-      line-height: 1.7;
-      color: var(--text-mid);
-    }
-
-    #why .why-purpose-card {
-      padding: 38px;
-    }
-
-    #why .why-purpose-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 24px;
-    }
-
-    #why .why-purpose-head h3 {
-      color: var(--royal-dark);
-      margin: 0;
-    }
-
-    #why .why-purpose-label {
-      display: inline-flex;
-      align-items: center;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: rgba(74,159,212,0.1);
-      border: 1px solid rgba(74,159,212,0.16);
-      color: var(--royal);
-      font-size: 0.76rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      font-weight: 500;
     }
 
     #why .why-purpose-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-    }
-
-    #why .why-purpose-block {
-      padding: 28px;
-      border-radius: 24px;
-      background: linear-gradient(180deg, rgba(255,255,255,0.66) 0%, rgba(232,244,252,0.46) 100%);
-      border: 1px solid rgba(26,58,110,0.08);
+      gap: clamp(20px, 4vw, 48px);
     }
 
     #why .why-purpose-block h4 {
-      font-family: 'DM Sans', sans-serif;
+      margin-bottom: 6px;
+      color: var(--royal);
       font-size: 0.8rem;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--sky);
-      margin-bottom: 14px;
     }
 
-    #why .why-purpose-block p {
-      font-size: 0.94rem;
-      line-height: 1.85;
-      color: var(--text-mid);
-    }
-
-    #why .why-trust-card {
-      padding: 32px 34px;
-      display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
-      gap: 24px;
-      align-items: center;
-    }
-
-    #why .why-trust-copy h3 {
-      color: var(--royal-dark);
-      margin-bottom: 10px;
-    }
-
-    #why .why-trust-copy p {
-      font-size: 0.96rem;
-      line-height: 1.8;
-      color: var(--text-mid);
-      max-width: 58ch;
-    }
-
-    #why .why-trust-points {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    #why .why-trust-point {
-      padding: 16px 18px;
-      border-radius: 18px;
-      background: rgba(255,255,255,0.52);
-      border: 1px solid rgba(74,159,212,0.1);
-      font-size: 0.88rem;
-      font-weight: 500;
-      color: var(--royal-dark);
-      text-align: center;
-    }
-
-    @media (max-width: 1024px) {
-      #why .why-intro-card,
-      #why .why-trust-card,
-      #why .why-purpose-grid,
-      #why .why-pillars-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
+    #why .why-purpose-block p { font-size: 0.94rem; }
 
     @media (max-width: 768px) {
-      #why .why-intro-card,
-      #why .why-pillars-grid,
-      #why .why-purpose-grid,
-      #why .why-trust-card,
-      #why .why-trust-points {
-        grid-template-columns: 1fr;
-      }
-
-      #why .why-intro-card,
-      #why .why-pillars-card,
-      #why .why-purpose-card,
-      #why .why-trust-card {
-        padding: 26px 20px;
-        border-radius: 24px;
-      }
-
-      #why .why-purpose-block,
-      #why .why-pillar {
-        padding: 20px 18px;
-      }
-
-      #why .why-intro-copy p,
-      #why .why-trust-copy p,
-      #why .why-purpose-block p {
-        font-size: 0.92rem;
-      }
+      #why .why-intro,
+      #why .why-purpose-grid { grid-template-columns: 1fr; }
     }
-  
-</style>
+  </style>
 
   <div class="container">
     <div class="why-section-shell">
-      <div class="why-intro-card fade-up visible">
+      <div class="why-intro fade-up visible">
         <div class="why-intro-copy">
           <span class="label">Una mirada integral</span>
           <h2>
@@ -5365,11 +5153,8 @@ section[id]:not(#hero) {
         </div>
       </div>
 
-      <div class="why-purpose-card fade-up visible">
-        <div class="why-purpose-head">
-          <h3>Misión y Visión</h3>
-          <span class="why-purpose-label">Dirección de la firma</span>
-        </div>
+      <div class="why-purpose fade-up visible">
+        <h3>Misión y Visión</h3>
         <div class="why-purpose-grid">
           <div class="why-purpose-block">
             <h4>Misión</h4>
