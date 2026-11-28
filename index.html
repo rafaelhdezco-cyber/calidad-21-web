@@ -5616,6 +5616,61 @@ section[id]:not(#hero) {
       object-position: var(--photo-focus, center);
     }
 
+    #trayectoria .trajectory-chemical-studio {
+      background: #9cb8ce url('assets/images/trayectoria/fondo-estudio-quimicos.jpg') center / cover no-repeat;
+      overflow: hidden;
+    }
+
+    #trayectoria .trajectory-chemical-scene {
+      position: absolute;
+      inset: 0;
+      container-type: size;
+      isolation: isolate;
+    }
+
+    #trayectoria .trajectory-chemical-set {
+      position: absolute;
+      left: 50%;
+      top: 54%;
+      width: 100%;
+      width: min(100cqw, 99cqh);
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+    }
+
+    #trayectoria .trajectory-chemical-set::before,
+    #trayectoria .trajectory-chemical-pack::before {
+      content: '';
+      position: absolute;
+      background: radial-gradient(ellipse, rgba(20, 44, 68, .30), rgba(20, 44, 68, .10) 48%, transparent 72%);
+      pointer-events: none;
+    }
+
+    #trayectoria .trajectory-chemical-set::before {
+      inset: auto 5% 5% 7%;
+      height: 22%;
+    }
+
+    #trayectoria .trajectory-chemical-pack {
+      position: absolute;
+      left: var(--pack-x);
+      bottom: var(--pack-y);
+      width: var(--pack-size);
+      aspect-ratio: 1;
+    }
+
+    #trayectoria .trajectory-chemical-pack::before {
+      bottom: calc(var(--pack-foot) - 5%);
+      left: 23%;
+      width: 66%;
+      height: 13%;
+    }
+
+    #trayectoria .trajectory-chemical-pack img {
+      clip-path: var(--pack-outline);
+      object-fit: contain;
+    }
+
     #trayectoria .trajectory-photo figcaption {
       position: absolute;
       inset: auto 0 0;
@@ -5703,7 +5758,21 @@ section[id]:not(#hero) {
           <h3>Los primeros servicios</h3>
           <p>Comenzamos con el suministro de químicos para el cuidado del agua y con correcciones técnicas para mejorar la operación de las instalaciones.</p>
         </div>
-        <div class="trajectory-photo" data-photo-slot="inicios"></div>
+        <figure class="trajectory-photo trajectory-chemical-studio" data-photo-slot="inicios" aria-label="Químicos para piscinas en un montaje de estudio">
+          <div class="trajectory-chemical-scene">
+            <div class="trajectory-chemical-set">
+              <div class="trajectory-chemical-pack" style="--pack-x:6%;--pack-y:19%;--pack-size:57%;--pack-foot:3%;--pack-outline:polygon(14% 28.3%,15% 21.2%,17.1% 14.8%,19.5% 11.4%,23.1% 8.6%,34.5% 6.2%,47.9% 5.5%,62.6% 6.4%,71.2% 8.1%,76% 8.1%,80.2% 9%,82.9% 11.2%,83.8% 15.5%,86% 24%,87.9% 30.5%,87.6% 37.6%,86% 48.8%,84.8% 63.3%,83.6% 76.4%,83.3% 83.1%,81.2% 88.1%,78.3% 91.2%,74% 94%,66.7% 95.5%,54.3% 96.4%,39.8% 96.9%,31.9% 96.4%,26.4% 94.3%,22.6% 91%,20.5% 85.5%,19.3% 77.6%,17.9% 64.8%,16.7% 55%,15.2% 42.6%,14.3% 34.5%);">
+                <img src="assets/images/SERVICIOS/ESCENAS/algisol.png" width="420" height="420" alt="Algisol" loading="lazy" decoding="async">
+              </div>
+              <div class="trajectory-chemical-pack" style="--pack-x:47%;--pack-y:13%;--pack-size:50%;--pack-foot:8%;--pack-outline:polygon(17.9% 11.2%,21.4% 8.3%,29.3% 7.1%,39.5% 6.7%,52.4% 6.2%,63.6% 6.7%,73.3% 7.1%,79.8% 8.3%,83.3% 11.4%,83.3% 15%,82.1% 17.4%,83.3% 19.8%,82.6% 22.9%,80% 25.7%,78.8% 29.5%,77.1% 49.5%,75.5% 67.4%,74.3% 78.6%,72.6% 84.3%,70.5% 86.9%,68.1% 89%,63.3% 91.4%,57.4% 92.6%,50.5% 93.1%,42.6% 92.6%,37.6% 91.4%,32.1% 88.8%,29% 86.2%,27.1% 82.6%,25.5% 72.4%,23.8% 55%,22.4% 40%,21.4% 29.3%,20.7% 25.2%,18.6% 23.3%,17.6% 20.2%,18.1% 16.7%,17.6% 14.3%);">
+                <img src="assets/images/SERVICIOS/ESCENAS/tricloro-granular.png" width="420" height="420" alt="Tricloro granular" loading="lazy" decoding="async">
+              </div>
+              <div class="trajectory-chemical-pack" style="--pack-x:33%;--pack-y:4%;--pack-size:32%;--pack-foot:8%;--pack-outline:polygon(20.7% 15%,23.3% 11.7%,28.1% 10%,35.7% 8.8%,44.3% 8.3%,54.8% 8.3%,64.3% 8.6%,72.6% 10.2%,76.7% 11.7%,79.3% 14.5%,79.5% 17.9%,78.6% 22.9%,78.3% 32.6%,77.1% 52.1%,76.2% 69.3%,75.2% 81.2%,73.6% 85.5%,70.5% 88.6%,65.7% 91.4%,58.6% 93.1%,50% 93.6%,42.1% 93.1%,35.2% 91.7%,29.3% 88.8%,26.7% 86%,24.8% 81.9%,23.8% 73.8%,23.1% 62.4%,22.4% 49.3%,21.9% 37.9%,21.2% 28.3%,20.7% 23.1%);">
+                <img src="assets/images/SERVICIOS/ESCENAS/shock-correctivo.png" width="420" height="420" alt="Shock Correctivo" loading="lazy" decoding="async">
+              </div>
+            </div>
+          </div>
+        </figure>
       </li>
       <li class="trajectory-entry">
         <div class="trajectory-copy">
