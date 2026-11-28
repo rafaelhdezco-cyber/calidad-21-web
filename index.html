@@ -5998,74 +5998,205 @@ section[id]:not(#hero) {
       #contact .form-group textarea { height: clamp(68px, 8.5svh, 83px); }
     }
 
-    @media (max-width: 650px) {
-      #contact.section { padding-block: 18px; scroll-margin-top: 64px; }
-      #contact .contact-grid { gap: 14px; }
-      #contact .contact-info h2 { font-size: var(--phone-section-title); }
-      #contact .contact-info .contact-intro,
-      #contact .contact-detail dd, #contact .form-group label, #contact .form-submit {
-        font-size: var(--phone-body);
-        line-height: var(--phone-body-line);
+    #contact .contact-switch,
+    #contact .contact-intro-short { display: none; }
+
+    @media (max-width: 650px), (orientation: landscape) and (max-height: 500px) and (hover: none) and (pointer: coarse) {
+      #contact.section {
+        display: flex;
+        align-items: center;
+        min-height: calc(100svh - var(--contact-nav-offset, 64px));
+        padding: clamp(12px, 3.2svh, 27px) 0;
+        scroll-margin-top: var(--contact-nav-offset, 64px);
+        background: linear-gradient(160deg, #edf4f9 0%, #f7f9fb 62%, #eef4f8 100%);
       }
-      #contact .contact-detail dt,
-      #contact .contact-social-heading, #contact .form-note { font-size: var(--phone-caption); }
-      #contact .contact-form-wrap { padding: 12px; }
-      #contact .form-group { margin-bottom: 8px; }
-      #contact .form-group :is(input, select, textarea) { font-size: 1rem; }
+      #contact .container { width: 100%; max-width: 460px; padding-inline: clamp(12px, 4vw, 20px); }
+      #contact .contact-grid { display: block; }
+      #contact .contact-heading { text-align: center; }
+      #contact .contact-info .contact-overline {
+        margin-bottom: 4px;
+        color: #255881;
+        font-size: .72rem;
+        font-weight: 700;
+      }
+      #contact .contact-info h2 {
+        max-width: 19ch;
+        margin: 0 auto 5px;
+        font-size: clamp(1.5rem, 6.8vw, 2.12rem);
+        letter-spacing: -.04em;
+        line-height: 1.05;
+        text-wrap: balance;
+      }
+      #contact .contact-info .contact-intro {
+        max-width: 35ch;
+        margin: 0 auto 9px;
+        font-size: .84rem;
+        line-height: 1.35;
+      }
+      #contact .contact-intro-full { display: none; }
+      #contact .contact-intro-short { display: inline; }
+      #contact .contact-switch:not([hidden]) {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 3px;
+        margin: 0 auto 9px;
+        padding: 3px;
+        background: #e3ecf3;
+        border: 1px solid #d5e2ed;
+      }
+      #contact .contact-switch button {
+        min-height: 39px;
+        padding: 4px;
+        border: 0;
+        background: transparent;
+        color: #243e57;
+        font: 600 .83rem / 1.12 'DM Sans', sans-serif;
+        cursor: pointer;
+      }
+      #contact .contact-switch button[aria-pressed="true"] {
+        background: #fff;
+        color: #113b61;
+        font-weight: 700;
+        box-shadow: 0 1px 5px rgba(17,52,84,.12);
+      }
+      #contact [data-contact-view="message"] .contact-channels,
+      #contact [data-contact-view="details"] .contact-form-wrap { display: none; }
+      #contact :is(.contact-channels, .contact-form-wrap) {
+        padding: clamp(10px, 3.2vw, 15px);
+        border: 1px solid #dce6ee;
+        background: #fff;
+        box-shadow: 0 6px 20px rgba(19,52,81,.07);
+      }
+      #contact .contact-form-wrap { margin-top: 9px; }
+      #contact .contact-switch:not([hidden]) ~ .contact-channels,
+      #contact [data-contact-view] .contact-form-wrap { margin-top: 0; }
+      #contact #contactForm { display: grid; gap: clamp(5px, 1.55svh, 11px); }
+      #contact .form-row { gap: 9px; }
+      #contact .form-group { margin: 0; }
+      #contact .form-group label {
+        margin-bottom: 3px;
+        color: #263c52;
+        font: 600 .79rem / 1.2 'DM Sans', sans-serif;
+      }
+      #contact .form-group :is(input, select, textarea) {
+        min-height: 44px;
+        padding: 7px 8px;
+        font-size: 1rem;
+        line-height: 1.2;
+        border-radius: 3px;
+      }
+      #contact .form-group textarea { height: clamp(49px, 9svh, 77px); }
+      #contact .form-submit {
+        min-height: 44px;
+        padding: 5px 15px 5px 6px;
+        font-size: .85rem;
+        margin: 0;
+      }
+      #contact .form-note { margin: 0; font-size: .76rem; line-height: 1.28; }
+      #contact .contact-details {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px 10px;
+        margin-bottom: 15px;
+      }
+      #contact .contact-detail { padding-left: 23px; }
+      #contact .contact-detail :is(dt, dd) { margin: 0; }
+      #contact .contact-detail dt, #contact .contact-social-heading { font-size: .75rem; }
+      #contact .contact-detail dd { margin-top: 2px; font-size: .87rem; line-height: 1.35; }
+      #contact .contact-detail-mark {
+        display: block;
+        inset: 1px auto auto 0;
+        width: 16px;
+        height: 16px;
+        transform: none;
+      }
+      #contact .contact-detail:is(:first-child, :last-child) { grid-column: 1 / -1; }
+      #contact .contact-social-heading { margin: 0 0 6px; }
+      #contact .contact-social-actions { gap: clamp(6px, 3vw, 12px); }
+    }
+
+    @media (max-width: 360px) and (max-height: 620px) {
+      #contact.section { padding-block: 11px; }
+      #contact .contact-info .contact-intro { margin-bottom: 7px; }
+      #contact .contact-switch:not([hidden]) { margin-bottom: 7px; }
+      #contact #contactForm { gap: 6px; }
+    }
+
+    @media (orientation: landscape) and (max-height: 500px) and (hover: none) and (pointer: coarse) {
+      #contact.section { padding-block: 8px; }
+      #contact .container { max-width: 780px; }
+      #contact .contact-grid {
+        display: grid;
+        grid-template-columns: minmax(0, .72fr) minmax(0, 1fr);
+        gap: 12px;
+        align-items: center;
+      }
+      #contact [data-contact-view="details"] { grid-template-columns: minmax(0, 1fr); }
+      #contact [data-contact-view="details"] .contact-info { max-width: 480px; width: 100%; margin-inline: auto; }
+      #contact .contact-info h2 { font-size: clamp(1.35rem, 5.4svh, 1.75rem); }
+      #contact #contactForm { gap: 5px; }
+      #contact .form-group textarea { height: 44px; }
     }
   </style>
   <div class="container">
     <div class="contact-grid">
       <div class="contact-info fade-up visible">
-        <p class="contact-overline">Contacto</p>
-        <h2 id="contact-title">¿Listo para tener una <strong>piscina impecable?</strong></h2>
-        <p class="contact-intro">Cuéntanos qué necesitas. Te orientamos con un diagnóstico claro y una propuesta honesta.</p>
-        <dl class="contact-details">
-          <div class="contact-detail">
-            <dt><svg class="contact-detail-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Correo electrónico</dt>
-            <dd>
-              <a href="mailto:calidad.veintiuno@gmail.com">calidad.veintiuno@gmail.com</a>
-            </dd>
+        <div class="contact-heading">
+          <p class="contact-overline">Contacto</p>
+          <h2 id="contact-title">¿Listo para tener una <strong>piscina impecable?</strong></h2>
+          <p class="contact-intro"><span class="contact-intro-full">Cuéntanos qué necesitas. Te orientamos con un diagnóstico claro y una propuesta honesta.</span><span class="contact-intro-short">Cuéntanos qué necesitas y te orientamos.</span></p>
+        </div>
+        <div class="contact-switch" role="group" aria-label="Opciones de contacto" hidden>
+          <button type="button" data-contact-panel="message" aria-controls="contact-message" aria-pressed="true">Escríbenos</button>
+          <button type="button" data-contact-panel="details" aria-controls="contact-channels" aria-pressed="false">Datos y redes</button>
+        </div>
+        <div class="contact-channels" id="contact-channels">
+          <dl class="contact-details">
+            <div class="contact-detail">
+              <dt><svg class="contact-detail-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Correo electrónico</dt>
+              <dd>
+                <a href="mailto:calidad.veintiuno@gmail.com">calidad.veintiuno@gmail.com</a>
+              </dd>
+            </div>
+            <div class="contact-detail">
+              <dt><svg class="contact-detail-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.2 3.5H4.7c-.8 0-1.4.7-1.3 1.5A17.8 17.8 0 0 0 19 20.6c.8.1 1.5-.5 1.5-1.3v-2.5l-4.4-2-1.8 1.8a13 13 0 0 1-6.9-6.9l1.8-1.8z"/></svg>Teléfono de oficina</dt>
+              <dd><a href="tel:5554467466">55 5446 7466</a></dd>
+            </div>
+            <div class="contact-detail">
+              <dt><svg class="contact-detail-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-13 7.2l-4 1 1-3.8a8.5 8.5 0 1 1 16-4.4Z"/><path d="M8.5 9.5c.8 2.8 2.2 4.2 5 5"/></svg>WhatsApp</dt>
+              <dd>
+                <a href="https://wa.me/5215550602915" target="_blank" rel="noopener noreferrer">55 5060 2915</a>
+              </dd>
+            </div>
+            <div class="contact-detail">
+              <dt><svg class="contact-detail-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 10c0 5-7 10-7 10s-7-5-7-10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.1"/></svg>Dirección</dt>
+              <dd>
+                <span>Colorines 21, Col. Chimilli</span>
+                <span>Tlalpan, CDMX, C.P. 14749</span>
+              </dd>
+            </div>
+          </dl>
+          <p class="contact-social-heading">Redes sociales</p>
+          <div class="contact-social-actions">
+            <a href="https://wa.me/5215550602915?text=Hola%2C%20quiero%20contactar%20a%20CALIDAD%2021" class="btn btn-wa" target="_blank" rel="noopener noreferrer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>
+              <span class="contact-social-label">Escribir por WhatsApp</span>
+            </a>
+            <a href="https://www.instagram.com/calidad21_/?utm_source=ig_web_button_share_sheet" class="btn btn-ig" target="_blank" rel="noopener noreferrer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5a4.25 4.25 0 0 0 4.25 4.25h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5a4.25 4.25 0 0 0-4.25-4.25h-8.5zm8.88 1.62a1.13 1.13 0 1 1 0 2.26 1.13 1.13 0 0 1 0-2.26zM12 6.5A5.5 5.5 0 1 1 6.5 12 5.5 5.5 0 0 1 12 6.5zm0 1.5A4 4 0 1 0 16 12a4 4 0 0 0-4-4z"/></svg>
+              <span class="contact-social-label">Síguenos en Instagram</span>
+            </a>
+            <a href="https://www.facebook.com/share/1LMAFiV6jw/?mibextid=wwXIfr" class="btn btn-fb" target="_blank" rel="noopener noreferrer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.75l.52-3.22H13.5V8.49c0-.88.43-1.74 1.82-1.74H16.9V4.01c-.28-.04-1.25-.11-2.37-.11-2.42 0-4.01 1.46-4.01 4.14v2.54H7.8v3.22h2.72V22h2.98z"/></svg>
+              <span class="contact-social-label">Síguenos en Facebook</span>
+            </a>
+            <a href="https://www.tiktok.com/@calidad.veintiuno?is_from_webapp=1&sender_device=pc" class="btn btn-tt" target="_blank" rel="noopener noreferrer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.95 3c.23 1.9 1.3 3.63 2.93 4.63a5.65 5.65 0 0 0 3.12.9v2.83a8.41 8.41 0 0 1-3.61-.8v5.52c0 3.86-3.13 6.99-6.99 6.99s-6.99-3.13-6.99-6.99 3.13-6.99 6.99-6.99c.32 0 .63.02.94.07v2.91a4.26 4.26 0 0 0-.94-.11 4.12 4.12 0 1 0 4.12 4.12V3h2.43z"/></svg>
+              <span class="contact-social-label">Síguenos en TikTok</span>
+            </a>
           </div>
-          <div class="contact-detail">
-            <dt><svg class="contact-detail-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.2 3.5H4.7c-.8 0-1.4.7-1.3 1.5A17.8 17.8 0 0 0 19 20.6c.8.1 1.5-.5 1.5-1.3v-2.5l-4.4-2-1.8 1.8a13 13 0 0 1-6.9-6.9l1.8-1.8z"/></svg>Teléfono de oficina</dt>
-            <dd><a href="tel:5554467466">55 5446 7466</a></dd>
-          </div>
-          <div class="contact-detail">
-            <dt><svg class="contact-detail-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-13 7.2l-4 1 1-3.8a8.5 8.5 0 1 1 16-4.4Z"/><path d="M8.5 9.5c.8 2.8 2.2 4.2 5 5"/></svg>WhatsApp</dt>
-            <dd>
-              <a href="https://wa.me/5215550602915" target="_blank" rel="noopener noreferrer">55 5060 2915</a>
-            </dd>
-          </div>
-          <div class="contact-detail">
-            <dt><svg class="contact-detail-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 10c0 5-7 10-7 10s-7-5-7-10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.1"/></svg>Dirección</dt>
-            <dd>
-              <span>Colorines 21, Col. Chimilli</span>
-              <span>Tlalpan, CDMX, C.P. 14749</span>
-            </dd>
-          </div>
-        </dl>
-        <p class="contact-social-heading">Redes sociales</p>
-        <div class="contact-social-actions">
-          <a href="https://wa.me/5215550602915?text=Hola%2C%20quiero%20contactar%20a%20CALIDAD%2021" class="btn btn-wa" target="_blank" rel="noopener noreferrer">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>
-            <span class="contact-social-label">Escribir por WhatsApp</span>
-          </a>
-          <a href="https://www.instagram.com/calidad21_/?utm_source=ig_web_button_share_sheet" class="btn btn-ig" target="_blank" rel="noopener noreferrer">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5a4.25 4.25 0 0 0 4.25 4.25h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5a4.25 4.25 0 0 0-4.25-4.25h-8.5zm8.88 1.62a1.13 1.13 0 1 1 0 2.26 1.13 1.13 0 0 1 0-2.26zM12 6.5A5.5 5.5 0 1 1 6.5 12 5.5 5.5 0 0 1 12 6.5zm0 1.5A4 4 0 1 0 16 12a4 4 0 0 0-4-4z"/></svg>
-            <span class="contact-social-label">Síguenos en Instagram</span>
-          </a>
-          <a href="https://www.facebook.com/share/1LMAFiV6jw/?mibextid=wwXIfr" class="btn btn-fb" target="_blank" rel="noopener noreferrer">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.75l.52-3.22H13.5V8.49c0-.88.43-1.74 1.82-1.74H16.9V4.01c-.28-.04-1.25-.11-2.37-.11-2.42 0-4.01 1.46-4.01 4.14v2.54H7.8v3.22h2.72V22h2.98z"/></svg>
-            <span class="contact-social-label">Síguenos en Facebook</span>
-          </a>
-          <a href="https://www.tiktok.com/@calidad.veintiuno?is_from_webapp=1&sender_device=pc" class="btn btn-tt" target="_blank" rel="noopener noreferrer">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.95 3c.23 1.9 1.3 3.63 2.93 4.63a5.65 5.65 0 0 0 3.12.9v2.83a8.41 8.41 0 0 1-3.61-.8v5.52c0 3.86-3.13 6.99-6.99 6.99s-6.99-3.13-6.99-6.99 3.13-6.99 6.99-6.99c.32 0 .63.02.94.07v2.91a4.26 4.26 0 0 0-.94-.11 4.12 4.12 0 1 0 4.12 4.12V3h2.43z"/></svg>
-            <span class="contact-social-label">Síguenos en TikTok</span>
-          </a>
         </div>
       </div>
-      <div class="contact-form-wrap fade-up visible">
+      <div class="contact-form-wrap fade-up visible" id="contact-message">
         <form id="contactForm" aria-label="Envíanos un mensaje" onsubmit="handleSubmit(event)">
           <div class="form-row">
             <div class="form-group">
@@ -6112,6 +6243,37 @@ section[id]:not(#hero) {
       </div>
     </div>
   </div>
+  <script>
+    (function initMobileContact() {
+      const contact = document.currentScript.parentElement;
+      const grid = contact.querySelector('.contact-grid');
+      const selector = contact.querySelector('.contact-switch');
+      const buttons = [...selector.querySelectorAll('button')];
+      const navbar = document.getElementById('navbar');
+      const phone = window.matchMedia('(max-width: 650px), (orientation: landscape) and (max-height: 500px) and (hover: none) and (pointer: coarse)');
+
+      function select(view) {
+        grid.dataset.contactView = view;
+        buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.contactPanel === view)));
+      }
+
+      function fitViewport() {
+        selector.hidden = !phone.matches;
+        if (!phone.matches) {
+          contact.style.removeProperty('--contact-nav-offset');
+          return;
+        }
+        if (!grid.dataset.contactView) select('message');
+        const navHeight = navbar?.getBoundingClientRect().height || 0;
+        contact.style.setProperty('--contact-nav-offset', Math.max(64, Math.ceil(navHeight + 3)) + 'px');
+      }
+
+      buttons.forEach(button => button.addEventListener('click', () => select(button.dataset.contactPanel)));
+      phone.addEventListener('change', fitViewport);
+      if (window.ResizeObserver && navbar) new ResizeObserver(fitViewport).observe(navbar);
+      fitViewport();
+    })();
+  </script>
 </section>
 
 <!-- ─── FOOTER ─── -->
