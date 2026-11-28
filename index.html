@@ -5954,7 +5954,8 @@ function closeMobile() { mobileNav.classList.remove('open'); }
     loader.observe(document.body, { attributes: true, attributeFilter: ['class'] });
   }
   arrival.observe(header);
-  departure.observe(header);
+  // Do not rearm while any part of Trayectoria is still visible.
+  departure.observe(section);
 })();
 
 (function initTrajectoryScroll() {
