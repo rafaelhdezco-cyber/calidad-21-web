@@ -5999,7 +5999,8 @@ section[id]:not(#hero) {
     }
 
     #contact .contact-switch,
-    #contact .contact-intro-short { display: none; }
+    #contact .contact-intro-short,
+    #contact .contact-note-short { display: none; }
 
     @media (max-width: 650px), (orientation: landscape) and (max-height: 500px) and (hover: none) and (pointer: coarse) {
       #contact.section {
@@ -6034,7 +6035,9 @@ section[id]:not(#hero) {
         line-height: 1.35;
       }
       #contact .contact-intro-full { display: none; }
-      #contact .contact-intro-short { display: inline; }
+      #contact .contact-intro-short,
+      #contact .contact-note-short { display: inline; }
+      #contact .contact-note-full { display: none; }
       #contact .contact-switch:not([hidden]) {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -6238,7 +6241,7 @@ section[id]:not(#hero) {
             <span class="contact-submit-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
             Enviar mensaje
           </button>
-          <p class="form-note">O contáctanos directamente por <a href="https://wa.me/5215550602915" target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
+          <p class="form-note"><span class="contact-note-full">O contáctanos directamente por </span><span class="contact-note-short">O escríbenos por </span><a href="https://wa.me/5215550602915" target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
         </form>
       </div>
     </div>
