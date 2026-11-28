@@ -5513,11 +5513,9 @@ section[id]:not(#hero) {
       min-height: clamp(215px, 20vw, 285px);
     }
 
-    #trayectoria .trajectory-entry:nth-child(2) .trajectory-photo,
-    #trayectoria .trajectory-entry:nth-child(3) .trajectory-photo { grid-column: 1; grid-row: 1; }
+    #trayectoria .trajectory-entry:is(:nth-child(4n + 2), :nth-child(4n + 3)):not(:last-child) .trajectory-photo { grid-column: 1; grid-row: 1; }
 
-    #trayectoria .trajectory-entry:nth-child(2) .trajectory-copy,
-    #trayectoria .trajectory-entry:nth-child(3) .trajectory-copy { grid-column: 2; grid-row: 1; }
+    #trayectoria .trajectory-entry:is(:nth-child(4n + 2), :nth-child(4n + 3)):not(:last-child) .trajectory-copy { grid-column: 2; grid-row: 1; }
 
     #trayectoria .trajectory-entry:last-child {
       grid-column: 1 / -1;
@@ -5549,6 +5547,7 @@ section[id]:not(#hero) {
     #trayectoria .trajectory-photo {
       position: relative;
       min-width: 0;
+      margin: 0;
       background: #dfe8ee;
     }
 
@@ -5562,6 +5561,25 @@ section[id]:not(#hero) {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: var(--photo-focus, center);
+    }
+
+    #trayectoria .trajectory-photo figcaption {
+      position: absolute;
+      inset: auto 0 0;
+      padding: 18px 10px 8px;
+      background: linear-gradient(transparent, rgba(7, 22, 41, .94));
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    #trayectoria .trajectory-photo-pair {
+      display: grid;
+      grid-template-rows: repeat(2, minmax(140px, 1fr));
+      gap: 4px;
+      min-width: 0;
     }
 
     @media (max-width: 980px) {
@@ -5571,9 +5589,14 @@ section[id]:not(#hero) {
 
     @media (max-width: 540px) {
       #trayectoria .trajectory-entry { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
-      #trayectoria .trajectory-entry:nth-child(2),
-      #trayectoria .trajectory-entry:nth-child(3) {
+      #trayectoria .trajectory-entry:is(:nth-child(4n + 2), :nth-child(4n + 3)):not(:last-child) {
         grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+      }
+
+      #trayectoria .trajectory-entry--televisa { grid-template-columns: minmax(0, 1fr); }
+      #trayectoria .trajectory-photo-pair {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: minmax(135px, 1fr);
       }
 
       #trayectoria .trajectory-entry:last-child { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -5588,8 +5611,15 @@ section[id]:not(#hero) {
     <ol class="trajectory-grid">
       <li class="trajectory-entry">
         <div class="trajectory-copy">
+          <h3>Los inicios del Ing. Rafael Hernández Meneses</h3>
+          <p>El fundador y director de Calidad 21 inició su trayectoria en una empresa dedicada a las piscinas y fuentes, donde adquirió su primera experiencia en el sector.</p>
+        </div>
+        <div class="trajectory-photo" data-photo-slot="inicios-fundador"></div>
+      </li>
+      <li class="trajectory-entry">
+        <div class="trajectory-copy">
           <h3>La fundación de Calidad 21</h3>
-          <p>Calidad 21 nació con la visión de elevar la calidad del servicio en piscinas y fuentes, con atención directa y rigor técnico.</p>
+          <p>Tras cinco a siete años de experiencia, el Ing. Rafael Hernández Meneses fundó Calidad 21 con la visión de elevar la calidad del servicio en piscinas y fuentes, con atención personalizada y los estándares de seguridad y confort como prioridad.</p>
         </div>
         <div class="trajectory-photo" data-photo-slot="fundacion"></div>
       </li>
@@ -5602,10 +5632,29 @@ section[id]:not(#hero) {
       </li>
       <li class="trajectory-entry">
         <div class="trajectory-copy">
-          <h3>Instalaciones y proyectos para Televisa</h3>
-          <p>Nuestra experiencia técnica nos llevó a realizar instalaciones completas y a desarrollar proyectos para Televisa en producciones como <em>Sabadazo</em> y <em>Big Brother</em>, entre otras.</p>
+          <h3>Formación técnica continua</h3>
+          <p>A lo largo de nuestra trayectoria, hemos complementado nuestra experiencia con cursos y seminarios de empresas reconocidas en el sector, incluso a nivel internacional: Grupo Spin, Fluidra, Novem y Brunnen, entre otras.</p>
         </div>
-        <div class="trajectory-photo" data-photo-slot="televisa"></div>
+        <figure class="trajectory-photo" data-photo-slot="formacion" style="--photo-focus: center 40%">
+          <img src="assets/images/trayectoria/seminario-grupo-spin.jpg" width="800" height="797" alt="Asistentes y ponentes en una sala de capacitación" loading="lazy" decoding="async">
+          <figcaption>Seminario de Piscinas · Grupo Spin</figcaption>
+        </figure>
+      </li>
+      <li class="trajectory-entry trajectory-entry--televisa">
+        <div class="trajectory-copy">
+          <h3>Instalaciones y proyectos para Televisa</h3>
+          <p>Realizamos instalaciones completas y desarrollamos proyectos para producciones como <em>Sabadazo</em>, <em>Big Brother</em>, <em>Hoy</em>, <em>Canta y no te rajes</em> y <em>El hotel de los secretos</em>, entre otras. También colaboramos con <em>Bandamax</em>.</p>
+        </div>
+        <div class="trajectory-photo-pair">
+          <figure class="trajectory-photo" data-photo-slot="televisa" style="--photo-focus: center 64%">
+            <img src="assets/images/trayectoria/sabadazo.jpg" width="650" height="434" alt="Piscina instalada en el foro del programa" loading="lazy" decoding="async">
+            <figcaption>Sabadazo</figcaption>
+          </figure>
+          <figure class="trajectory-photo" data-photo-slot="televisa-el-hotel" style="--photo-focus: center 65%">
+            <img src="assets/images/trayectoria/el-hotel-de-los-secretos.jpg" width="937" height="703" alt="Fuentes en funcionamiento en el exterior de la locación" loading="lazy" decoding="async">
+            <figcaption>El hotel de los secretos</figcaption>
+          </figure>
+        </div>
       </li>
       <li class="trajectory-entry">
         <div class="trajectory-copy">
@@ -5617,10 +5666,16 @@ section[id]:not(#hero) {
       <li class="trajectory-entry">
         <div class="trajectory-copy">
           <h3>Clientes actuales</h3>
-          <p>Aeroméxico (AM Formación Interna), Veramonte, Monte Fénix, Residencial Privée Bosques, Condominio Magno Misión Catalá y Condominio BA, entre otros.</p>
+          <p>Seguimos trabajando con Televisa y Aeroméxico (AM Formación Interna). Entre nuestros clientes también están Veramonte, Monte Fénix, Residencial Privée Bosques, Condominio Magno Misión Catalá y Condominio BA, entre otros.</p>
         </div>
-        <div class="trajectory-photo" data-photo-slot="clientes-actuales-1"></div>
-        <div class="trajectory-photo" data-photo-slot="clientes-actuales-2"></div>
+        <figure class="trajectory-photo" data-photo-slot="clientes-actuales-1">
+          <img src="assets/images/trayectoria/aeromexico.jpg" width="400" height="400" alt="Piscina de entrenamiento bajo una cubierta acristalada" loading="lazy" decoding="async">
+          <figcaption>Aeroméxico · AM Formación Interna</figcaption>
+        </figure>
+        <figure class="trajectory-photo" data-photo-slot="clientes-actuales-2" style="--photo-focus: center 72%">
+          <img src="assets/images/trayectoria/piscina-cliente.jpg" width="900" height="1600" alt="Piscina interior junto a un ventanal con vista a un jardín" loading="lazy" decoding="async">
+          <figcaption>Piscina interior</figcaption>
+        </figure>
       </li>
     </ol>
   </div>
