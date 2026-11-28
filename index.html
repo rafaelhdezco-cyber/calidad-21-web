@@ -5562,14 +5562,17 @@ section[id]:not(#hero) {
     #trayectoria .trajectory-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      grid-auto-rows: minmax(clamp(215px, 20vw, 285px), auto);
+      align-items: start;
       gap: 4px;
       list-style: none;
     }
 
     #trayectoria .trajectory-tile {
       display: grid;
+      width: 100%;
       min-width: 0;
+      min-height: 0;
+      aspect-ratio: 1 / 1.618033989;
     }
 
     #trayectoria .trajectory-copy {
@@ -5694,17 +5697,21 @@ section[id]:not(#hero) {
       }
     }
 
-    #trayectoria :is(#trayectoria-galeria-title, #trayectoria-equipos) { scroll-margin-top: 88px; }
+    #trayectoria :is(#trayectoria-mantenimiento, #trayectoria-galeria-title, #trayectoria-equipos) { scroll-margin-top: 88px; }
 
     @media (max-width: 980px) {
-      #trayectoria .trajectory-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        grid-auto-rows: minmax(clamp(170px, 41vw, 255px), auto);
-      }
+      #trayectoria .trajectory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 540px) {
-      #trayectoria .trajectory-copy { padding: clamp(12px, 3vw, 16px); }
+      #trayectoria .trajectory-copy { gap: 7px; padding: clamp(10px, 3vw, 16px); }
+      #trayectoria .trajectory-copy h3 { font-size: clamp(.92rem, 3.7vw, 1.05rem); }
+      #trayectoria .trajectory-copy p { font-size: .84rem; line-height: 1.42; }
+    }
+
+    @media (max-width: 360px) {
+      #trayectoria .trajectory-grid { grid-template-columns: minmax(0, 1fr); }
+      #trayectoria .trajectory-copy { padding: 20px; }
     }
   </style>
   <div class="container">
@@ -5819,15 +5826,19 @@ section[id]:not(#hero) {
         </figure>
       </li>
       <li class="trajectory-tile">
-        <figure class="trajectory-photo" data-photo-slot="proyecto-mantenimiento-preventivo" style="--photo-focus: center 50%">
-          <img src="assets/images/MANTENIMIENTO PISCINA.png" alt="Piscina exterior junto a un patio y una fachada blanca" loading="lazy" decoding="async">
-          <figcaption>Mantenimiento preventivo de piscina<span class="trajectory-photo-detail">Limpieza, balance químico y revisión general</span></figcaption>
-        </figure>
-      </li>
-      <li class="trajectory-tile">
         <figure class="trajectory-photo" data-photo-slot="proyecto-construccion-fuente">
           <img src="assets/images/portfolio-c21/CONSTRUCCION FUENTE.jpg" alt="Fuente interior de mosaico azul con chorros iluminados" loading="lazy" decoding="async">
           <figcaption>Construcción de fuente<span class="trajectory-photo-detail">Integración hidráulica, acabados e iluminación</span></figcaption>
+        </figure>
+      </li>
+      <li id="trayectoria-mantenimiento" class="trajectory-tile trajectory-copy">
+        <h3>Mantenimiento y rehabilitación</h3>
+        <p>Estos son algunos de los trabajos de mantenimiento preventivo y rehabilitación que hemos realizado en piscinas y jacuzzis:</p>
+      </li>
+      <li class="trajectory-tile">
+        <figure class="trajectory-photo" data-photo-slot="proyecto-mantenimiento-preventivo" style="--photo-focus: center 50%">
+          <img src="assets/images/MANTENIMIENTO PISCINA.png" alt="Piscina exterior junto a un patio y una fachada blanca" loading="lazy" decoding="async">
+          <figcaption>Mantenimiento preventivo de piscina<span class="trajectory-photo-detail">Limpieza, balance químico y revisión general</span></figcaption>
         </figure>
       </li>
       <li class="trajectory-tile">
