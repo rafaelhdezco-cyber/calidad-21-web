@@ -4342,6 +4342,302 @@ section[id]:not(#hero) {
       #services .service-scene-tab { padding-inline: 0; }
       #services .service-scene-indicator-fill { inset-inline: 1px; }
     }
+
+    #services .service-mobile-carousel { display: none; }
+    @media (max-width: 650px), (orientation: landscape) and (max-height: 500px) and (hover: none) and (pointer: coarse) {
+      #services.section { scroll-margin-top: var(--mobile-services-offset, 64px); }
+      #services > .service-scenes,
+      #services > .service-scene-controls { display: none; }
+      #services .service-mobile-carousel {
+        display: grid;
+        grid-template-rows: 46px minmax(0, 1fr) 48px;
+        height: calc(100svh - var(--mobile-services-offset, 64px));
+        min-height: 0;
+        color: #132949;
+        background: #fff;
+      }
+      #services .service-mobile-groups {
+        position: relative;
+        isolation: isolate;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        width: min(100% - 16px, 470px);
+        margin-inline: auto;
+        align-items: stretch;
+      }
+      #services .service-mobile-group {
+        min-width: 0;
+        padding-inline: 1px;
+        border: 0;
+        color: #17365b;
+        background: transparent;
+        font: 600 clamp(.75rem, 3.2vw, .875rem) / 1.1 'DM Sans', sans-serif;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: color .18s ease-out;
+      }
+      #services .service-mobile-group[aria-pressed="true"] { color: #fff; font-weight: 700; }
+      #services .service-mobile-group-pill {
+        position: absolute;
+        inset: 5px auto 5px 0;
+        z-index: -1;
+        width: calc(100% / 3);
+        border: 2px solid #fff;
+        border-radius: 999px;
+        background: #112a4f;
+        pointer-events: none;
+        transform: translateX(calc(var(--service-mobile-group, 0) * 100%));
+        transition: transform .42s cubic-bezier(.3,.78,.26,1);
+      }
+      #services .service-mobile-stage { min-width: 0; min-height: 0; overflow: hidden; touch-action: pan-y pinch-zoom; }
+      #services .service-mobile-panel {
+        position: relative;
+        isolation: isolate;
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr);
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        overflow: auto;
+        text-align: center;
+      }
+      #services .service-mobile-panel[hidden] { display: none; }
+      #services .service-mobile-heading {
+        position: relative;
+        padding: clamp(11px, 3svh, 25px) 17px 4px;
+        z-index: 1;
+      }
+      #services .service-mobile-kicker {
+        margin: 0 0 5px;
+        color: #284f76;
+        font: 700 .75rem / 1.23 'DM Sans', sans-serif;
+        letter-spacing: .055em;
+        text-transform: uppercase;
+      }
+      #services .service-mobile-heading h2 {
+        max-width: 19ch;
+        margin: 0 auto;
+        color: #142a4a;
+        font: 750 clamp(1.5rem, 6.6vw, 2.05rem) / 1.06 'DM Sans', sans-serif;
+        letter-spacing: -.04em;
+        text-wrap: balance;
+      }
+      #services .service-mobile-description {
+        max-width: 36ch;
+        margin: 8px auto 0;
+        color: #25415f;
+        font-size: .875rem;
+        line-height: 1.4;
+        text-wrap: pretty;
+      }
+      #services .service-mobile-note {
+        max-width: 42ch;
+        margin: 5px auto 0;
+        color: #37506b;
+        font-size: .75rem;
+        line-height: 1.3;
+      }
+      #services .service-mobile-cta {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 44px;
+        margin-top: 9px;
+        padding: 6px 21px;
+        border-radius: 999px;
+        color: #fff;
+        background: #006dc1;
+        font: 700 .875rem / 1.2 'DM Sans', sans-serif;
+        text-decoration: none;
+      }
+      #services .service-mobile-carousel :is(button, a):focus-visible {
+        outline: 2px solid #3285bf;
+        outline-offset: -2px;
+      }
+      #services .service-mobile-panel--story {
+        grid-template-rows: auto minmax(0,1fr) auto;
+        background: linear-gradient(#f9fcff 0%, #e5eef4 25%, #11253b 83%, #0d2035 100%);
+      }
+      #services .service-mobile-story-art {
+        position: absolute;
+        z-index: -2;
+        inset: 7% 0 3%;
+        -webkit-mask-image: linear-gradient(transparent, #000 15%, #000 86%, transparent);
+        mask-image: linear-gradient(transparent, #000 15%, #000 86%, transparent);
+      }
+      #services .service-mobile-story-art img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: var(--story-focus, 55%) 49%;
+      }
+      #services .service-mobile-panel--story::after {
+        content: '';
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        pointer-events: none;
+        background:
+          linear-gradient(0deg, #091a2e 0%, rgba(9,26,46,.95) 10%, rgba(9,26,46,.72) 24%, transparent 48%),
+          linear-gradient(180deg, #f9fcff 0%, rgba(249,252,255,.92) 8%, rgba(249,252,255,.38) 23%, transparent 38%);
+      }
+      #services .service-mobile-story-info {
+        grid-row: 3;
+        padding: 0 16px clamp(13px, 3.5svh, 29px);
+      }
+      #services .service-mobile-story-info .service-mobile-description { color: #fff; }
+      #services .service-mobile-story-info .service-mobile-cta { background: #fff; color: #132949; }
+
+      #services .service-mobile-panel--product {
+        background:
+          linear-gradient(180deg, #fff 0%, rgba(255,255,255,.96) 25%, rgba(255,255,255,.44) 54%, transparent 77%),
+          #ecf4fb url('assets/images/SERVICIOS/ESCENAS/fondo-productos-estudio.webp') center bottom / cover no-repeat;
+      }
+      #services .service-mobile-product-art {
+        display: grid;
+        place-items: center;
+        min-width: 0;
+        min-height: 0;
+        overflow: hidden;
+        container-type: size;
+      }
+      #services .service-mobile-gallery {
+        position: relative;
+        isolation: isolate;
+        width: min(100%, 480px);
+        width: min(100%, 480px, 170cqh);
+        aspect-ratio: 1.58;
+      }
+      #services .service-mobile-packstage { align-self: end; margin-block-end: min(11%, 11cqh); }
+      #services .service-mobile-packstage::before {
+        content: '';
+        position: absolute;
+        inset: auto 6% 4%;
+        height: 19%;
+        background: radial-gradient(ellipse, rgba(27,55,80,.29), transparent 72%);
+      }
+      #services .service-mobile-pack {
+        position: absolute;
+        left: var(--pack-x);
+        bottom: var(--pack-y);
+        width: var(--pack-size);
+        aspect-ratio: 1;
+        filter: drop-shadow(0 5px 4px rgba(22,41,58,.23));
+      }
+      #services .service-mobile-pack img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        clip-path: var(--pack-outline);
+      }
+      #services .service-mobile-accessories {
+        width: min(100%, 500px);
+        width: min(100%, 500px, 160cqh);
+        height: min(100%, 325px);
+        aspect-ratio: auto;
+      }
+      #services .service-mobile-accessories img {
+        position: absolute;
+        display: block;
+        object-fit: contain;
+        max-height: 68%;
+        height: auto;
+        filter: drop-shadow(0 5px 5px rgba(23,49,70,.20));
+      }
+      #services .service-mobile-accessories .service-accessory-analyzer { width: 39%; top: 1%; left: -3%; transform: rotate(-7deg); }
+      #services .service-mobile-accessories .service-accessory-net { width: 47%; top: 2%; right: -11%; transform: rotate(14deg); }
+      #services .service-mobile-accessories .service-accessory-brush { width: 41%; top: 1%; left: 34%; transform: rotate(-9deg); }
+      #services .service-mobile-accessories .service-accessory-hose { width: 55%; bottom: 0; left: -10%; }
+      #services .service-mobile-accessories .service-accessory-robot { width: 54%; bottom: -4%; right: -6%; }
+      #services .service-mobile-accessories .service-accessory-head { width: 38%; bottom: 3%; left: 36%; z-index: 2; }
+      #services .service-mobile-product-art .service-product-montage {
+        width: min(100%, 460px);
+        height: min(75%, 320px);
+        max-width: none;
+        margin: 0 auto 5%;
+        align-self: end;
+      }
+
+      #services .service-mobile-player {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 44px;
+        gap: 4px;
+        align-items: center;
+        width: min(100%, 520px);
+        margin-inline: auto;
+        padding-inline: 6px;
+        background: #fff;
+      }
+      #services .service-mobile-dots { display: flex; justify-content: center; align-items: center; min-width: 0; }
+      #services :is(.service-mobile-step, .service-mobile-play) {
+        display: grid;
+        place-items: center;
+        height: 44px;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+      }
+      #services .service-mobile-step {
+        flex: 0 1 clamp(24px, 8vw, 36px);
+        min-width: 20px;
+        padding: 0;
+        transition: flex-basis .26s cubic-bezier(.35,.8,.2,1);
+      }
+      #services .service-mobile-step[aria-current="true"] { flex-basis: 47px; min-width: 39px; }
+      #services .service-mobile-step span {
+        position: relative;
+        width: 6px;
+        height: 6px;
+        overflow: hidden;
+        border-radius: 99px;
+        background: #818895;
+        transition: width .26s ease-out, height .26s ease-out;
+      }
+      #services .service-mobile-step[aria-current="true"] span { width: 36px; height: 8px; background: #bbc1c9; }
+      #services .service-mobile-step[aria-current="true"] span::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 99px;
+        background: #0e213b;
+        transform-origin: left center;
+        transform: scaleX(calc(.22 + .78 * var(--service-mobile-progress, 0)));
+      }
+      #services .service-mobile-play { width: 44px; }
+      #services .service-mobile-play span {
+        display: grid;
+        place-items: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: #e9edf1;
+      }
+      #services .service-mobile-play span::before {
+        content: '';
+        width: 10px;
+        height: 11px;
+        background: #45576e;
+        clip-path: polygon(18% 0, 100% 50%, 18% 100%);
+      }
+      #services .service-mobile-play[data-running="true"] span::before {
+        clip-path: polygon(0 0, 36% 0, 36% 100%, 0 100%, 0 0, 64% 0, 100% 0, 100% 100%, 64% 100%, 64% 0);
+      }
+    }
+    @media (max-width: 650px) and (max-height: 650px) {
+      #services .service-mobile-heading { padding-block-start: 10px; }
+      #services .service-mobile-cta { margin-top: 6px; }
+    }
+    @media (orientation: landscape) and (max-height: 500px) {
+      #services .service-mobile-panel--product { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0,1fr); }
+      #services .service-mobile-panel--product .service-mobile-heading { align-self: center; padding: 4px 10px; }
+      #services .service-mobile-panel--story .service-mobile-heading { padding-block-start: 8px; }
+      #services .service-mobile-story-info { padding-bottom: 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #services :is(.service-mobile-group, .service-mobile-group-pill, .service-mobile-step, .service-mobile-step span) { transition: none; }
+    }
   </style>
   <div class="service-scene-controls" role="group" aria-label="Seleccionar sección de servicios">
     <div class="service-scene-tabs">
@@ -4449,6 +4745,132 @@ section[id]:not(#hero) {
         </div>
       </div>
     </article>
+  </div>
+  <div class="service-mobile-carousel" aria-label="Servicios y productos en celular">
+    <div class="service-mobile-groups" role="group" aria-label="Categorías">
+      <span class="service-mobile-group-pill" aria-hidden="true"></span>
+      <button class="service-mobile-group" type="button" data-first-slide="0" aria-pressed="true">Mantenimiento</button>
+      <button class="service-mobile-group" type="button" data-first-slide="3" aria-pressed="false">Productos</button>
+      <button class="service-mobile-group" type="button" data-first-slide="6" aria-pressed="false">Remodelación</button>
+    </div>
+    <div class="service-mobile-stage">
+        <article id="service-mobile-polizas" class="service-mobile-panel service-mobile-panel--story" data-group="0" aria-labelledby="service-mobile-title-polizas">
+          <div class="service-mobile-story-art" style="--story-focus:56%">
+            <img src="assets/images/SERVICIOS/MOVIL/bruno-movil-polizas.webp" width="960" height="768" alt="BRUNO revisa su lista de mantenimiento junto a la piscina." decoding="async" loading="lazy">
+          </div>
+          <div class="service-mobile-heading">
+            <p class="service-mobile-kicker">Mantenimiento programado</p>
+            <h2 id="service-mobile-title-polizas">Pólizas anuales</h2>
+          </div>
+          <div class="service-mobile-story-info">
+            <p class="service-mobile-description">Visitas programadas, reportes y atención prioritaria para cuidar tu piscina o fuente todo el año.</p>
+            <a class="service-mobile-cta" href="https://wa.me/5215550602915?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20P%C3%B3lizas%20Anuales%20de%20CALIDAD%2021." target="_blank" rel="noopener noreferrer">Consultar pólizas</a>
+          </div>
+        </article>
+        <article id="service-mobile-evaluacion" class="service-mobile-panel service-mobile-panel--story" data-group="0" aria-labelledby="service-mobile-title-evaluacion" hidden>
+          <div class="service-mobile-story-art" style="--story-focus:59%">
+            <img src="assets/images/SERVICIOS/MOVIL/bruno-movil-evaluacion.webp" width="960" height="768" alt="BRUNO observa el manómetro de un sistema de filtración." decoding="async" loading="lazy">
+          </div>
+          <div class="service-mobile-heading">
+            <p class="service-mobile-kicker">Servicio técnico</p>
+            <h2 id="service-mobile-title-evaluacion">Evaluación de instalaciones</h2>
+          </div>
+          <div class="service-mobile-story-info">
+            <p class="service-mobile-description">Revisamos sistemas hidráulicos, eléctricos y equipos. Detectamos riesgos y priorizamos las correcciones.</p>
+          </div>
+        </article>
+        <article id="service-mobile-mantenimiento" class="service-mobile-panel service-mobile-panel--story" data-group="0" aria-labelledby="service-mobile-title-mantenimiento" hidden>
+          <div class="service-mobile-story-art" style="--story-focus:55%">
+            <img src="assets/images/SERVICIOS/MOVIL/bruno-movil-mantenimiento.webp" width="960" height="768" alt="BRUNO revisa una conexión de la motobomba con una llave." decoding="async" loading="lazy">
+          </div>
+          <div class="service-mobile-heading">
+            <p class="service-mobile-kicker">Servicio técnico</p>
+            <h2 id="service-mobile-title-mantenimiento">Mantenimiento y reparación</h2>
+          </div>
+          <div class="service-mobile-story-info">
+            <p class="service-mobile-description">Diagnosticamos y reparamos bombas, filtros, calentadores y cloradores. Verificamos su funcionamiento.</p>
+          </div>
+        </article>
+        <article id="service-mobile-quimicos" class="service-mobile-panel service-mobile-panel--product" data-group="1" aria-labelledby="service-mobile-title-quimicos" hidden>
+          <div class="service-mobile-heading">
+            <p class="service-mobile-kicker">Químicos para el cuidado del agua</p>
+            <h2 id="service-mobile-title-quimicos">El producto para cada necesidad.</h2>
+            <p class="service-mobile-description">Desinfección, balance de pH y alcalinidad, y control de algas.</p>
+            <a class="service-mobile-cta" href="https://wa.me/5215550602915?text=Hola%2C%20quisiera%20solicitar%20una%20cotizaci%C3%B3n%20de%20qu%C3%ADmicos%20para%20piscina%20con%20CALIDAD%2021." target="_blank" rel="noopener noreferrer">Cotizar</a>
+            <p class="service-mobile-note">Referencias: <strong>ISO 9001</strong> y <strong>NOM-018-STPS-2015</strong>.</p>
+          </div>
+          <div class="service-mobile-product-art">
+            <div class="service-mobile-gallery service-mobile-packstage" aria-label="Selección de químicos de CALIDAD 21">
+              <div class="service-mobile-pack" style="--pack-x:-3%;--pack-y:27%;--pack-size:45%;--pack-outline:polygon(14% 28.3%,15% 21.2%,17.1% 14.8%,19.5% 11.4%,23.1% 8.6%,34.5% 6.2%,47.9% 5.5%,62.6% 6.4%,71.2% 8.1%,76% 8.1%,80.2% 9%,82.9% 11.2%,83.8% 15.5%,86% 24%,87.9% 30.5%,87.6% 37.6%,86% 48.8%,84.8% 63.3%,83.6% 76.4%,83.3% 83.1%,81.2% 88.1%,78.3% 91.2%,74% 94%,66.7% 95.5%,54.3% 96.4%,39.8% 96.9%,31.9% 96.4%,26.4% 94.3%,22.6% 91%,20.5% 85.5%,19.3% 77.6%,17.9% 64.8%,16.7% 55%,15.2% 42.6%,14.3% 34.5%)"><img src="assets/images/SERVICIOS/ESCENAS/algisol.png" width="420" height="420" alt="Algisol" loading="lazy" decoding="async"></div>
+              <div class="service-mobile-pack" style="--pack-x:23%;--pack-y:30%;--pack-size:48%;--pack-outline:polygon(19.8% 8.8%,23.3% 7.1%,31% 5.7%,42.9% 5%,55.2% 5%,67.9% 6%,76.7% 7.1%,79.8% 8.8%,79.8% 13.8%,77.6% 17.1%,79.3% 19.8%,78.8% 26.4%,77.4% 29.3%,75.7% 32.6%,73.1% 63.1%,71.4% 78.6%,70.5% 86.2%,68.8% 89%,65.2% 91.7%,57.9% 94%,51% 94.8%,42.1% 94.5%,34.5% 91.9%,31% 89%,29% 85.5%,27.9% 73.8%,26% 56.2%,24.5% 40.7%,23.6% 32.9%,21% 29%,20.2% 26%,20.5% 20%,22.6% 17.1%,20% 14%)"><img src="assets/images/SERVICIOS/ESCENAS/hit-ok.png" width="420" height="420" alt="Hit OK" loading="lazy" decoding="async"></div>
+              <div class="service-mobile-pack" style="--pack-x:57%;--pack-y:24%;--pack-size:43%;--pack-outline:polygon(31% 4.2%,21% 5.6%,16.3% 8.3%,16% 12.5%,16% 20.8%,19.4% 26%,20.7% 37.5%,22.4% 56.2%,24.3% 75%,25.1% 81.2%,27% 86.5%,30% 89.6%,38% 93.8%,45% 95.4%,57.4% 95.4%,63.7% 93.8%,71.4% 89.6%,74.1% 86.5%,75.9% 81.2%,78.5% 62.5%,80.7% 43.8%,82.2% 31.2%,85.3% 26%,86.6% 20.8%,87% 12.5%,85.3% 8.3%,76% 5.6%,64% 4.2%)"><img src="assets/images/trayectoria/quimicos-subir-ph.jpg" width="480" height="480" alt="Subir pH de Biolim" loading="lazy" decoding="async"></div>
+              <div class="service-mobile-pack" style="--pack-x:65%;--pack-y:10%;--pack-size:40%;--pack-outline:polygon(43.5% 3.8%,43.1% 4.2%,43.5% 8.3%,42.4% 12.5%,37.8% 20.8%,31.5% 31.2%,28.6% 37.5%,28.4% 43.8%,29.1% 50%,29.7% 62.5%,30.3% 81.2%,31.5% 86.5%,33.4% 89.6%,38.6% 93.8%,43% 95.4%,57.4% 95.4%,62.3% 93.8%,67.2% 89.6%,68.9% 86.5%,70.1% 81.2%,70.3% 62.5%,70.6% 50%,70.9% 43.8%,70.7% 37.5%,67.8% 31.2%,61.5% 20.8%,56.7% 12.5%,54.6% 8.3%,54.6% 4.2%,54.3% 3.8%)"><img src="assets/images/trayectoria/quimicos-algisol-galon.jpg" width="480" height="480" alt="Algisol de un galón" loading="lazy" decoding="async"></div>
+              <div class="service-mobile-pack" style="--pack-x:27%;--pack-y:3%;--pack-size:51%;--pack-outline:polygon(43.2% 5.6%,28% 6.7%,19.1% 8.3%,17.4% 10.4%,17.6% 20.8%,20.5% 26%,21.8% 37.5%,23.4% 56.2%,24.9% 75%,25.5% 81.2%,27.6% 86.5%,31.3% 89.6%,37% 92.1%,45% 93.8%,57.2% 93.8%,65% 92.1%,70.5% 89.6%,74.3% 86.5%,76.6% 81.2%,77.2% 75%,79.1% 56.2%,80.7% 37.5%,82.2% 26%,85.3% 20.8%,85.1% 10.4%,82.8% 8.3%,72.4% 6.7%,53% 5.6%)"><img src="assets/images/trayectoria/quimicos-tricloro.jpg" width="480" height="480" alt="Tricloro de Biolim" loading="lazy" decoding="async"></div>
+              <div class="service-mobile-pack" style="--pack-x:6%;--pack-y:3%;--pack-size:35%;--pack-outline:polygon(20.7% 15%,23.3% 11.7%,28.1% 10%,35.7% 8.8%,44.3% 8.3%,54.8% 8.3%,64.3% 8.6%,72.6% 10.2%,76.7% 11.7%,79.3% 14.5%,79.5% 17.9%,78.6% 22.9%,78.3% 32.6%,77.1% 52.1%,76.2% 69.3%,75.2% 81.2%,73.6% 85.5%,70.5% 88.6%,65.7% 91.4%,58.6% 93.1%,50% 93.6%,42.1% 93.1%,35.2% 91.7%,29.3% 88.8%,26.7% 86%,24.8% 81.9%,23.8% 73.8%,23.1% 62.4%,22.4% 49.3%,21.9% 37.9%,21.2% 28.3%,20.7% 23.1%)"><img src="assets/images/SERVICIOS/ESCENAS/shock-correctivo.png" width="420" height="420" alt="Shock Correctivo" loading="lazy" decoding="async"></div>
+            </div>
+          </div>
+        </article>
+        <article id="service-mobile-accesorios" class="service-mobile-panel service-mobile-panel--product" data-group="1" aria-labelledby="service-mobile-title-accesorios" hidden>
+          <div class="service-mobile-heading">
+            <p class="service-mobile-kicker">Accesorios</p>
+            <h2 id="service-mobile-title-accesorios">Todo para una limpieza eficiente.</h2>
+            <p class="service-mobile-description">Redes, cepillos, analizadores y equipos de aspirado y limpieza automática.</p>
+          </div>
+          <div class="service-mobile-product-art">
+            <div class="service-mobile-gallery service-mobile-accessories" aria-label="Selección de accesorios para piscinas">
+              <img class="service-accessory-net" src="assets/images/SERVICIOS/ESCENAS/red.png" alt="Red para piscina" width="465" height="465" decoding="async" loading="lazy">
+              <img class="service-accessory-brush" src="assets/images/SERVICIOS/ESCENAS/cepillo.png" alt="Cepillo para piscina" width="435" height="209" decoding="async" loading="lazy">
+              <img class="service-accessory-hose" src="assets/images/SERVICIOS/ESCENAS/manguera.png" alt="Manguera de aspirado" width="520" height="442" decoding="async" loading="lazy">
+              <img class="service-accessory-analyzer" src="assets/images/SERVICIOS/ESCENAS/analizador.png" alt="Analizador de agua" width="360" height="299" decoding="async" loading="lazy">
+              <img class="service-accessory-robot" src="assets/images/SERVICIOS/ESCENAS/robot.png" alt="Robot Polaris" width="540" height="540" decoding="async" loading="lazy">
+              <img class="service-accessory-head" src="assets/images/SERVICIOS/ESCENAS/cabezal.png" alt="Cabezal de aspirado" width="400" height="230" decoding="async" loading="lazy">
+            </div>
+          </div>
+        </article>
+        <article id="service-mobile-equipos" class="service-mobile-panel service-mobile-panel--product" data-group="1" aria-labelledby="service-mobile-title-equipos" hidden>
+          <div class="service-mobile-heading">
+            <p class="service-mobile-kicker">Equipos</p>
+            <h2 id="service-mobile-title-equipos">Equipos que hacen la diferencia.</h2>
+            <p class="service-mobile-description">Bombas, filtros, calentadores y cloradores. Te orientamos según la capacidad, el consumo y la compatibilidad.</p>
+          </div>
+          <div class="service-mobile-product-art">
+            <div class="service-product-montage service-montage--equipment">
+              <div class="service-equipment-stage">
+                <img class="service-equipment-heat" src="assets/images/SERVICIOS/ESCENAS/bomba-calor-estudio.webp" alt="Bomba de calor Hayward" width="569" height="640" decoding="async" loading="lazy">
+                <img class="service-equipment-filter" src="assets/images/SERVICIOS/ESCENAS/filtro-estudio.webp" alt="Filtro Hayward" width="333" height="640" decoding="async" loading="lazy">
+                <img class="service-equipment-chlorinator" src="assets/images/SERVICIOS/ESCENAS/clorador-estudio.webp" alt="Clorador Pentair" width="205" height="640" decoding="async" loading="lazy">
+                <img class="service-equipment-motor" src="assets/images/SERVICIOS/ESCENAS/motobomba-estudio.webp" alt="Motobomba Hayward" width="640" height="429" decoding="async" loading="lazy">
+              </div>
+            </div>
+          </div>
+        </article>
+        <article id="service-mobile-remodelacion" class="service-mobile-panel service-mobile-panel--story" data-group="2" aria-labelledby="service-mobile-title-remodelacion" hidden>
+          <div class="service-mobile-story-art" style="--story-focus:53%">
+            <img src="assets/images/SERVICIOS/MOVIL/bruno-movil-remodelacion.webp" width="960" height="768" alt="BRUNO coloca una muestra de mosaico veneciano en la piscina." decoding="async" loading="lazy">
+          </div>
+          <div class="service-mobile-heading">
+            <p class="service-mobile-kicker">Diseño y obra</p>
+            <h2 id="service-mobile-title-remodelacion">Construcción y remodelación</h2>
+          </div>
+          <div class="service-mobile-story-info">
+            <p class="service-mobile-description">Renovamos instalaciones y acabados. Instalamos o reponemos mosaico veneciano.</p>
+          </div>
+        </article>
+    </div>
+    <div class="service-mobile-player">
+      <div class="service-mobile-dots" role="group" aria-label="Elegir lámina">
+        <button class="service-mobile-step" type="button" aria-label="1 de 7: Pólizas anuales" aria-controls="service-mobile-polizas" aria-current="true"><span aria-hidden="true"></span></button>
+        <button class="service-mobile-step" type="button" aria-label="2 de 7: Evaluación de instalaciones" aria-controls="service-mobile-evaluacion"><span aria-hidden="true"></span></button>
+        <button class="service-mobile-step" type="button" aria-label="3 de 7: Mantenimiento y reparación" aria-controls="service-mobile-mantenimiento"><span aria-hidden="true"></span></button>
+        <button class="service-mobile-step" type="button" aria-label="4 de 7: Químicos" aria-controls="service-mobile-quimicos"><span aria-hidden="true"></span></button>
+        <button class="service-mobile-step" type="button" aria-label="5 de 7: Accesorios" aria-controls="service-mobile-accesorios"><span aria-hidden="true"></span></button>
+        <button class="service-mobile-step" type="button" aria-label="6 de 7: Equipos" aria-controls="service-mobile-equipos"><span aria-hidden="true"></span></button>
+        <button class="service-mobile-step" type="button" aria-label="7 de 7: Construcción y remodelación" aria-controls="service-mobile-remodelacion"><span aria-hidden="true"></span></button>
+      </div>
+      <button type="button" class="service-mobile-play" aria-label="Reproducir carrusel de servicios">
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
   </div>
 </section>
 
@@ -6663,6 +7085,157 @@ function closeMobile() { mobileNav.classList.remove('open'); }
   });
   mobile.addEventListener('change', setup);
   setup();
+})();
+
+(function initPhoneServiceScenes() {
+  const section = document.querySelector('#services');
+  const carousel = section?.querySelector('.service-mobile-carousel');
+  if (!carousel) return;
+  const mobile = window.matchMedia('(max-width: 650px), (orientation: landscape) and (max-height: 500px) and (hover: none) and (pointer: coarse)');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const navbar = document.getElementById('navbar');
+  const stage = carousel.querySelector('.service-mobile-stage');
+  const panels = [...stage.querySelectorAll('.service-mobile-panel')];
+  const groups = [...carousel.querySelectorAll('.service-mobile-group')];
+  const dots = [...carousel.querySelectorAll('.service-mobile-step')];
+  const play = carousel.querySelector('.service-mobile-play');
+  if (panels.length !== dots.length) return;
+
+  const slideTime = 6800;
+  let index = 0;
+  let elapsed = 0;
+  let frame = 0;
+  let lastTick = 0;
+  let playing = false;
+  let inView = false;
+  let entrance;
+  let swipe = null;
+
+  function fitViewport() {
+    if (!mobile.matches) {
+      section.style.removeProperty('--mobile-services-offset');
+      setPlaying(false);
+      return;
+    }
+    const offset = Math.max(64, Math.ceil((navbar?.getBoundingClientRect().height || 0) + 3));
+    section.style.setProperty('--mobile-services-offset', offset + 'px');
+    queue();
+  }
+
+  function paintProgress() {
+    dots[index].style.setProperty('--service-mobile-progress', Math.min(1, elapsed / slideTime).toFixed(3));
+  }
+
+  function show(next, direction) {
+    if (!mobile.matches || next === index || !panels[next]) return;
+    const previous = index;
+    if (panels[previous].contains(document.activeElement)) dots[next].focus({ preventScroll: true });
+    if (entrance) { entrance.cancel(); entrance = undefined; }
+    dots[previous].style.removeProperty('--service-mobile-progress');
+    dots[previous].removeAttribute('aria-current');
+    panels[previous].hidden = true;
+    index = next;
+    elapsed = 0;
+    dots[index].setAttribute('aria-current', 'true');
+    panels[index].hidden = false;
+    const group = Number(panels[index].dataset.group);
+    carousel.style.setProperty('--service-mobile-group', group);
+    groups.forEach((button, i) => button.setAttribute('aria-pressed', String(i === group)));
+    paintProgress();
+
+    if (!reducedMotion.matches && panels[index].animate) {
+      entrance = panels[index].animate(
+        [{ opacity: .5, transform: 'translateX(' + (6 * direction) + '%)' },
+         { opacity: 1, transform: 'translateX(0)' }],
+        { duration: 320, easing: 'cubic-bezier(.2,.71,.25,1)' }
+      );
+    }
+  }
+
+  function canRun() {
+    return playing && inView && mobile.matches && !document.hidden && !stage.contains(document.activeElement);
+  }
+
+  function queue() {
+    if (canRun()) {
+      if (!frame) frame = window.requestAnimationFrame(tick);
+    } else {
+      if (frame) window.cancelAnimationFrame(frame);
+      frame = 0;
+      lastTick = 0;
+    }
+  }
+
+  function tick(now) {
+    frame = 0;
+    if (!canRun()) { lastTick = 0; return; }
+    if (lastTick) elapsed += now - lastTick;
+    lastTick = now;
+    if (elapsed >= slideTime) show((index + 1) % panels.length, 1);
+    else paintProgress();
+    queue();
+  }
+
+  function setPlaying(value) {
+    playing = value;
+    play.dataset.running = String(value);
+    play.setAttribute('aria-label', value ? 'Pausar carrusel de servicios' : 'Reproducir carrusel de servicios');
+    queue();
+  }
+
+  function manual(next, direction) {
+    setPlaying(false);
+    show(next, direction);
+  }
+
+  groups.forEach(button => button.addEventListener('click', () => {
+    const next = Number(button.dataset.firstSlide);
+    if (Number(panels[index].dataset.group) !== groups.indexOf(button)) manual(next, next > index ? 1 : -1);
+  }));
+  dots.forEach((button, i) => button.addEventListener('click', () => manual(i, i > index ? 1 : -1)));
+  play.addEventListener('click', () => setPlaying(!playing));
+
+  carousel.addEventListener('keydown', event => {
+    if (!mobile.matches || !dots.includes(event.target) || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    const step = event.key === 'ArrowLeft' ? -1 : 1;
+    const next = event.key === 'Home' ? 0 : event.key === 'End' ? panels.length - 1
+      : (dots.indexOf(event.target) + step + panels.length) % panels.length;
+    manual(next, step);
+    dots[next].focus({ preventScroll: true });
+  });
+
+  stage.addEventListener('pointerdown', event => {
+    if (event.isPrimary && event.button === 0 && !event.target.closest('a, button')) {
+      swipe = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    }
+  }, { passive: true });
+  stage.addEventListener('pointercancel', () => { swipe = null; });
+  stage.addEventListener('pointerleave', () => { swipe = null; });
+  stage.addEventListener('pointerup', event => {
+    if (!swipe || event.pointerId !== swipe.id) return;
+    const x = event.clientX - swipe.x;
+    const y = event.clientY - swipe.y;
+    swipe = null;
+    if (Math.abs(x) < 48 || Math.abs(x) <= Math.abs(y) * 1.35) return;
+    const direction = x < 0 ? 1 : -1;
+    manual((index + direction + panels.length) % panels.length, direction);
+  }, { passive: true });
+
+  stage.addEventListener('focusin', queue);
+  stage.addEventListener('focusout', () => window.requestAnimationFrame(queue));
+  document.addEventListener('visibilitychange', queue);
+  mobile.addEventListener('change', fitViewport);
+  if (window.ResizeObserver && navbar) new ResizeObserver(fitViewport).observe(navbar);
+  else window.addEventListener('resize', fitViewport);
+  if (window.IntersectionObserver) {
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      queue();
+    }, { threshold: .55 });
+    observer.observe(carousel);
+  } else inView = true;
+  fitViewport();
 })();
 
 (function initServiceScenes() {
