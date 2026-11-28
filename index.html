@@ -5576,6 +5576,15 @@ section[id]:not(#hero) {
       line-height: 1.25;
     }
 
+    @media (prefers-reduced-motion: no-preference) {
+      #trayectoria figure.trajectory-photo { overflow: hidden; }
+
+      #trayectoria figure.trajectory-photo > :is(img, figcaption) {
+        opacity: var(--trajectory-reveal, 1);
+        transform: translateY(calc((1 - var(--trajectory-reveal, 1)) * 16px));
+      }
+    }
+
     #trayectoria .trajectory-entry--televisa {
       grid-column: span 3;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -6064,31 +6073,34 @@ function closeMobile() { mobileNav.classList.remove('open'); }
       height: square + 'px'
     };
     const final = { left: '0px', top: '0px', width: photoBox.width + 'px', height: photoBox.height + 'px' };
-    const glide = { duration: 1420, fill: 'both', easing: 'linear' };
+    const extraTitleHold = 1500;
+    const entranceDuration = 1420;
+    const glide = { duration: extraTitleHold + entranceDuration, fill: 'both', easing: 'linear' };
+    const at = fraction => (extraTitleHold + entranceDuration * fraction) / glide.duration;
 
     section.classList.remove('why-awaiting');
     section.classList.add('why-entering');
     const currentAnimations = animations = [
       motion.animate([
         initial,
-        { ...initial, offset: .27, easing: 'cubic-bezier(.62,.03,.21,1)' },
+        { ...initial, offset: at(.27), easing: 'cubic-bezier(.62,.03,.21,1)' },
         final
       ], glide),
       image.animate([
         { transform: 'scale(1.075)', objectPosition: '64% 58%' },
-        { transform: 'scale(1.075)', objectPosition: '64% 58%', offset: .27, easing: 'ease-out' },
+        { transform: 'scale(1.075)', objectPosition: '64% 58%', offset: at(.27), easing: 'ease-out' },
         { transform: 'scale(1)', objectPosition: '64% 50%' }
       ], glide),
       title.animate([
         { opacity: 1 },
-        { opacity: 1, offset: .24 },
-        { opacity: 0, offset: .62 },
+        { opacity: 1, offset: at(.24) },
+        { opacity: 0, offset: at(.62) },
         { opacity: 0 }
       ], glide),
       ...copy.map((element, index) => element.animate([
         { opacity: 0, transform: 'translateY(15px)' },
         { opacity: 1, transform: 'translateY(0)' }
-      ], { delay: 720 + index * 135, duration: 465, fill: 'both', easing: 'ease-out' }))
+      ], { delay: extraTitleHold + 720 + index * 135, duration: 465, fill: 'both', easing: 'ease-out' }))
     ];
 
     await Promise.allSettled(currentAnimations.map(animation => animation.finished));
@@ -6103,6 +6115,51 @@ function closeMobile() { mobileNav.classList.remove('open'); }
   }
   entry.observe(shell);
   exit.observe(section);
+})();
+
+(function initTrajectoryScroll() {
+  const section = document.getElementById('trayectoria');
+  if (!section) return;
+  const photos = Array.from(section.querySelectorAll('figure.trajectory-photo'));
+  if (!photos.length) return;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const values = new Array(photos.length);
+  let frame = null;
+
+  function update() {
+    frame = null;
+    if (reducedMotion.matches) return;
+
+    const start = window.innerHeight * .94;
+    const distance = Math.min(190, window.innerHeight * .24);
+    const bounds = section.getBoundingClientRect();
+    const shared = bounds.top >= start ? 0 : bounds.bottom <= start - distance ? 1 : null;
+
+    // Figures on the same grid row share a top edge and reveal together.
+    const progress = photos.map(photo => {
+      if (shared !== null) return shared;
+      const value = Math.max(0, Math.min(1, (start - photo.getBoundingClientRect().top) / distance));
+      return Math.round(value * 1000) / 1000;
+    });
+
+    progress.forEach((value, index) => {
+      if (values[index] === value) return;
+      values[index] = value;
+      photos[index].style.setProperty('--trajectory-reveal', value);
+    });
+  }
+
+  function queueUpdate() {
+    if (!reducedMotion.matches && frame === null) frame = window.requestAnimationFrame(update);
+  }
+
+  window.addEventListener('scroll', queueUpdate, { passive: true });
+  window.addEventListener('resize', queueUpdate);
+  window.addEventListener('pageshow', queueUpdate);
+  reducedMotion.addEventListener('change', queueUpdate);
+  if (window.ResizeObserver) new ResizeObserver(queueUpdate).observe(section);
+  update();
 })();
 
 (function initServiceScenes() {
