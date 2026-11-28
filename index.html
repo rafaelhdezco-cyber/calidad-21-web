@@ -5577,11 +5577,9 @@ section[id]:not(#hero) {
     }
 
     @media (prefers-reduced-motion: no-preference) {
-      #trayectoria figure.trajectory-photo { overflow: hidden; }
-
-      #trayectoria figure.trajectory-photo > :is(img, figcaption) {
+      #trayectoria figure.trajectory-photo {
         opacity: var(--trajectory-reveal, 1);
-        transform: translateY(calc((1 - var(--trajectory-reveal, 1)) * 16px));
+        transition: opacity 125ms ease-out;
       }
     }
 
@@ -6183,6 +6181,7 @@ function closeMobile() { mobileNav.classList.remove('open'); }
   if (!photos.length) return;
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const navbar = document.getElementById('navbar');
   const values = new Array(photos.length);
   let frame = null;
 
@@ -6190,16 +6189,25 @@ function closeMobile() { mobileNav.classList.remove('open'); }
     frame = null;
     if (reducedMotion.matches) return;
 
-    const start = window.innerHeight * .94;
-    const distance = Math.min(190, window.innerHeight * .24);
-    const bounds = section.getBoundingClientRect();
-    const shared = bounds.top >= start ? 0 : bounds.bottom <= start - distance ? 1 : null;
+    const viewportBottom = window.innerHeight;
+    const viewportTop = navbar ? Math.max(0, navbar.getBoundingClientRect().bottom) : 0;
+    const visibleHeight = Math.max(1, viewportBottom - viewportTop);
+    const inset = Math.min(54, visibleHeight * .095);
+    const fadeDistance = Math.min(185, visibleHeight * .28);
+    const top = viewportTop + inset;
+    const bottom = viewportBottom - inset;
+    const sectionBounds = section.getBoundingClientRect();
+    const outside = sectionBounds.top >= bottom || sectionBounds.bottom <= top;
 
-    // Figures on the same grid row share a top edge and reveal together.
+    // Use both edges of each grid row so the fade reverses naturally with scroll.
     const progress = photos.map(photo => {
-      if (shared !== null) return shared;
-      const value = Math.max(0, Math.min(1, (start - photo.getBoundingClientRect().top) / distance));
-      return Math.round(value * 1000) / 1000;
+      if (outside) return 0;
+      const rect = photo.getBoundingClientRect();
+      const fromTop = (rect.bottom - top) / fadeDistance;
+      const fromBottom = (bottom - rect.top) / fadeDistance;
+      const value = Math.max(0, Math.min(1, fromTop, fromBottom));
+      const eased = value * value * (3 - 2 * value);
+      return Math.round(eased * 1000) / 1000;
     });
 
     progress.forEach((value, index) => {
