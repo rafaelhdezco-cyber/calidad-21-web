@@ -507,42 +507,6 @@ p { font-size: 1rem; color: var(--text-mid); }
   font-weight: 500;
 }
 
-/* ─── TRUST BAR ─── */
-#trust {
-  background: var(--off-white);
-  border-top: 1px solid rgba(26,58,110,0.06);
-  border-bottom: 1px solid rgba(26,58,110,0.06);
-  padding: 28px 0;
-}
-.trust-inner {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 48px;
-  flex-wrap: wrap;
-}
-.trust-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.85rem;
-  color: var(--text-mid);
-  font-weight: 400;
-}
-.trust-icon {
-  width: 32px; height: 32px;
-  border-radius: 8px;
-  background: var(--mist);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.trust-divider {
-  width: 1px;
-  height: 24px;
-  background: var(--mist);
-}
-
 /* ─── PROBLEM SECTION ─── */
 #problem {
   background: var(--white);
@@ -1451,8 +1415,6 @@ p { font-size: 1rem; color: var(--text-mid); }
   .mobile-nav { display: flex; }
   .products-grid { grid-template-columns: 1fr; }
   .footer-top { grid-template-columns: 1fr; }
-  .trust-inner { gap: 20px; }
-  .trust-divider { display: none; }
   .section { padding: 64px 0; }
   .portfolio-grid { grid-template-columns: 1fr; }
   .port-item:first-child { grid-column: auto; }
@@ -1734,26 +1696,6 @@ p { font-size: 1rem; color: var(--text-mid); }
   background: var(--white);
   transform: translateY(-1px);
 }
-
-/* ── TRUST BAR enhanced ── */
-#trust {
-  background: rgba(247,250,253,0.95);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border-top: 1px solid rgba(74,159,212,0.12);
-  border-bottom: 1px solid rgba(74,159,212,0.12);
-}
-.trust-icon {
-  background: linear-gradient(135deg, var(--sky-pale), rgba(74,159,212,0.15));
-  border: 1px solid rgba(74,159,212,0.15);
-  border-radius: 10px;
-  transition: all 0.3s;
-}
-.trust-item:hover .trust-icon {
-  background: linear-gradient(135deg, var(--sky), var(--royal));
-  border-color: transparent;
-}
-.trust-item:hover .trust-icon svg { filter: brightness(0) invert(1); }
 
 /* ── SCROLL REVEAL enhanced ── */
 .fade-up {
@@ -3272,9 +3214,6 @@ body.hero-ready #hero .hero-stats { transition-delay: 360ms; }
     gap: 24px;
   }
 
-  .trust-inner {
-    gap: 24px;
-  }
 
   #services .service-card {
     width: min(46vw, 340px);
@@ -3489,21 +3428,6 @@ body.hero-ready #hero .hero-stats { transition-delay: 360ms; }
     font-size: 0.78rem;
   }
 
-  #trust {
-    padding: 20px 0;
-  }
-
-  .trust-inner {
-    display: grid;
-    grid-template-columns: 1fr;
-    justify-items: start;
-    gap: 14px;
-  }
-
-  .trust-item {
-    width: 100%;
-    font-size: 0.83rem;
-  }
 
   #problem {
     padding: 56px 0;
@@ -3862,9 +3786,9 @@ section[id]:not(#hero) {
 </a>
       <ul class="nav-links">
         <li><a href="#services">Servicios y Productos</a></li>
-        <li><a href="#contact">Contacto</a></li>
         <li><a href="#why">Nosotros</a></li>
         <li><a href="#trayectoria">Trayectoria</a></li>
+        <li><a href="#contact">Contacto</a></li>
       </ul>
       <a href="https://wa.me/5215550602915?text=Hola%2C%20me%20interesa%20un%20servicio%20de%20CALIDAD%2021" class="btn btn-glass nav-cta" target="_blank">
         Cotizar Ahora
@@ -3880,9 +3804,9 @@ section[id]:not(#hero) {
 <div class="mobile-nav" id="mobileNav">
   <button class="mobile-close" id="mobileClose" aria-label="Cerrar">✕</button>
   <a href="#services" onclick="closeMobile()">Servicios y Productos</a>
-  <a href="#contact" onclick="closeMobile()">Contacto</a>
   <a href="#why" onclick="closeMobile()">Nosotros</a>
   <a href="#trayectoria" onclick="closeMobile()">Trayectoria</a>
+  <a href="#contact" onclick="closeMobile()">Contacto</a>
   <a href="https://wa.me/5215550602915?text=Hola%2C%20me%20interesa%20un%20servicio" class="btn btn-wa" target="_blank" style="margin-top:16px;">Cotizar por WhatsApp</a>
 </div>
 
@@ -3919,43 +3843,6 @@ section[id]:not(#hero) {
     </div>
   </div>
 </section>
-
-<!-- ─── TRUST BAR ─── -->
-<div id="trust">
-  <div class="container">
-    <div class="trust-inner">
-      
-      
-      <div class="trust-item">
-        <div class="trust-icon">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a3a6e" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-        </div>
-        Respuesta en 24 hrs
-      </div>
-      <div class="trust-divider"></div>
-      <div class="trust-item">
-        <div class="trust-icon">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a3a6e" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-        </div>
-        Equipo técnico certificado
-      </div>
-      <div class="trust-divider"></div>
-      <div class="trust-item">
-        <div class="trust-icon">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a3a6e" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
-        </div>
-        Contratos anuales disponibles
-      </div>
-      <div class="trust-divider"></div>
-      <div class="trust-item">
-        <div class="trust-icon">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a3a6e" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-        </div>
-        Servicios de emergencia
-      </div>
-    </div>
-  </div>
-</div>
 
 <!-- ─── PROBLEM / SOLUTION ─── -->
 <!-- ─── SERVICES ─── -->
@@ -4342,371 +4229,6 @@ section[id]:not(#hero) {
       <span class="brand-support-eyebrow">Marcas que manejamos</span>
       <h2 class="brand-support-title">Todo en un solo lugar</h2>
       <p class="brand-support-copy">Trabajamos con marcas reconocidas para garantizar calidad, durabilidad y respaldo t&eacute;cnico en cada proyecto.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ─── CONTACT ─── -->
-<section id="contact" class="section" aria-labelledby="contact-title">
-  <style>
-    #contact.section {
-      --contact-ink: #17191c;
-      --contact-muted: #4f545b;
-      --contact-field: #f2f3f3;
-      background: #fff;
-      padding-block: clamp(24px, 5.5svh, 64px);
-    }
-
-    #contact .container { max-width: 1180px; }
-    #contact .contact-grid {
-      grid-template-columns: minmax(0, .85fr) minmax(0, 1fr);
-      gap: clamp(30px, 7vw, 104px);
-      align-items: start;
-    }
-    #contact .contact-info, #contact .contact-form-wrap { min-width: 0; }
-
-    #contact .contact-info h2 {
-      font-family: 'DM Sans', sans-serif;
-      font-size: clamp(2.45rem, 4.9vw, 3.75rem);
-      font-weight: 500;
-      letter-spacing: -.055em;
-      line-height: 1.04;
-      margin-bottom: 8px;
-      color: var(--contact-ink);
-    }
-
-    #contact .contact-info .contact-intro {
-      max-width: 41ch;
-      margin-bottom: clamp(14px, 2.5svh, 22px);
-      color: var(--contact-muted);
-      font-size: .94rem;
-      line-height: 1.45;
-    }
-
-    #contact .contact-details {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: clamp(9px, 1.75svh, 14px) 16px;
-      margin-bottom: clamp(12px, 2.25svh, 20px);
-    }
-
-    #contact .contact-detail { display: block; min-width: 0; }
-    #contact .contact-detail dt,
-    #contact .contact-social-heading {
-      color: var(--contact-muted);
-      font-size: .79rem;
-      font-weight: 500;
-      line-height: 1.35;
-      margin: 0 0 3px;
-    }
-
-    #contact .contact-detail dd {
-      color: var(--contact-ink);
-      font-size: .92rem;
-      line-height: 1.43;
-      overflow-wrap: anywhere;
-    }
-
-    #contact .contact-detail a,
-    #contact .contact-detail span {
-      display: block;
-      width: fit-content;
-      color: inherit;
-      text-decoration: none;
-    }
-
-    #contact .contact-detail a:hover { text-decoration: underline; }
-    #contact .contact-social-heading { margin-bottom: 7px; }
-    #contact .contact-social-actions {
-      display: flex;
-      flex-flow: row wrap;
-      gap: 10px;
-      margin: 0 !important;
-    }
-
-    #contact .contact-social-actions .btn {
-      position: relative;
-      display: grid;
-      place-items: center;
-      width: 44px;
-      height: 44px;
-      min-width: 44px;
-      flex: 0 0 44px;
-      padding: 0;
-      border-radius: 50%;
-    }
-
-    #contact .contact-social-label {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
-    }
-
-    #contact .contact-form-wrap {
-      padding: 0;
-      background: none;
-      border: 0;
-      border-radius: 0;
-      box-shadow: none;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-    }
-
-    #contact .form-row {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: clamp(10px, 1.5vw, 16px);
-    }
-
-    #contact .form-group { min-width: 0; margin-bottom: clamp(9px, 1.8svh, 14px); }
-    #contact .form-group label {
-      color: var(--contact-ink);
-      font-size: .83rem;
-      font-weight: 500;
-      line-height: 1.35;
-      letter-spacing: normal;
-      margin-bottom: 5px;
-    }
-
-    #contact .form-group :is(input, select, textarea) {
-      display: block;
-      width: 100%;
-      min-width: 0;
-      min-height: 44px;
-      padding: 9px 12px;
-      color: var(--contact-ink);
-      background: var(--contact-field);
-      border: 1px solid #dedfe1;
-      border-radius: 6px;
-      font: inherit;
-      font-size: .94rem;
-    }
-
-    #contact .form-group :is(input, textarea)::placeholder { color: #5e646c; opacity: 1; }
-    #contact .form-group select { cursor: pointer; }
-    #contact .form-group textarea { height: clamp(72px, 15svh, 132px); resize: vertical; }
-
-    #contact .form-group :is(input, select, textarea):focus {
-      background: #fff;
-      border-color: var(--contact-muted);
-      box-shadow: none;
-    }
-
-    #contact :is(a, button, input, select, textarea):focus-visible {
-      outline: 2px solid var(--royal);
-      outline-offset: 3px;
-    }
-
-    #contact .form-submit {
-      min-height: 44px;
-      padding: 10px 16px;
-      border-radius: 6px !important;
-      box-shadow: none;
-      background: var(--contact-ink);
-      color: #fff;
-    }
-    #contact .form-submit:hover { background: #34383e; }
-    #contact .form-note {
-      margin-top: 8px;
-      color: var(--contact-muted);
-      line-height: 1.35;
-    }
-    #contact .form-note a { color: var(--contact-ink); text-underline-offset: 2px; }
-
-    @media (max-width: 819px) {
-      #contact .contact-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
-      #contact .contact-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-
-    @media (max-width: 540px) {
-      #contact.section { padding-block: 17px; scroll-margin-top: 62px; }
-      #contact .contact-grid { gap: 17px; }
-      #contact .contact-info h2 { font-size: clamp(2.15rem, 9vw, 2.65rem); }
-      #contact .contact-info .contact-intro { margin-bottom: 12px; font-size: .88rem; }
-      #contact .contact-detail dd { font-size: .84rem; }
-      #contact .contact-details { gap: 9px 12px; margin-bottom: 11px; }
-      #contact .form-group textarea { height: clamp(70px, 10svh, 92px); }
-      #contact .form-group :is(input, select, textarea) { font-size: 16px; }
-    }
-
-    #contact.section {
-      --contact-ink: #111e2b;
-      --contact-muted: #4f5f6d;
-      --contact-field: #f2f4f5;
-      --contact-accent: #086ab7;
-      background: #f1f4f6;
-      padding-block: clamp(22px, 5.2svh, 60px);
-    }
-
-    #contact .contact-grid { align-items: center; }
-    #contact .contact-info .contact-overline {
-      margin: 0 0 6px;
-      color: var(--contact-muted);
-      font-size: .73rem;
-      font-weight: 500;
-      letter-spacing: .12em;
-      line-height: 1.3;
-      text-transform: uppercase;
-    }
-
-    #contact .contact-info h2 {
-      max-width: 18ch;
-      font-size: clamp(2.35rem, 4.45vw, 3.55rem);
-      font-weight: 400;
-    }
-    #contact .contact-info h2 strong { font-weight: 700; }
-
-    #contact .contact-detail { position: relative; padding-left: 30px; }
-    #contact .contact-detail-mark {
-      position: absolute;
-      inset: 50% auto auto 0;
-      width: 20px;
-      height: 20px;
-      transform: translateY(-50%);
-      color: var(--contact-accent);
-    }
-
-    #contact .contact-form-wrap {
-      padding: clamp(18px, 3vw, 34px);
-      background: #fff;
-      border: 1px solid #e3e8ec;
-      box-shadow: 0 12px 36px rgba(21, 43, 62, .09);
-    }
-
-    #contact .form-submit {
-      width: fit-content;
-      max-width: 100%;
-      padding: 6px 17px 6px 7px;
-      border-radius: 999px !important;
-      box-shadow: 0 4px 12px rgba(8, 106, 183, .19);
-      background: var(--contact-accent);
-    }
-    #contact .form-submit:hover { background: #04538f; }
-    #contact .contact-submit-icon {
-      display: grid;
-      place-items: center;
-      flex: 0 0 30px;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: #fff;
-      color: var(--contact-accent);
-    }
-    #contact .form-note { text-align: left; }
-
-    @media (max-width: 540px) {
-      #contact.section { padding-block: 13px; }
-      #contact .contact-grid { gap: 14px; }
-      #contact .contact-info h2 { font-size: clamp(1.95rem, 8.1vw, 2.45rem); }
-      #contact .contact-info .contact-intro { margin-bottom: 10px; font-size: .86rem; }
-      #contact .contact-detail dd { font-size: .81rem; }
-      #contact .contact-details { gap: 8px 12px; margin-bottom: 9px; }
-      #contact .contact-detail { padding-left: 0; }
-      #contact .contact-detail-mark { display: none; }
-      #contact .contact-form-wrap { padding: 11px 12px; }
-      #contact .form-group { margin-bottom: 9px; }
-      #contact .form-group textarea { height: clamp(68px, 8.5svh, 83px); }
-    }
-  </style>
-  <div class="container">
-    <div class="contact-grid">
-      <div class="contact-info fade-up visible">
-        <p class="contact-overline">Contacto</p>
-        <h2 id="contact-title">¿Listo para tener una <strong>piscina impecable?</strong></h2>
-        <p class="contact-intro">Cuéntanos qué necesitas. Te orientamos con un diagnóstico claro y una propuesta honesta.</p>
-        <dl class="contact-details">
-          <div class="contact-detail">
-            <dt><svg class="contact-detail-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Correo electrónico</dt>
-            <dd>
-              <a href="mailto:calidad.veintiuno@gmail.com">calidad.veintiuno@gmail.com</a>
-            </dd>
-          </div>
-          <div class="contact-detail">
-            <dt><svg class="contact-detail-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.2 3.5H4.7c-.8 0-1.4.7-1.3 1.5A17.8 17.8 0 0 0 19 20.6c.8.1 1.5-.5 1.5-1.3v-2.5l-4.4-2-1.8 1.8a13 13 0 0 1-6.9-6.9l1.8-1.8z"/></svg>Teléfono de oficina</dt>
-            <dd><a href="tel:5554467466">55 5446 7466</a></dd>
-          </div>
-          <div class="contact-detail">
-            <dt><svg class="contact-detail-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-13 7.2l-4 1 1-3.8a8.5 8.5 0 1 1 16-4.4Z"/><path d="M8.5 9.5c.8 2.8 2.2 4.2 5 5"/></svg>WhatsApp</dt>
-            <dd>
-              <a href="https://wa.me/5215550602915" target="_blank" rel="noopener noreferrer">55 5060 2915</a>
-            </dd>
-          </div>
-          <div class="contact-detail">
-            <dt><svg class="contact-detail-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 10c0 5-7 10-7 10s-7-5-7-10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.1"/></svg>Dirección</dt>
-            <dd>
-              <span>Colorines 21, Col. Chimilli</span>
-              <span>Tlalpan, CDMX, C.P. 14749</span>
-            </dd>
-          </div>
-        </dl>
-        <p class="contact-social-heading">Redes sociales</p>
-        <div class="contact-social-actions">
-          <a href="https://wa.me/5215550602915?text=Hola%2C%20quiero%20contactar%20a%20CALIDAD%2021" class="btn btn-wa" target="_blank" rel="noopener noreferrer">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>
-            <span class="contact-social-label">Escribir por WhatsApp</span>
-          </a>
-          <a href="https://www.instagram.com/calidad21_/?utm_source=ig_web_button_share_sheet" class="btn btn-ig" target="_blank" rel="noopener noreferrer">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5a4.25 4.25 0 0 0 4.25 4.25h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5a4.25 4.25 0 0 0-4.25-4.25h-8.5zm8.88 1.62a1.13 1.13 0 1 1 0 2.26 1.13 1.13 0 0 1 0-2.26zM12 6.5A5.5 5.5 0 1 1 6.5 12 5.5 5.5 0 0 1 12 6.5zm0 1.5A4 4 0 1 0 16 12a4 4 0 0 0-4-4z"/></svg>
-            <span class="contact-social-label">Síguenos en Instagram</span>
-          </a>
-          <a href="https://www.facebook.com/share/1LMAFiV6jw/?mibextid=wwXIfr" class="btn btn-fb" target="_blank" rel="noopener noreferrer">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.75l.52-3.22H13.5V8.49c0-.88.43-1.74 1.82-1.74H16.9V4.01c-.28-.04-1.25-.11-2.37-.11-2.42 0-4.01 1.46-4.01 4.14v2.54H7.8v3.22h2.72V22h2.98z"/></svg>
-            <span class="contact-social-label">Síguenos en Facebook</span>
-          </a>
-          <a href="https://www.tiktok.com/@calidad.veintiuno?is_from_webapp=1&sender_device=pc" class="btn btn-tt" target="_blank" rel="noopener noreferrer">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.95 3c.23 1.9 1.3 3.63 2.93 4.63a5.65 5.65 0 0 0 3.12.9v2.83a8.41 8.41 0 0 1-3.61-.8v5.52c0 3.86-3.13 6.99-6.99 6.99s-6.99-3.13-6.99-6.99 3.13-6.99 6.99-6.99c.32 0 .63.02.94.07v2.91a4.26 4.26 0 0 0-.94-.11 4.12 4.12 0 1 0 4.12 4.12V3h2.43z"/></svg>
-            <span class="contact-social-label">Síguenos en TikTok</span>
-          </a>
-        </div>
-      </div>
-      <div class="contact-form-wrap fade-up visible">
-        <form id="contactForm" aria-label="Envíanos un mensaje" onsubmit="handleSubmit(event)">
-          <div class="form-row">
-            <div class="form-group">
-              <label for="fname">Nombre</label>
-              <input type="text" id="fname" placeholder="Tu nombre" autocomplete="name" required>
-            </div>
-            <div class="form-group">
-              <label for="email">Correo electrónico</label>
-              <input type="email" id="email" placeholder="tu@correo.com" autocomplete="email">
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label for="phone">Teléfono / WhatsApp</label>
-              <input type="tel" id="phone" placeholder="55 xxxx xxxx" autocomplete="tel" required>
-            </div>
-            <div class="form-group">
-              <label for="service">Servicio de interés</label>
-              <select id="service">
-                <option value="">Seleccionar...</option>
-                <option>Venta de químicos</option>
-                <option>Evaluación de instalaciones</option>
-                <option>Capacitación</option>
-                <option>Revisión, rehabilitación y reparación técnica de equipos</option>
-                <option>Venta de accesorios</option>
-                <option>Venta de equipos</option>
-                <option>Pólizas anuales</option>
-                <option>Mosaico y rediseño</option>
-                <option>Remodelación</option>
-                <option>Otro</option>
-              </select>
-            </div>
-          </div>
-          <div class="form-group">
-            <label for="msg">Tu proyecto o consulta</label>
-            <textarea id="msg" placeholder="Describe tu proyecto, problema o necesidad..." required></textarea>
-          </div>
-          <button type="submit" class="btn form-submit">
-            <span class="contact-submit-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-            Enviar mensaje
-          </button>
-          <p class="form-note">O contáctanos directamente por <a href="https://wa.me/5215550602915" target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
-        </form>
-      </div>
     </div>
   </div>
 </section>
@@ -5165,7 +4687,7 @@ section[id]:not(#hero) {
     }
 
     @media (prefers-reduced-motion: no-preference) {
-      #trayectoria figure.trajectory-photo {
+      #trayectoria :is(figure.trajectory-photo, .trajectory-last-row) {
         opacity: var(--trajectory-reveal, 1);
         transition: opacity 125ms ease-out;
       }
@@ -5222,17 +4744,26 @@ section[id]:not(#hero) {
         <figure class="trajectory-photo trajectory-chemical-studio" data-photo-slot="inicios" aria-label="Químicos para piscinas en un montaje de estudio">
           <div class="trajectory-chemical-scene">
             <div class="trajectory-chemical-set">
-              <div class="trajectory-chemical-pack" style="--pack-x:3%;--pack-y:21%;--pack-size:58%;--pack-foot:3%;--pack-outline:polygon(14% 28.3%,15% 21.2%,17.1% 14.8%,19.5% 11.4%,23.1% 8.6%,34.5% 6.2%,47.9% 5.5%,62.6% 6.4%,71.2% 8.1%,76% 8.1%,80.2% 9%,82.9% 11.2%,83.8% 15.5%,86% 24%,87.9% 30.5%,87.6% 37.6%,86% 48.8%,84.8% 63.3%,83.6% 76.4%,83.3% 83.1%,81.2% 88.1%,78.3% 91.2%,74% 94%,66.7% 95.5%,54.3% 96.4%,39.8% 96.9%,31.9% 96.4%,26.4% 94.3%,22.6% 91%,20.5% 85.5%,19.3% 77.6%,17.9% 64.8%,16.7% 55%,15.2% 42.6%,14.3% 34.5%);">
+              <div class="trajectory-chemical-pack" style="--pack-x:-3%;--pack-y:31%;--pack-size:53%;--pack-foot:3%;--pack-outline:polygon(14% 28.3%,15% 21.2%,17.1% 14.8%,19.5% 11.4%,23.1% 8.6%,34.5% 6.2%,47.9% 5.5%,62.6% 6.4%,71.2% 8.1%,76% 8.1%,80.2% 9%,82.9% 11.2%,83.8% 15.5%,86% 24%,87.9% 30.5%,87.6% 37.6%,86% 48.8%,84.8% 63.3%,83.6% 76.4%,83.3% 83.1%,81.2% 88.1%,78.3% 91.2%,74% 94%,66.7% 95.5%,54.3% 96.4%,39.8% 96.9%,31.9% 96.4%,26.4% 94.3%,22.6% 91%,20.5% 85.5%,19.3% 77.6%,17.9% 64.8%,16.7% 55%,15.2% 42.6%,14.3% 34.5%);">
                 <img src="assets/images/SERVICIOS/ESCENAS/algisol.png" width="420" height="420" alt="Algisol" loading="lazy" decoding="async">
               </div>
-              <div class="trajectory-chemical-pack" style="--pack-x:48%;--pack-y:19%;--pack-size:55%;--pack-foot:5%;--pack-outline:polygon(19.8% 8.8%,23.3% 7.1%,31% 5.7%,42.9% 5%,55.2% 5%,67.9% 6%,76.7% 7.1%,79.8% 8.8%,79.8% 13.8%,77.6% 17.1%,79.3% 19.8%,78.8% 26.4%,77.4% 29.3%,75.7% 32.6%,73.1% 63.1%,71.4% 78.6%,70.5% 86.2%,68.8% 89%,65.2% 91.7%,57.9% 94%,51% 94.8%,42.1% 94.5%,34.5% 91.9%,31% 89%,29% 85.5%,27.9% 73.8%,26% 56.2%,24.5% 40.7%,23.6% 32.9%,21% 29%,20.2% 26%,20.5% 20%,22.6% 17.1%,20% 14%);">
+              <div class="trajectory-chemical-pack" style="--pack-x:23%;--pack-y:29%;--pack-size:55%;--pack-foot:5%;--pack-outline:polygon(19.8% 8.8%,23.3% 7.1%,31% 5.7%,42.9% 5%,55.2% 5%,67.9% 6%,76.7% 7.1%,79.8% 8.8%,79.8% 13.8%,77.6% 17.1%,79.3% 19.8%,78.8% 26.4%,77.4% 29.3%,75.7% 32.6%,73.1% 63.1%,71.4% 78.6%,70.5% 86.2%,68.8% 89%,65.2% 91.7%,57.9% 94%,51% 94.8%,42.1% 94.5%,34.5% 91.9%,31% 89%,29% 85.5%,27.9% 73.8%,26% 56.2%,24.5% 40.7%,23.6% 32.9%,21% 29%,20.2% 26%,20.5% 20%,22.6% 17.1%,20% 14%);">
                 <img src="assets/images/SERVICIOS/ESCENAS/hit-ok.png" width="420" height="420" alt="Hit OK" loading="lazy" decoding="async">
               </div>
-              <div class="trajectory-chemical-pack" style="--pack-x:26%;--pack-y:4%;--pack-size:32%;--pack-foot:8%;--pack-outline:polygon(20.7% 15%,23.3% 11.7%,28.1% 10%,35.7% 8.8%,44.3% 8.3%,54.8% 8.3%,64.3% 8.6%,72.6% 10.2%,76.7% 11.7%,79.3% 14.5%,79.5% 17.9%,78.6% 22.9%,78.3% 32.6%,77.1% 52.1%,76.2% 69.3%,75.2% 81.2%,73.6% 85.5%,70.5% 88.6%,65.7% 91.4%,58.6% 93.1%,50% 93.6%,42.1% 93.1%,35.2% 91.7%,29.3% 88.8%,26.7% 86%,24.8% 81.9%,23.8% 73.8%,23.1% 62.4%,22.4% 49.3%,21.9% 37.9%,21.2% 28.3%,20.7% 23.1%);">
-                <img src="assets/images/SERVICIOS/ESCENAS/shock-correctivo.png" width="420" height="420" alt="Shock Correctivo" loading="lazy" decoding="async">
+              <div class="trajectory-chemical-pack" style="--pack-x:53%;--pack-y:28%;--pack-size:53%;--pack-foot:5%;--pack-outline:polygon(31% 4.2%,21% 5.6%,16.3% 8.3%,16% 12.5%,16% 20.8%,19.4% 26%,20.7% 37.5%,22.4% 56.2%,24.3% 75%,25.1% 81.2%,27% 86.5%,30% 89.6%,38% 93.8%,45% 95.4%,57.4% 95.4%,63.7% 93.8%,71.4% 89.6%,74.1% 86.5%,75.9% 81.2%,78.5% 62.5%,80.7% 43.8%,82.2% 31.2%,85.3% 26%,86.6% 20.8%,87% 12.5%,85.3% 8.3%,76% 5.6%,64% 4.2%);">
+                <img src="assets/images/trayectoria/quimicos-subir-ph.jpg" width="480" height="480" alt="Subir pH de Biolim" loading="lazy" decoding="async">
               </div>
-              <div class="trajectory-chemical-pack" style="--pack-x:51%;--pack-y:3%;--pack-size:34%;--pack-foot:16%;--pack-outline:polygon(23.6% 22.1%,24.3% 16.2%,26.2% 12.1%,29.8% 10.2%,35.7% 9.3%,44.3% 9.8%,50.7% 10.5%,58.1% 11.4%,60% 10.5%,65.2% 10.5%,73.3% 11%,76.9% 12.1%,78.8% 15.5%,79% 19%,77.4% 22.4%,79.3% 26.7%,79.5% 30.5%,78.3% 38.1%,77.4% 50%,76.4% 58.1%,75.2% 65.5%,74.3% 73.6%,73.1% 79%,71.2% 82.9%,67.1% 85%,61.9% 84.8%,56% 84%,50% 85%,44.8% 84.5%,37.6% 85.2%,31.9% 83.8%,29% 82.1%,27.4% 79%,26.4% 73.6%,25.2% 59.8%,24.5% 46.2%,23.8% 35.7%,23.3% 27.6%);">
+              <div class="trajectory-chemical-pack" style="--pack-x:1%;--pack-y:7%;--pack-size:46%;--pack-foot:6%;--pack-outline:polygon(43.2% 5.6%,28% 6.7%,19.1% 8.3%,17.4% 10.4%,17.6% 20.8%,20.5% 26%,21.8% 37.5%,23.4% 56.2%,24.9% 75%,25.5% 81.2%,27.6% 86.5%,31.3% 89.6%,37% 92.1%,45% 93.8%,57.2% 93.8%,65% 92.1%,70.5% 89.6%,74.3% 86.5%,76.6% 81.2%,77.2% 75%,79.1% 56.2%,80.7% 37.5%,82.2% 26%,85.3% 20.8%,85.1% 10.4%,82.8% 8.3%,72.4% 6.7%,53% 5.6%);">
+                <img src="assets/images/trayectoria/quimicos-tricloro.jpg" width="480" height="480" alt="Tricloro de Biolim" loading="lazy" decoding="async">
+              </div>
+              <div class="trajectory-chemical-pack" style="--pack-x:27%;--pack-y:8%;--pack-size:43%;--pack-foot:4.5%;--pack-outline:polygon(43.5% 3.8%,43.1% 4.2%,43.5% 8.3%,42.4% 12.5%,37.8% 20.8%,31.5% 31.2%,28.6% 37.5%,28.4% 43.8%,29.1% 50%,29.7% 62.5%,30.3% 81.2%,31.5% 86.5%,33.4% 89.6%,38.6% 93.8%,43% 95.4%,57.4% 95.4%,62.3% 93.8%,67.2% 89.6%,68.9% 86.5%,70.1% 81.2%,70.3% 62.5%,70.6% 50%,70.9% 43.8%,70.7% 37.5%,67.8% 31.2%,61.5% 20.8%,56.7% 12.5%,54.6% 8.3%,54.6% 4.2%,54.3% 3.8%);">
+                <img src="assets/images/trayectoria/quimicos-algisol-galon.jpg" width="480" height="480" alt="Algisol de un galón" loading="lazy" decoding="async">
+              </div>
+              <div class="trajectory-chemical-pack" style="--pack-x:64%;--pack-y:4%;--pack-size:39%;--pack-foot:16%;--pack-outline:polygon(23.6% 22.1%,24.3% 16.2%,26.2% 12.1%,29.8% 10.2%,35.7% 9.3%,44.3% 9.8%,50.7% 10.5%,58.1% 11.4%,60% 10.5%,65.2% 10.5%,73.3% 11%,76.9% 12.1%,78.8% 15.5%,79% 19%,77.4% 22.4%,79.3% 26.7%,79.5% 30.5%,78.3% 38.1%,77.4% 50%,76.4% 58.1%,75.2% 65.5%,74.3% 73.6%,73.1% 79%,71.2% 82.9%,67.1% 85%,61.9% 84.8%,56% 84%,50% 85%,44.8% 84.5%,37.6% 85.2%,31.9% 83.8%,29% 82.1%,27.4% 79%,26.4% 73.6%,25.2% 59.8%,24.5% 46.2%,23.8% 35.7%,23.3% 27.6%);">
                 <img src="assets/images/SERVICIOS/ESCENAS/cristalin.png" width="420" height="420" alt="Cristalin Platinum" loading="lazy" decoding="async">
+              </div>
+              <div class="trajectory-chemical-pack" style="--pack-x:48%;--pack-y:3%;--pack-size:28%;--pack-foot:8%;--pack-outline:polygon(20.7% 15%,23.3% 11.7%,28.1% 10%,35.7% 8.8%,44.3% 8.3%,54.8% 8.3%,64.3% 8.6%,72.6% 10.2%,76.7% 11.7%,79.3% 14.5%,79.5% 17.9%,78.6% 22.9%,78.3% 32.6%,77.1% 52.1%,76.2% 69.3%,75.2% 81.2%,73.6% 85.5%,70.5% 88.6%,65.7% 91.4%,58.6% 93.1%,50% 93.6%,42.1% 93.1%,35.2% 91.7%,29.3% 88.8%,26.7% 86%,24.8% 81.9%,23.8% 73.8%,23.1% 62.4%,22.4% 49.3%,21.9% 37.9%,21.2% 28.3%,20.7% 23.1%);">
+                <img src="assets/images/SERVICIOS/ESCENAS/shock-correctivo.png" width="420" height="420" alt="Shock Correctivo" loading="lazy" decoding="async">
               </div>
             </div>
           </div>
@@ -5410,6 +4941,371 @@ section[id]:not(#hero) {
   </div>
 </section>
 
+<!-- ─── CONTACT ─── -->
+<section id="contact" class="section" aria-labelledby="contact-title">
+  <style>
+    #contact.section {
+      --contact-ink: #17191c;
+      --contact-muted: #4f545b;
+      --contact-field: #f2f3f3;
+      background: #fff;
+      padding-block: clamp(24px, 5.5svh, 64px);
+    }
+
+    #contact .container { max-width: 1180px; }
+    #contact .contact-grid {
+      grid-template-columns: minmax(0, .85fr) minmax(0, 1fr);
+      gap: clamp(30px, 7vw, 104px);
+      align-items: start;
+    }
+    #contact .contact-info, #contact .contact-form-wrap { min-width: 0; }
+
+    #contact .contact-info h2 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(2.45rem, 4.9vw, 3.75rem);
+      font-weight: 500;
+      letter-spacing: -.055em;
+      line-height: 1.04;
+      margin-bottom: 8px;
+      color: var(--contact-ink);
+    }
+
+    #contact .contact-info .contact-intro {
+      max-width: 41ch;
+      margin-bottom: clamp(14px, 2.5svh, 22px);
+      color: var(--contact-muted);
+      font-size: .94rem;
+      line-height: 1.45;
+    }
+
+    #contact .contact-details {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: clamp(9px, 1.75svh, 14px) 16px;
+      margin-bottom: clamp(12px, 2.25svh, 20px);
+    }
+
+    #contact .contact-detail { display: block; min-width: 0; }
+    #contact .contact-detail dt,
+    #contact .contact-social-heading {
+      color: var(--contact-muted);
+      font-size: .79rem;
+      font-weight: 500;
+      line-height: 1.35;
+      margin: 0 0 3px;
+    }
+
+    #contact .contact-detail dd {
+      color: var(--contact-ink);
+      font-size: .92rem;
+      line-height: 1.43;
+      overflow-wrap: anywhere;
+    }
+
+    #contact .contact-detail a,
+    #contact .contact-detail span {
+      display: block;
+      width: fit-content;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    #contact .contact-detail a:hover { text-decoration: underline; }
+    #contact .contact-social-heading { margin-bottom: 7px; }
+    #contact .contact-social-actions {
+      display: flex;
+      flex-flow: row wrap;
+      gap: 10px;
+      margin: 0 !important;
+    }
+
+    #contact .contact-social-actions .btn {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      flex: 0 0 44px;
+      padding: 0;
+      border-radius: 50%;
+    }
+
+    #contact .contact-social-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    #contact .contact-form-wrap {
+      padding: 0;
+      background: none;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+
+    #contact .form-row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(10px, 1.5vw, 16px);
+    }
+
+    #contact .form-group { min-width: 0; margin-bottom: clamp(9px, 1.8svh, 14px); }
+    #contact .form-group label {
+      color: var(--contact-ink);
+      font-size: .83rem;
+      font-weight: 500;
+      line-height: 1.35;
+      letter-spacing: normal;
+      margin-bottom: 5px;
+    }
+
+    #contact .form-group :is(input, select, textarea) {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      min-height: 44px;
+      padding: 9px 12px;
+      color: var(--contact-ink);
+      background: var(--contact-field);
+      border: 1px solid #dedfe1;
+      border-radius: 6px;
+      font: inherit;
+      font-size: .94rem;
+    }
+
+    #contact .form-group :is(input, textarea)::placeholder { color: #5e646c; opacity: 1; }
+    #contact .form-group select { cursor: pointer; }
+    #contact .form-group textarea { height: clamp(72px, 15svh, 132px); resize: vertical; }
+
+    #contact .form-group :is(input, select, textarea):focus {
+      background: #fff;
+      border-color: var(--contact-muted);
+      box-shadow: none;
+    }
+
+    #contact :is(a, button, input, select, textarea):focus-visible {
+      outline: 2px solid var(--royal);
+      outline-offset: 3px;
+    }
+
+    #contact .form-submit {
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 6px !important;
+      box-shadow: none;
+      background: var(--contact-ink);
+      color: #fff;
+    }
+    #contact .form-submit:hover { background: #34383e; }
+    #contact .form-note {
+      margin-top: 8px;
+      color: var(--contact-muted);
+      line-height: 1.35;
+    }
+    #contact .form-note a { color: var(--contact-ink); text-underline-offset: 2px; }
+
+    @media (max-width: 819px) {
+      #contact .contact-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      #contact .contact-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 540px) {
+      #contact.section { padding-block: 17px; scroll-margin-top: 62px; }
+      #contact .contact-grid { gap: 17px; }
+      #contact .contact-info h2 { font-size: clamp(2.15rem, 9vw, 2.65rem); }
+      #contact .contact-info .contact-intro { margin-bottom: 12px; font-size: .88rem; }
+      #contact .contact-detail dd { font-size: .84rem; }
+      #contact .contact-details { gap: 9px 12px; margin-bottom: 11px; }
+      #contact .form-group textarea { height: clamp(70px, 10svh, 92px); }
+      #contact .form-group :is(input, select, textarea) { font-size: 16px; }
+    }
+
+    #contact.section {
+      --contact-ink: #111e2b;
+      --contact-muted: #4f5f6d;
+      --contact-field: #f2f4f5;
+      --contact-accent: #086ab7;
+      background: #f1f4f6;
+      padding-block: clamp(22px, 5.2svh, 60px);
+    }
+
+    #contact .contact-grid { align-items: center; }
+    #contact .contact-info .contact-overline {
+      margin: 0 0 6px;
+      color: var(--contact-muted);
+      font-size: .73rem;
+      font-weight: 500;
+      letter-spacing: .12em;
+      line-height: 1.3;
+      text-transform: uppercase;
+    }
+
+    #contact .contact-info h2 {
+      max-width: 18ch;
+      font-size: clamp(2.35rem, 4.45vw, 3.55rem);
+      font-weight: 400;
+    }
+    #contact .contact-info h2 strong { font-weight: 700; }
+
+    #contact .contact-detail { position: relative; padding-left: 30px; }
+    #contact .contact-detail-mark {
+      position: absolute;
+      inset: 50% auto auto 0;
+      width: 20px;
+      height: 20px;
+      transform: translateY(-50%);
+      color: var(--contact-accent);
+    }
+
+    #contact .contact-form-wrap {
+      padding: clamp(18px, 3vw, 34px);
+      background: #fff;
+      border: 1px solid #e3e8ec;
+      box-shadow: 0 12px 36px rgba(21, 43, 62, .09);
+    }
+
+    #contact .form-submit {
+      width: fit-content;
+      max-width: 100%;
+      padding: 6px 17px 6px 7px;
+      border-radius: 999px !important;
+      box-shadow: 0 4px 12px rgba(8, 106, 183, .19);
+      background: var(--contact-accent);
+    }
+    #contact .form-submit:hover { background: #04538f; }
+    #contact .contact-submit-icon {
+      display: grid;
+      place-items: center;
+      flex: 0 0 30px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--contact-accent);
+    }
+    #contact .form-note { text-align: left; }
+
+    @media (max-width: 540px) {
+      #contact.section { padding-block: 13px; }
+      #contact .contact-grid { gap: 14px; }
+      #contact .contact-info h2 { font-size: clamp(1.95rem, 8.1vw, 2.45rem); }
+      #contact .contact-info .contact-intro { margin-bottom: 10px; font-size: .86rem; }
+      #contact .contact-detail dd { font-size: .81rem; }
+      #contact .contact-details { gap: 8px 12px; margin-bottom: 9px; }
+      #contact .contact-detail { padding-left: 0; }
+      #contact .contact-detail-mark { display: none; }
+      #contact .contact-form-wrap { padding: 11px 12px; }
+      #contact .form-group { margin-bottom: 9px; }
+      #contact .form-group textarea { height: clamp(68px, 8.5svh, 83px); }
+    }
+  </style>
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info fade-up visible">
+        <p class="contact-overline">Contacto</p>
+        <h2 id="contact-title">¿Listo para tener una <strong>piscina impecable?</strong></h2>
+        <p class="contact-intro">Cuéntanos qué necesitas. Te orientamos con un diagnóstico claro y una propuesta honesta.</p>
+        <dl class="contact-details">
+          <div class="contact-detail">
+            <dt><svg class="contact-detail-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Correo electrónico</dt>
+            <dd>
+              <a href="mailto:calidad.veintiuno@gmail.com">calidad.veintiuno@gmail.com</a>
+            </dd>
+          </div>
+          <div class="contact-detail">
+            <dt><svg class="contact-detail-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.2 3.5H4.7c-.8 0-1.4.7-1.3 1.5A17.8 17.8 0 0 0 19 20.6c.8.1 1.5-.5 1.5-1.3v-2.5l-4.4-2-1.8 1.8a13 13 0 0 1-6.9-6.9l1.8-1.8z"/></svg>Teléfono de oficina</dt>
+            <dd><a href="tel:5554467466">55 5446 7466</a></dd>
+          </div>
+          <div class="contact-detail">
+            <dt><svg class="contact-detail-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-13 7.2l-4 1 1-3.8a8.5 8.5 0 1 1 16-4.4Z"/><path d="M8.5 9.5c.8 2.8 2.2 4.2 5 5"/></svg>WhatsApp</dt>
+            <dd>
+              <a href="https://wa.me/5215550602915" target="_blank" rel="noopener noreferrer">55 5060 2915</a>
+            </dd>
+          </div>
+          <div class="contact-detail">
+            <dt><svg class="contact-detail-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 10c0 5-7 10-7 10s-7-5-7-10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.1"/></svg>Dirección</dt>
+            <dd>
+              <span>Colorines 21, Col. Chimilli</span>
+              <span>Tlalpan, CDMX, C.P. 14749</span>
+            </dd>
+          </div>
+        </dl>
+        <p class="contact-social-heading">Redes sociales</p>
+        <div class="contact-social-actions">
+          <a href="https://wa.me/5215550602915?text=Hola%2C%20quiero%20contactar%20a%20CALIDAD%2021" class="btn btn-wa" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>
+            <span class="contact-social-label">Escribir por WhatsApp</span>
+          </a>
+          <a href="https://www.instagram.com/calidad21_/?utm_source=ig_web_button_share_sheet" class="btn btn-ig" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5a4.25 4.25 0 0 0 4.25 4.25h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5a4.25 4.25 0 0 0-4.25-4.25h-8.5zm8.88 1.62a1.13 1.13 0 1 1 0 2.26 1.13 1.13 0 0 1 0-2.26zM12 6.5A5.5 5.5 0 1 1 6.5 12 5.5 5.5 0 0 1 12 6.5zm0 1.5A4 4 0 1 0 16 12a4 4 0 0 0-4-4z"/></svg>
+            <span class="contact-social-label">Síguenos en Instagram</span>
+          </a>
+          <a href="https://www.facebook.com/share/1LMAFiV6jw/?mibextid=wwXIfr" class="btn btn-fb" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.75l.52-3.22H13.5V8.49c0-.88.43-1.74 1.82-1.74H16.9V4.01c-.28-.04-1.25-.11-2.37-.11-2.42 0-4.01 1.46-4.01 4.14v2.54H7.8v3.22h2.72V22h2.98z"/></svg>
+            <span class="contact-social-label">Síguenos en Facebook</span>
+          </a>
+          <a href="https://www.tiktok.com/@calidad.veintiuno?is_from_webapp=1&sender_device=pc" class="btn btn-tt" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.95 3c.23 1.9 1.3 3.63 2.93 4.63a5.65 5.65 0 0 0 3.12.9v2.83a8.41 8.41 0 0 1-3.61-.8v5.52c0 3.86-3.13 6.99-6.99 6.99s-6.99-3.13-6.99-6.99 3.13-6.99 6.99-6.99c.32 0 .63.02.94.07v2.91a4.26 4.26 0 0 0-.94-.11 4.12 4.12 0 1 0 4.12 4.12V3h2.43z"/></svg>
+            <span class="contact-social-label">Síguenos en TikTok</span>
+          </a>
+        </div>
+      </div>
+      <div class="contact-form-wrap fade-up visible">
+        <form id="contactForm" aria-label="Envíanos un mensaje" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">Nombre</label>
+              <input type="text" id="fname" placeholder="Tu nombre" autocomplete="name" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Correo electrónico</label>
+              <input type="email" id="email" placeholder="tu@correo.com" autocomplete="email">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone">Teléfono / WhatsApp</label>
+              <input type="tel" id="phone" placeholder="55 xxxx xxxx" autocomplete="tel" required>
+            </div>
+            <div class="form-group">
+              <label for="service">Servicio de interés</label>
+              <select id="service">
+                <option value="">Seleccionar...</option>
+                <option>Venta de químicos</option>
+                <option>Evaluación de instalaciones</option>
+                <option>Capacitación</option>
+                <option>Revisión, rehabilitación y reparación técnica de equipos</option>
+                <option>Venta de accesorios</option>
+                <option>Venta de equipos</option>
+                <option>Pólizas anuales</option>
+                <option>Mosaico y rediseño</option>
+                <option>Remodelación</option>
+                <option>Otro</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="msg">Tu proyecto o consulta</label>
+            <textarea id="msg" placeholder="Describe tu proyecto, problema o necesidad..." required></textarea>
+          </div>
+          <button type="submit" class="btn form-submit">
+            <span class="contact-submit-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            Enviar mensaje
+          </button>
+          <p class="form-note">O contáctanos directamente por <a href="https://wa.me/5215550602915" target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ─── FOOTER ─── -->
 <footer id="footer">
   <div class="container">
@@ -5450,9 +5346,9 @@ src="assets/images/Calidad21logopng.png" alt="Logo CALIDAD 21" class="nav-logo-i
       <div class="footer-col">
         <h4>Empresa</h4>
         <ul class="footer-links">
+          <li><a href="#services">Servicios y Productos</a></li>
           <li><a href="#why">Quiénes somos</a></li>
           <li><a href="#trayectoria">Trayectoria</a></li>
-          <li><a href="#products">Productos</a></li>
           <li><a href="#contact">Contacto</a></li>
         </ul>
       </div>
@@ -5959,15 +5855,21 @@ function closeMobile() { mobileNav.classList.remove('open'); }
 })();
 
 (function initTrajectoryScroll() {
-  const section = document.getElementById('trayectoria');
-  if (!section) return;
-  const photos = Array.from(section.querySelectorAll('figure.trajectory-photo'));
-  if (!photos.length) return;
+  const grid = document.querySelector('#trayectoria .trajectory-grid');
+  if (!grid) return;
+  const tiles = Array.from(grid.children, tile => ({
+    tile, photo: tile.querySelector('figure.trajectory-photo'), seen: 0
+  }));
+  if (!tiles.length) return;
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const navbar = document.getElementById('navbar');
-  const values = new Array(photos.length);
   let frame = null;
+
+  function ease(progress) {
+    const value = Math.max(0, Math.min(1, progress));
+    return Math.round(value * value * (3 - 2 * value) * 1000) / 1000;
+  }
 
   function update() {
     frame = null;
@@ -5980,24 +5882,30 @@ function closeMobile() { mobileNav.classList.remove('open'); }
     const fadeDistance = Math.min(185, visibleHeight * .28);
     const top = viewportTop + inset;
     const bottom = viewportBottom - inset;
-    const sectionBounds = section.getBoundingClientRect();
-    const outside = sectionBounds.top >= bottom || sectionBounds.bottom <= top;
+    const belowViewport = grid.getBoundingClientRect().top >= viewportBottom;
+    const bounds = tiles.map(({ tile }) => tile.getBoundingClientRect());
+    const lastRowTop = bounds[bounds.length - 1].top;
 
-    // Use both edges of each grid row so the fade reverses naturally with scroll.
-    const progress = photos.map(photo => {
-      if (outside) return 0;
-      const rect = photo.getBoundingClientRect();
-      const fromTop = (rect.bottom - top) / fadeDistance;
-      const fromBottom = (bottom - rect.top) / fadeDistance;
-      const value = Math.max(0, Math.min(1, fromTop, fromBottom));
-      const eased = value * value * (3 - 2 * value);
-      return Math.round(eased * 1000) / 1000;
-    });
+    tiles.forEach((item, index) => {
+      const { tile, photo } = item;
+      const rect = bounds[index];
+      // Recompute the last row from layout so it stays correct at every grid breakpoint.
+      const isLastRow = Math.abs(rect.top - lastRowTop) < 1;
+      tile.classList.toggle('trajectory-last-row', isLastRow);
 
-    progress.forEach((value, index) => {
-      if (values[index] === value) return;
-      values[index] = value;
-      photos[index].style.setProperty('--trajectory-reveal', value);
+      if (belowViewport) item.seen = 0;
+      else item.seen = Math.max(item.seen, ease((bottom - rect.top) / fadeDistance));
+
+      const rowExit = isLastRow ? ease((rect.bottom - top) / fadeDistance) : 1;
+      const reveal = Math.round(item.seen * rowExit * 1000) / 1000;
+      // Use the tile for the final row, including text and unfilled photo slots.
+      if (isLastRow) {
+        tile.style.setProperty('--trajectory-reveal', reveal);
+        if (photo) photo.style.setProperty('--trajectory-reveal', 1);
+      } else {
+        tile.style.removeProperty('--trajectory-reveal');
+        if (photo) photo.style.setProperty('--trajectory-reveal', reveal);
+      }
     });
   }
 
@@ -6009,7 +5917,7 @@ function closeMobile() { mobileNav.classList.remove('open'); }
   window.addEventListener('resize', queueUpdate);
   window.addEventListener('pageshow', queueUpdate);
   reducedMotion.addEventListener('change', queueUpdate);
-  if (window.ResizeObserver) new ResizeObserver(queueUpdate).observe(section);
+  if (window.ResizeObserver) new ResizeObserver(queueUpdate).observe(grid);
   update();
 })();
 
