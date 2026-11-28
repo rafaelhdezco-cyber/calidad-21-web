@@ -3843,6 +3843,49 @@ section[id]:not(#hero) {
   #footer .footer-links a { font-size: var(--phone-body); overflow-wrap: anywhere; }
   #footer .footer-copy { font-size: var(--phone-caption); }
 }
+
+/* On upright phones the brand header sits above the moving logos, not over them. */
+@media (max-width: 650px) and (orientation: portrait) {
+  #brand-support.brand-support-section { padding-block: 21px 16px; }
+  #brand-support.brand-support-section::after { display: none; }
+  #brand-support .brand-support-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    padding: 0;
+  }
+  #brand-support .brand-support-focus {
+    order: -1;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    padding: 0 18px;
+    transform: none;
+    text-align: left;
+  }
+  #brand-support .brand-support-focus::before { display: none; }
+  #brand-support .brand-support-title { margin-bottom: 7px; }
+  #brand-support .brand-support-copy { max-width: 38ch; margin: 0; padding: 0; }
+  #brand-support .brand-logo-marquee { height: auto; }
+  #brand-support .brand-logo-marquee::before,
+  #brand-support .brand-logo-marquee::after { width: 13px; }
+  #brand-support .brand-logo-track {
+    grid-template-rows: repeat(2, 58px);
+    grid-auto-columns: 108px;
+    gap: 8px 18px;
+    padding-block: 7px 10px;
+    animation-duration: 76s;
+  }
+  #brand-support .brand-logo-card {
+    width: 108px;
+    height: 58px;
+    transform: none;
+    opacity: 1;
+    filter: none;
+    transition: none;
+  }
+  #brand-support .brand-logo-card img { max-height: 43px; }
+}
 </style>
 <script src="assets/js/gsap.min.js"></script>
 </head>
@@ -4856,19 +4899,19 @@ section[id]:not(#hero) {
       object-position: var(--photo-focus, center);
     }
 
-    #trayectoria .trajectory-chemical-studio {
+    :is(#trayectoria, #trayectoria-press-preview) .trajectory-chemical-studio {
       background: #9cb8ce url('assets/images/trayectoria/fondo-estudio-quimicos.jpg') center / cover no-repeat;
       overflow: hidden;
     }
 
-    #trayectoria .trajectory-chemical-scene {
+    :is(#trayectoria, #trayectoria-press-preview) .trajectory-chemical-scene {
       position: absolute;
       inset: 0;
       container-type: size;
       isolation: isolate;
     }
 
-    #trayectoria .trajectory-chemical-set {
+    :is(#trayectoria, #trayectoria-press-preview) .trajectory-chemical-set {
       position: absolute;
       left: 50%;
       top: 52%;
@@ -4878,20 +4921,20 @@ section[id]:not(#hero) {
       transform: translate(-50%, -50%);
     }
 
-    #trayectoria .trajectory-chemical-set::before,
-    #trayectoria .trajectory-chemical-pack::before {
+    :is(#trayectoria, #trayectoria-press-preview) .trajectory-chemical-set::before,
+    :is(#trayectoria, #trayectoria-press-preview) .trajectory-chemical-pack::before {
       content: '';
       position: absolute;
       background: radial-gradient(ellipse, rgba(20, 44, 68, .30), rgba(20, 44, 68, .10) 48%, transparent 72%);
       pointer-events: none;
     }
 
-    #trayectoria .trajectory-chemical-set::before {
+    :is(#trayectoria, #trayectoria-press-preview) .trajectory-chemical-set::before {
       inset: auto 5% 5% 7%;
       height: 22%;
     }
 
-    #trayectoria .trajectory-chemical-pack {
+    :is(#trayectoria, #trayectoria-press-preview) .trajectory-chemical-pack {
       position: absolute;
       left: var(--pack-x);
       bottom: var(--pack-y);
@@ -4899,14 +4942,14 @@ section[id]:not(#hero) {
       aspect-ratio: 1;
     }
 
-    #trayectoria .trajectory-chemical-pack::before {
+    :is(#trayectoria, #trayectoria-press-preview) .trajectory-chemical-pack::before {
       bottom: calc(var(--pack-foot) - 5%);
       left: 23%;
       width: 66%;
       height: 13%;
     }
 
-    #trayectoria .trajectory-chemical-pack img {
+    :is(#trayectoria, #trayectoria-press-preview) .trajectory-chemical-pack img {
       clip-path: var(--pack-outline);
       object-fit: contain;
     }
@@ -4949,12 +4992,13 @@ section[id]:not(#hero) {
 
     #trayectoria .trajectory-grid-hint,
     #trayectoria .trajectory-open,
-    #trayectoria-reader { display: none; }
+    #trayectoria-reader,
+    #trayectoria-press-preview { display: none; }
 
     @media (max-width: 650px) {
       #trayectoria { padding-block: 24px; }
-      #trayectoria .trajectory-content { padding-inline: 10px; }
-      #trayectoria .trajectory-header { margin-bottom: 12px; padding: 11px 7px 0; }
+      #trayectoria .trajectory-content { padding-inline: 0; }
+      #trayectoria .trajectory-header { margin: 0 16px 13px; padding: 11px 0 0; }
       #trayectoria .trajectory-header h2 { font-size: var(--phone-section-title); line-height: 1.1; }
       #trayectoria.trajectory-has-reader .trajectory-grid-hint {
         display: block;
@@ -4962,7 +5006,7 @@ section[id]:not(#hero) {
         font-size: var(--phone-body);
         line-height: var(--phone-body-line);
       }
-      #trayectoria .trajectory-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; }
+      #trayectoria .trajectory-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; }
       #trayectoria .trajectory-tile { position: relative; }
       #trayectoria .trajectory-copy {
         align-content: start;
@@ -4982,11 +5026,21 @@ section[id]:not(#hero) {
         overflow-wrap: anywhere;
       }
       #trayectoria.trajectory-has-reader .trajectory-copy {
+        --trajectory-card-ink: #132a4e;
+        --trajectory-card-action: #245582;
         min-block-size: 0;
-        padding-bottom: 30px;
+        align-content: center;
+        padding: 9px 9px 29px;
         overflow: hidden;
+        background: linear-gradient(145deg, #f3f8fb, #dcebf6);
+      }
+      #trayectoria.trajectory-has-reader .trajectory-copy:nth-child(odd) {
+        --trajectory-card-ink: #fff;
+        --trajectory-card-action: #c8e6fb;
+        background: linear-gradient(150deg, #1d4577, #0e2142 78%);
       }
       #trayectoria.trajectory-has-reader .trajectory-copy h3 {
+        color: var(--trajectory-card-ink);
         display: -webkit-box;
         -webkit-box-orient: vertical;
         -webkit-line-clamp: 5;
@@ -5011,6 +5065,11 @@ section[id]:not(#hero) {
         cursor: pointer;
       }
       #trayectoria.trajectory-intro-gated .trajectory-open { visibility: hidden; }
+      #trayectoria .trajectory-open[data-press-photo] {
+        touch-action: pan-y pinch-zoom;
+        -webkit-touch-callout: none;
+        user-select: none;
+      }
       #trayectoria .trajectory-open:focus-visible {
         outline: 2px solid #226aa2;
         outline-offset: -3px;
@@ -5018,7 +5077,7 @@ section[id]:not(#hero) {
       #trayectoria .trajectory-open-label {
         position: absolute;
         inset: auto 7px 7px;
-        color: #245582;
+        color: var(--trajectory-card-action, #245582);
         font: 700 var(--phone-caption) / 1.1 'DM Sans', sans-serif;
         text-align: left;
       }
@@ -5095,6 +5154,61 @@ section[id]:not(#hero) {
         background: #eef3f7;
       }
       #trayectoria-reader .trajectory-chemical-studio { aspect-ratio: 4 / 3; margin-bottom: 12px; }
+      #trayectoria-press-preview:not([hidden]) {
+        position: fixed;
+        z-index: 2600;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        padding: 16px;
+        background: rgba(8,20,39,.65);
+        pointer-events: none;
+        user-select: none;
+      }
+      #trayectoria-press-preview .trajectory-press-card {
+        width: min(100%, 480px);
+        overflow: hidden;
+        background: #fff;
+        color: var(--royal-dark);
+        box-shadow: 0 12px 48px rgba(7,22,41,.28);
+      }
+      #trayectoria-press-preview .trajectory-press-media > img {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: 72svh;
+        object-fit: contain;
+        background: #152438;
+      }
+      #trayectoria-press-preview .trajectory-chemical-studio {
+        position: relative;
+        margin: 0;
+        aspect-ratio: 4 / 3;
+      }
+      #trayectoria-press-preview .trajectory-chemical-studio img {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      #trayectoria-press-preview .trajectory-press-name {
+        padding: 11px 14px;
+        color: inherit;
+        font-size: var(--phone-body);
+        font-weight: 700;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+      }
+    }
+    @media (max-width: 650px) and (prefers-reduced-motion: no-preference) {
+      #trayectoria-press-preview:not([hidden]) .trajectory-press-card {
+        animation: trajectory-press-in .16s ease-out;
+      }
+    }
+    @keyframes trajectory-press-in {
+      from { opacity: 0; transform: scale(.95); }
+      to { opacity: 1; transform: scale(1); }
     }
   </style>
   <script>
@@ -5115,7 +5229,7 @@ section[id]:not(#hero) {
   <div class="container trajectory-content">
     <header class="trajectory-header">
       <h2 id="trayectoria-title">Trayectoria</h2>
-      <p class="trajectory-grid-hint">Toca una ficha para ampliarla.</p>
+      <p class="trajectory-grid-hint">Toca una ficha o mantén presionada una foto.</p>
     </header>
     <ol class="trajectory-grid">
       <li class="trajectory-tile trajectory-copy">
@@ -5337,6 +5451,12 @@ section[id]:not(#hero) {
     </div>
   </dialog>
 </section>
+<div id="trayectoria-press-preview" aria-hidden="true" hidden>
+  <div class="trajectory-press-card">
+    <div class="trajectory-press-media"></div>
+    <p class="trajectory-press-name"></p>
+  </div>
+</div>
 
 <!-- ─── CONTACT ─── -->
 <section id="contact" class="section" aria-labelledby="contact-title">
@@ -6393,25 +6513,70 @@ function closeMobile() { mobileNav.classList.remove('open'); }
   const title = dialog.querySelector('#trajectory-reader-title');
   const content = dialog.querySelector('.trajectory-reader-content');
   const close = dialog.querySelector('.trajectory-reader-close');
+  const preview = document.getElementById('trayectoria-press-preview');
+  const previewMedia = preview.querySelector('.trajectory-press-media');
+  const previewName = preview.querySelector('.trajectory-press-name');
   let opener;
+  let press = null;
+  let ignoredClick = null;
 
-  function openEntry(button, name, copy, photo) {
-    if (!mobile.matches || dialog.open || section.classList.contains('trajectory-intro-gated')) return;
-    opener = button;
-    title.textContent = name;
-    content.replaceChildren();
+  const canPreview = () => mobile.matches && !dialog.open &&
+    !section.classList.contains('trajectory-intro-gated');
+
+  function expandedPhoto(photo) {
     const image = photo?.querySelector(':scope > img');
     if (image) {
       const expanded = document.createElement('img');
       expanded.className = 'trajectory-reader-image';
       expanded.src = image.currentSrc || image.src;
       expanded.alt = image.alt;
-      content.append(expanded);
-    } else if (photo?.classList.contains('trajectory-chemical-studio')) {
+      return expanded;
+    }
+    if (photo?.classList.contains('trajectory-chemical-studio')) {
       const expanded = photo.cloneNode(true);
       expanded.style.setProperty('--trajectory-reveal', '1');
-      content.append(expanded);
+      return expanded;
     }
+    return null;
+  }
+
+  function stopPress() {
+    const activePress = press;
+    if (!activePress) return;
+    press = null;
+    window.clearTimeout(activePress.timer);
+    if (!activePress.shown) return;
+    ignoredClick = { button: activePress.button, until: performance.now() + 750 };
+    preview.hidden = true;
+    previewMedia.replaceChildren();
+  }
+
+  function startPress(event, button, photo, name) {
+    if (!event.isPrimary || event.button !== 0 || !canPreview()) return;
+    if (ignoredClick?.button === button) ignoredClick = null;
+    stopPress();
+    const pending = press = {
+      pointerId: event.pointerId, x: event.clientX, y: event.clientY, button, shown: false
+    };
+    pending.timer = window.setTimeout(() => {
+      if (press !== pending || !canPreview()) return;
+      const image = expandedPhoto(photo);
+      if (!image) return;
+      previewMedia.replaceChildren(image);
+      previewName.textContent = name;
+      pending.shown = true;
+      preview.hidden = false;
+    }, 445);
+  }
+
+  function openEntry(button, name, copy, photo) {
+    if (!canPreview()) return;
+    stopPress();
+    opener = button;
+    title.textContent = name;
+    content.replaceChildren();
+    const image = expandedPhoto(photo);
+    if (image) content.append(image);
     if (copy) content.append(copy.cloneNode(true));
     dialog.showModal();
     document.body.classList.add('trajectory-reader-open');
@@ -6421,6 +6586,7 @@ function closeMobile() { mobileNav.classList.remove('open'); }
 
   function setup() {
     if (!mobile.matches) {
+      stopPress();
       if (dialog.open) dialog.close();
       return;
     }
@@ -6454,11 +6620,40 @@ function closeMobile() { mobileNav.classList.remove('open'); }
       hint.setAttribute('aria-hidden', 'true');
       hint.textContent = heading ? 'Leer más' : '+';
       button.append(hint);
-      button.addEventListener('click', () => openEntry(button, name, copy, photo));
+      if (photo && window.PointerEvent) {
+        button.dataset.pressPhoto = '';
+        button.addEventListener('pointerdown', event => startPress(event, button, photo, name), { passive: true });
+        button.addEventListener('contextmenu', event => { if (mobile.matches) event.preventDefault(); });
+      }
+      button.addEventListener('click', event => {
+        // Do not let the tap synthesized on release open the persistent reader too.
+        if (press?.shown || (event.detail > 0 && ignoredClick?.button === button && performance.now() <= ignoredClick.until)) {
+          event.preventDefault();
+          return;
+        }
+        openEntry(button, name, copy, photo);
+      });
       tile.append(button);
     }
     section.classList.add('trajectory-has-reader');
   }
+
+  window.addEventListener('pointerdown', event => {
+    if (press && event.pointerId !== press.pointerId) stopPress();
+  }, { capture: true, passive: true });
+  window.addEventListener('pointermove', event => {
+    if (press && event.pointerId === press.pointerId && !press.shown &&
+        Math.hypot(event.clientX - press.x, event.clientY - press.y) > 12) stopPress();
+  }, { capture: true, passive: true });
+
+  const endPointer = event => { if (press?.pointerId === event.pointerId) stopPress(); };
+  for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+    window.addEventListener(event, endPointer, { capture: true, passive: true });
+  }
+  window.addEventListener('scroll', stopPress, { passive: true });
+  window.addEventListener('blur', stopPress);
+  window.addEventListener('pagehide', stopPress);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stopPress(); });
 
   close.addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => {
@@ -6807,8 +7002,10 @@ function closeMobile() { mobileNav.classList.remove('open'); }
   var cards = Array.prototype.slice.call(section.querySelectorAll('.brand-logo-card'));
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var baseScales = [1.03, 0.86, 0.72, 0.94, 0.8, 1, 0.76, 0.9];
+  var uniformMobileLogos = window.matchMedia('(max-width: 650px) and (orientation: portrait)');
 
   function updateBrandDepth() {
+    if (uniformMobileLogos.matches) return;
     var sectionRect = section.getBoundingClientRect();
     var isVisible = sectionRect.bottom > 0 && sectionRect.top < window.innerHeight;
 
