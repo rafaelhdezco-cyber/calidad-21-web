@@ -4029,43 +4029,81 @@ section[id]:not(#hero) {
     #services .service-equipment-chlorinator { --left: 84%; --width: 15%; --bottom: 5%; z-index: 3; }
     #services .service-equipment-motor { --left: 0%; --width: 57%; z-index: 4; }
     #services .service-scene-controls {
-      position: relative;
       display: flex;
-      align-items: center;
       justify-content: center;
-      gap: 2px;
+      align-items: center;
+      gap: 6px;
       min-height: 52px;
+      padding-inline: clamp(8px, 2vw, 20px);
       background: #fff;
     }
-    #services .service-scene-dot,
-    #services .service-scene-toggle {
+    #services .service-scene-tabs {
+      position: relative;
+      isolation: isolate;
       display: grid;
-      place-items: center;
-      width: 44px;
-      height: 44px;
-      border: 0;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      width: min(100%, 450px);
+      min-width: 0;
+    }
+    #services .service-scene-tab,
+    #services .service-scene-toggle {
+      position: relative;
+      z-index: 1;
+      min-height: 44px;
       background: transparent;
+      border: 0;
       color: #17365b;
       cursor: pointer;
     }
-    #services .service-scene-dot::before {
-      content: '';
-      width: 7px;
-      height: 7px;
+    #services .service-scene-tab {
+      padding-inline: 4px;
+      font: 500 clamp(.70rem, 2.95vw, .9rem) / 1.15 'DM Sans', sans-serif;
+      white-space: nowrap;
+      transition: color .20s ease-out;
+    }
+    #services .service-scene-tab[aria-current="true"] {
+      color: #fff;
+      font-weight: 700;
+      transition-delay: .13s;
+    }
+    #services .service-scene-indicator {
+      position: absolute;
+      z-index: 0;
+      inset: 4px auto 4px 0;
+      width: calc(100% / 3);
+      pointer-events: none;
+      transform: translateX(calc(var(--service-tab-index, 0) * 100%));
+      transition: transform .46s cubic-bezier(.30,.78,.28,1);
+    }
+    #services .service-scene-indicator-fill {
+      position: absolute;
+      inset: 0 2px;
+      border-radius: 999px;
+      background: #112a4f;
+    }
+    #services .service-scene-toggle {
+      flex: 0 0 44px;
       border-radius: 50%;
-      background: #69839a;
-      transition: transform .28s ease, background .28s ease;
     }
-    #services .service-scene-dot[aria-current="true"]::before {
-      transform: scale(1.65);
-      background: #183d64;
-    }
-    #services .service-scene-toggle { position: absolute; left: calc(50% + 76px); }
     #services .service-scene-toggle[hidden] { display: none; }
     #services .service-scene-quote:focus-visible,
-    #services .service-scene-controls button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    #services .service-scene-controls button:focus-visible {
+      outline: 2px solid #3c81ae;
+      outline-offset: -2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #services :is(.service-scene-tab, .service-scene-indicator) { transition: none; }
+    }
     @media (max-width: 650px) {
-      #services .service-scene { min-height: clamp(550px, calc(100svh - 112px), 690px); }
+      #services .service-scene {
+        min-height: clamp(550px, calc(100svh - 112px), 690px);
+        padding-block: clamp(18px, 2.4svh, 24px);
+      }
+      #services .service-scene--photo .service-scene-image {
+        height: 76%;
+        -webkit-mask-image: linear-gradient(#000 73%, transparent);
+        mask-image: linear-gradient(#000 73%, transparent);
+      }
       #services .service-scene--photo::after {
         background: linear-gradient(0deg, rgba(8,18,25,.98), rgba(8,18,25,.91) 42%, rgba(8,18,25,.63) 59%, rgba(8,18,25,.14) 78%, transparent);
       }
@@ -4073,13 +4111,20 @@ section[id]:not(#hero) {
       #services .service-scene-details,
       #services .service-scene--construction .service-scene-details { grid-template-columns: minmax(0, 1fr); }
       #services .service-scene-details { margin-top: 20px; padding-top: 12px; }
-      #services .service-scene-products { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+      #services .service-scene-products {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+        margin-top: 12px;
+      }
       #services .service-product-family {
         display: grid;
         grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
         align-items: center;
         gap: 12px;
         border-top: 1px solid #d5dde4;
+      }
+      #services .service-product-family:first-child {
+        grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr);
       }
       #services .service-product-montage { width: 100%; height: clamp(89px, 13svh, 116px); }
       #services .service-product-copy { border: 0; padding: 5px 0; margin: 0; }
@@ -4200,9 +4245,12 @@ section[id]:not(#hero) {
     </article>
   </div>
   <div class="service-scene-controls" role="group" aria-label="Seleccionar sección de servicios">
-    <button type="button" class="service-scene-dot" aria-label="Mantenimiento y reparación" aria-controls="service-maintenance" aria-current="true"></button>
-    <button type="button" class="service-scene-dot" aria-label="Químicos, equipos e instalaciones" aria-controls="service-products"></button>
-    <button type="button" class="service-scene-dot" aria-label="Construcción y remodelación" aria-controls="service-construction"></button>
+    <div class="service-scene-tabs">
+      <span class="service-scene-indicator" aria-hidden="true"><span class="service-scene-indicator-fill"></span></span>
+      <button type="button" class="service-scene-tab" aria-label="Mantenimiento y reparación" aria-controls="service-maintenance" aria-current="true">Mantenimiento</button>
+      <button type="button" class="service-scene-tab" aria-label="Productos: químicos, equipos e instalaciones" aria-controls="service-products">Productos</button>
+      <button type="button" class="service-scene-tab" aria-label="Construcción y remodelación" aria-controls="service-construction">Remodelación</button>
+    </div>
     <button type="button" class="service-scene-toggle" aria-label="Pausar carrusel" hidden>Ⅱ</button>
   </div>
 </section>
@@ -6006,7 +6054,9 @@ function closeMobile() { mobileNav.classList.remove('open'); }
   if (!stage) return;
 
   const panels = Array.from(stage.querySelectorAll('.service-scene'));
-  const dots = Array.from(section.querySelectorAll('.service-scene-dot'));
+  const controls = section.querySelector('.service-scene-tabs');
+  const tabs = Array.from(controls.querySelectorAll('.service-scene-tab'));
+  const indicatorFill = controls.querySelector('.service-scene-indicator-fill');
   const toggle = section.querySelector('.service-scene-toggle');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let active = 0;
@@ -6015,6 +6065,7 @@ function closeMobile() { mobileNav.classList.remove('open'); }
   let moving = false;
   let timer;
   let touchStart = null;
+  let pillAnimation;
 
   function schedule() {
     window.clearTimeout(timer);
@@ -6029,12 +6080,24 @@ function closeMobile() { mobileNav.classList.remove('open'); }
   }
 
   function setCurrent(index) {
+    if (index !== active) {
+      controls.style.setProperty('--service-tab-index', String(index));
+      if (!reducedMotion.matches && indicatorFill.animate) {
+        if (pillAnimation) pillAnimation.cancel();
+        pillAnimation = indicatorFill.animate([
+          { transform: 'scale(1, 1)' },
+          { transform: 'scale(1.14, .80)', offset: .38 },
+          { transform: 'scale(.965, 1.07)', offset: .82 },
+          { transform: 'scale(1, 1)' }
+        ], { duration: 460, easing: 'cubic-bezier(.3,.72,.26,1)' });
+      }
+    }
     active = index;
     panels.forEach(function (panel, i) {
       panel.inert = i !== index;
       panel.setAttribute('aria-hidden', String(i !== index));
-      if (i === index) dots[i].setAttribute('aria-current', 'true');
-      else dots[i].removeAttribute('aria-current');
+      if (i === index) tabs[i].setAttribute('aria-current', 'true');
+      else tabs[i].removeAttribute('aria-current');
     });
   }
 
@@ -6043,7 +6106,7 @@ function closeMobile() { mobileNav.classList.remove('open'); }
     window.clearTimeout(timer);
     const previous = panels[active];
     const next = panels[index];
-    if (previous.contains(document.activeElement)) dots[index].focus({ preventScroll: true });
+    if (previous.contains(document.activeElement)) tabs[index].focus({ preventScroll: true });
     if (reducedMotion.matches || !next.animate) {
       previous.classList.remove('is-current');
       next.classList.add('is-current');
@@ -6092,8 +6155,8 @@ function closeMobile() { mobileNav.classList.remove('open'); }
     toggle.setAttribute('aria-label', paused ? 'Reproducir carrusel' : 'Pausar carrusel');
   }
 
-  dots.forEach(function (dot, index) {
-    dot.addEventListener('click', function () { select(index, index >= active ? 1 : -1); });
+  tabs.forEach(function (tab, index) {
+    tab.addEventListener('click', function () { select(index, index >= active ? 1 : -1); });
   });
   toggle.hidden = false;
   updateToggle();
