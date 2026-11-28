@@ -6004,9 +6004,9 @@ section[id]:not(#hero) {
     @media (max-width: 650px), (orientation: landscape) and (max-height: 500px) and (hover: none) and (pointer: coarse) {
       #contact.section {
         display: flex;
-        align-items: center;
+        align-items: flex-start;
         min-height: calc(100svh - var(--contact-nav-offset, 64px));
-        padding: clamp(12px, 3.2svh, 27px) 0;
+        padding: clamp(15px, 5.2svh, 46px) 0;
         scroll-margin-top: var(--contact-nav-offset, 64px);
         background: linear-gradient(160deg, #edf4f9 0%, #f7f9fb 62%, #eef4f8 100%);
       }
@@ -6122,7 +6122,7 @@ section[id]:not(#hero) {
     }
 
     @media (orientation: landscape) and (max-height: 500px) and (hover: none) and (pointer: coarse) {
-      #contact.section { padding-block: 8px; }
+      #contact.section { align-items: center; padding-block: 8px; }
       #contact .container { max-width: 780px; }
       #contact .contact-grid {
         display: grid;
@@ -6363,7 +6363,10 @@ window.addEventListener('load', function() {
   var subtitle = preloader.querySelector('.site-preloader-subtitle');
   var divider = preloader.querySelector('.site-preloader-divider');
 
+  var preloaderFailsafe;
   function finishPreloader() {
+    window.clearTimeout(preloaderFailsafe);
+    if (preloader.classList.contains('is-hidden')) return;
     preloader.classList.add('is-hidden');
     document.body.classList.remove('preloading');
     document.body.classList.add('hero-ready');
@@ -6375,6 +6378,8 @@ window.addEventListener('load', function() {
   }
 
   if (window.gsap) {
+    // Do not leave the page covered if animation frames are suspended.
+    preloaderFailsafe = window.setTimeout(finishPreloader, 5500);
     gsap.set([logoWrap, title, subtitle, divider], {
       opacity: 0,
       y: 18,
