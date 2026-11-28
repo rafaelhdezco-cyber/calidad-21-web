@@ -5603,25 +5603,14 @@ section[id]:not(#hero) {
     #trayectoria .trajectory-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-auto-rows: minmax(clamp(215px, 20vw, 285px), auto);
       gap: 4px;
       list-style: none;
     }
 
-    #trayectoria .trajectory-entry {
+    #trayectoria .trajectory-tile {
       display: grid;
-      grid-column: span 2;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 4px;
-      min-height: clamp(215px, 20vw, 285px);
-    }
-
-    #trayectoria .trajectory-entry:is(:nth-child(2), :nth-child(3)) .trajectory-photo { grid-column: 1; grid-row: 1; }
-
-    #trayectoria .trajectory-entry:is(:nth-child(2), :nth-child(3)) .trajectory-copy { grid-column: 2; grid-row: 1; }
-
-    #trayectoria .trajectory-entry--clients {
-      grid-column: span 3;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      min-width: 0;
     }
 
     #trayectoria .trajectory-copy {
@@ -5653,8 +5642,7 @@ section[id]:not(#hero) {
       background: #dfe8ee;
     }
 
-    #trayectoria .trajectory-entry:nth-child(2n) .trajectory-photo,
-    #trayectoria .trajectory-entry--clients .trajectory-photo:last-child { background: #e9eff3; }
+    #trayectoria .trajectory-slot:nth-child(even) { background: #e9eff3; }
 
     #trayectoria .trajectory-photo img {
       position: absolute;
@@ -5739,63 +5727,17 @@ section[id]:not(#hero) {
       }
     }
 
-    #trayectoria .trajectory-entry--fountains {
-      grid-column: 1 / -1;
-    }
-
-    #trayectoria .trajectory-entry--gallery {
-      grid-column: 1 / -1;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-
-    #trayectoria .trajectory-entry--gallery .trajectory-photo { aspect-ratio: 1 / 1; }
-
-    #trayectoria .trajectory-entry--venetian .trajectory-copy { grid-column: span 2; }
-    #trayectoria .trajectory-entry--other {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      min-height: 0;
-    }
-
-    #trayectoria .trajectory-entry--other .trajectory-photo {
-      aspect-ratio: auto;
-      min-height: clamp(140px, 18vw, 245px);
-    }
-
     #trayectoria :is(#trayectoria-galeria-title, #trayectoria-equipos) { scroll-margin-top: 88px; }
 
-    #trayectoria .trajectory-entry--azteca {
-      grid-column: span 1;
-      grid-template-columns: minmax(0, 1fr);
-    }
-
     @media (max-width: 980px) {
-      #trayectoria .trajectory-grid { grid-template-columns: minmax(0, 1fr); }
-      #trayectoria .trajectory-entry { grid-column: 1 / -1; min-height: 195px; }
-      #trayectoria :is(.trajectory-entry--azteca, .trajectory-entry--other) { min-height: 0; }
-      #trayectoria .trajectory-entry--clients {
-        grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+      #trayectoria .trajectory-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: minmax(clamp(170px, 41vw, 255px), auto);
       }
-    }
-
-    @media (max-width: 720px) {
-      #trayectoria .trajectory-entry--clients,
-      #trayectoria .trajectory-entry--gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      #trayectoria .trajectory-entry--clients .trajectory-copy { grid-column: 1 / -1; }
-      #trayectoria .trajectory-entry--clients .trajectory-photo { min-height: 115px; }
     }
 
     @media (max-width: 540px) {
-      #trayectoria .trajectory-entry { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
-      #trayectoria .trajectory-entry:is(:nth-child(2), :nth-child(3)) {
-        grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
-      }
-
-      #trayectoria .trajectory-entry--clients,
-      #trayectoria .trajectory-entry--gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      #trayectoria .trajectory-entry--televisa,
-      #trayectoria .trajectory-entry--fountains,
-      #trayectoria .trajectory-entry--azteca { grid-template-columns: minmax(0, 1fr); }
-      #trayectoria :is(.trajectory-entry--televisa, .trajectory-entry--fountains) .trajectory-photo { min-height: clamp(155px, 45vw, 235px); }
+      #trayectoria .trajectory-copy { padding: clamp(12px, 3vw, 16px); }
     }
   </style>
   <div class="container">
@@ -5803,25 +5745,17 @@ section[id]:not(#hero) {
       <h2 id="trayectoria-title">Nuestra trayectoria</h2>
     </header>
     <ol class="trajectory-grid">
-      <li class="trajectory-entry">
-        <div class="trajectory-copy">
-          <h3>Los inicios del Ing. Rafael Hernández Meneses</h3>
-          <p>El fundador y director de CALIDAD 21 inició su trayectoria en una empresa dedicada a las piscinas y fuentes, donde adquirió su primera experiencia en el sector.</p>
-        </div>
-        <div class="trajectory-photo" data-photo-slot="inicios-fundador"></div>
+      <li class="trajectory-tile trajectory-copy">
+        <h3>Los inicios del Ing. Rafael Hernández Meneses</h3>
+        <p>El fundador y director de CALIDAD 21 inició su trayectoria en una empresa dedicada a las piscinas y fuentes, donde adquirió su primera experiencia en el sector.</p>
       </li>
-      <li class="trajectory-entry">
-        <div class="trajectory-copy">
-          <h3>La fundación de CALIDAD 21</h3>
-          <p>Tras cinco a siete años de experiencia, el Ing. Rafael Hernández Meneses fundó CALIDAD 21 con la visión de elevar la calidad del servicio en piscinas y fuentes, con atención personalizada y los estándares de seguridad y confort como prioridad.</p>
-        </div>
-        <div class="trajectory-photo" data-photo-slot="fundacion"></div>
+      <li class="trajectory-tile trajectory-photo trajectory-slot" data-photo-slot="inicios-fundador" aria-hidden="true"></li>
+      <li class="trajectory-tile trajectory-photo trajectory-slot" data-photo-slot="fundacion" aria-hidden="true"></li>
+      <li class="trajectory-tile trajectory-copy">
+        <h3>La fundación de CALIDAD 21</h3>
+        <p>Tras cinco a siete años de experiencia, el Ing. Rafael Hernández Meneses fundó CALIDAD 21 con la visión de elevar la calidad del servicio en piscinas y fuentes, con atención personalizada y los estándares de seguridad y confort como prioridad.</p>
       </li>
-      <li class="trajectory-entry">
-        <div class="trajectory-copy">
-          <h3>Los primeros servicios</h3>
-          <p>Comenzamos con el suministro de químicos para el cuidado del agua y con correcciones técnicas para mejorar la operación de las instalaciones.</p>
-        </div>
+      <li class="trajectory-tile">
         <figure class="trajectory-photo trajectory-chemical-studio" data-photo-slot="inicios" aria-label="Químicos para piscinas en un montaje de estudio">
           <div class="trajectory-chemical-scene">
             <div class="trajectory-chemical-set">
@@ -5838,115 +5772,129 @@ section[id]:not(#hero) {
           </div>
         </figure>
       </li>
-      <li class="trajectory-entry">
-        <div class="trajectory-copy">
-          <h3>Formación técnica continua</h3>
-          <p>A lo largo de nuestra trayectoria, hemos complementado nuestra experiencia con cursos y seminarios de empresas reconocidas en el sector, incluso a nivel internacional: Grupo Spin, Fluidra, Novem y Brunnen, entre otras.</p>
-        </div>
+      <li class="trajectory-tile trajectory-copy">
+        <h3>Los primeros servicios</h3>
+        <p>Comenzamos con el suministro de químicos para el cuidado del agua y con correcciones técnicas para mejorar la operación de las instalaciones.</p>
+      </li>
+      <li class="trajectory-tile trajectory-copy">
+        <h3>Formación técnica continua</h3>
+        <p>A lo largo de nuestra trayectoria, hemos complementado nuestra experiencia con cursos y seminarios de empresas reconocidas en el sector, incluso a nivel internacional: Grupo Spin, Fluidra, Novem y Brunnen, entre otras.</p>
+      </li>
+      <li class="trajectory-tile">
         <figure class="trajectory-photo" data-photo-slot="formacion" style="--photo-focus: center 40%">
           <img src="assets/images/trayectoria/seminario-grupo-spin.jpg" width="800" height="797" alt="Asistentes y ponentes en una sala de capacitación" loading="lazy" decoding="async">
           <figcaption>Seminario de Piscinas · Grupo Spin</figcaption>
         </figure>
       </li>
-      <li class="trajectory-entry trajectory-entry--fountains">
-        <div class="trajectory-copy">
-          <h3>Renta de fuentes</h3>
-          <p>Instalamos fuentes temporales para producciones de televisión.</p>
-        </div>
+      <li class="trajectory-tile trajectory-copy">
+        <h3>Renta de fuentes</h3>
+        <p>Instalamos fuentes temporales para producciones de televisión.</p>
+      </li>
+      <li class="trajectory-tile">
         <figure class="trajectory-photo" data-photo-slot="fuente-novela-televisa" style="--photo-focus: center 57%">
           <img src="assets/images/trayectoria/fuente-novela-televisa.jpg" width="960" height="720" alt="Chorros de agua en una fuente temporal al aire libre, instalada para una novela" loading="lazy" decoding="async">
           <figcaption>Renta de fuente · Televisa</figcaption>
         </figure>
       </li>
-      <li class="trajectory-entry trajectory-entry--televisa">
-        <div class="trajectory-copy">
-          <h3>Novelas de Televisa</h3>
-          <p>Participamos en varias novelas de Televisa con instalaciones y proyectos para sus locaciones, entre ellas <em>El hotel de los secretos</em>.</p>
-        </div>
+      <li class="trajectory-tile trajectory-copy">
+        <h3>Novelas de Televisa</h3>
+        <p>Participamos en varias novelas de Televisa con instalaciones y proyectos para sus locaciones, entre ellas <em>El hotel de los secretos</em>.</p>
+      </li>
+      <li class="trajectory-tile">
         <figure class="trajectory-photo" data-photo-slot="televisa-el-hotel" style="--photo-focus: center 65%">
           <img src="assets/images/trayectoria/el-hotel-de-los-secretos.jpg" width="937" height="703" alt="Fuentes en funcionamiento en el exterior de la locación" loading="lazy" decoding="async">
           <figcaption>El hotel de los secretos</figcaption>
         </figure>
       </li>
-      <li class="trajectory-entry trajectory-entry--televisa">
-        <div class="trajectory-copy">
-          <h3>Programas de Televisa</h3>
-          <p>También realizamos instalaciones y proyectos para programas como <em>Sabadazo</em>, <em>Big Brother</em>, <em>Hoy</em> y <em>Canta y no te rajes</em>. Además, colaboramos con <em>Bandamax</em>.</p>
-        </div>
+      <li class="trajectory-tile trajectory-copy">
+        <h3>Programas de Televisa</h3>
+        <p>También realizamos instalaciones y proyectos para programas como <em>Sabadazo</em>, <em>Big Brother</em>, <em>Hoy</em> y <em>Canta y no te rajes</em>. Además, colaboramos con <em>Bandamax</em>.</p>
+      </li>
+      <li class="trajectory-tile">
         <figure class="trajectory-photo" data-photo-slot="televisa" style="--photo-focus: center 64%">
           <img src="assets/images/trayectoria/sabadazo.jpg" width="650" height="434" alt="Piscina instalada en el foro del programa" loading="lazy" decoding="async">
           <figcaption>Sabadazo</figcaption>
         </figure>
       </li>
-      <li class="trajectory-entry trajectory-entry--azteca">
-        <div class="trajectory-copy">
-          <h3>Proyectos para TV Azteca</h3>
-          <p>También trabajamos con TV Azteca, ampliando nuestra experiencia en proyectos para televisión.</p>
-        </div>
+      <li class="trajectory-tile trajectory-copy">
+        <h3>Proyectos para TV Azteca</h3>
+        <p>También trabajamos con TV Azteca, ampliando nuestra experiencia en proyectos para televisión.</p>
       </li>
-      <li class="trajectory-entry trajectory-entry--clients">
-        <div class="trajectory-copy">
-          <h3>Clientes actuales</h3>
-          <p>Algunos de nuestros clientes actuales son Televisa y Aeroméxico (AM Formación Interna); también están Veramonte, Monte Fénix, Residencial Privée Bosques, Condominio Magno Misión Catalá y Condominio BA, entre otros.</p>
-        </div>
+      <li class="trajectory-tile trajectory-copy">
+        <h3>Clientes actuales</h3>
+        <p>Algunos de nuestros clientes actuales son Televisa y Aeroméxico (AM Formación Interna); también están Veramonte, Monte Fénix, Residencial Privée Bosques, Condominio Magno Misión Catalá y Condominio BA, entre otros.</p>
+      </li>
+      <li class="trajectory-tile">
         <figure class="trajectory-photo" data-photo-slot="clientes-actuales-1">
           <img src="assets/images/trayectoria/aeromexico.jpg" width="400" height="400" alt="Piscina de entrenamiento bajo una cubierta acristalada" loading="lazy" decoding="async">
           <figcaption>Aeroméxico · AM Formación Interna</figcaption>
         </figure>
+      </li>
+      <li class="trajectory-tile">
         <figure class="trajectory-photo" data-photo-slot="clientes-actuales-2" style="--photo-focus: center 72%">
           <img src="assets/images/trayectoria/piscina-cliente.jpg" width="900" height="1600" alt="Piscina interior junto a un ventanal con vista a un jardín" loading="lazy" decoding="async">
           <figcaption>Piscina interior</figcaption>
         </figure>
       </li>
-      <li class="trajectory-entry trajectory-entry--gallery trajectory-entry--other" aria-label="Otros proyectos">
+      <li class="trajectory-tile">
         <figure class="trajectory-photo" data-photo-slot="the-limited" style="--photo-focus: center 66%">
           <img src="assets/images/trayectoria/the-limited.jpg" width="960" height="720" alt="Piscina interior junto a ventanales y lámparas colgantes" loading="lazy" decoding="async">
           <figcaption>The Limited · Piscina</figcaption>
         </figure>
+      </li>
+      <li class="trajectory-tile">
         <figure class="trajectory-photo" data-photo-slot="jacuzzi-proyecto" style="--photo-focus: center">
           <img src="assets/images/trayectoria/jacuzzi-proyecto.jpg" width="960" height="720" alt="Jacuzzi cuadrado al ras de una terraza de madera" loading="lazy" decoding="async">
           <figcaption>Jacuzzi exterior</figcaption>
         </figure>
       </li>
-      <li id="trayectoria-galeria-title" class="trajectory-entry trajectory-entry--gallery trajectory-entry--venetian" aria-labelledby="trajectory-venetian-title">
-        <div class="trajectory-copy">
-          <h3 id="trajectory-venetian-title">Cambio de veneciano</h3>
-          <p>Estos son algunos de los trabajos de cambio de mosaico veneciano que hemos realizado en piscinas y jacuzzis.</p>
-        </div>
+      <li id="trayectoria-galeria-title" aria-labelledby="trajectory-venetian-title" class="trajectory-tile trajectory-copy">
+        <h3 id="trajectory-venetian-title">Cambio de veneciano</h3>
+        <p>Estos son algunos de los trabajos de cambio de mosaico veneciano que hemos realizado en piscinas y jacuzzis.</p>
+      </li>
+      <li class="trajectory-tile">
         <figure class="trajectory-photo" data-photo-slot="veramonte" style="--photo-focus: center 67%">
           <img src="assets/images/trayectoria/veramonte.jpg" width="640" height="960" alt="Piscina techada con iluminación azul y pasillo de madera" loading="lazy" decoding="async">
           <figcaption>Veramonte · Piscina</figcaption>
         </figure>
+      </li>
+      <li class="trajectory-tile">
         <figure class="trajectory-photo" data-photo-slot="jacuzzi-veramonte" style="--photo-focus: center 48%">
           <img src="assets/images/trayectoria/jacuzzi-veramonte.jpg" width="720" height="960" alt="Jacuzzi circular de acabado claro al ras del piso" loading="lazy" decoding="async">
           <figcaption>Veramonte · Jacuzzi</figcaption>
         </figure>
+      </li>
+      <li class="trajectory-tile">
         <figure class="trajectory-photo" data-photo-slot="mision-catala" style="--photo-focus: center 68%">
           <img src="assets/images/trayectoria/mision-catala.jpg" width="640" height="960" alt="Piscina interior con un diseño geométrico de mosaico azul" loading="lazy" decoding="async">
           <figcaption>Misión Catalá · Piscina</figcaption>
         </figure>
+      </li>
+      <li class="trajectory-tile">
         <figure class="trajectory-photo" data-photo-slot="gladiolas-la-punta-3" style="--photo-focus: center 62%">
           <img src="assets/images/trayectoria/gladiolas-la-punta-3.jpg" width="960" height="720" alt="Piscina interior revestida de mosaico azul junto a un ventanal" loading="lazy" decoding="async">
           <figcaption>Gladiolas, La Punta · Piscina</figcaption>
         </figure>
+      </li>
+      <li class="trajectory-tile">
         <figure class="trajectory-photo" data-photo-slot="gladiolas-la-punta" style="--photo-focus: center">
           <img src="assets/images/trayectoria/gladiolas-la-punta.jpg" width="720" height="960" alt="Vista cercana del acabado de mosaico azul alrededor de una salida de agua" loading="lazy" decoding="async">
           <figcaption>Gladiolas, La Punta · Detalle de mosaico</figcaption>
         </figure>
+      </li>
+      <li class="trajectory-tile">
         <figure class="trajectory-photo" data-photo-slot="gladiolas-la-punta-2" style="--photo-focus: center">
           <img src="assets/images/trayectoria/gladiolas-la-punta-2.jpg" width="720" height="960" alt="Detalle de las franjas curvas en el mosaico azul de la piscina" loading="lazy" decoding="async">
           <figcaption>Gladiolas, La Punta · Detalle de mosaico</figcaption>
         </figure>
       </li>
-      <li id="trayectoria-equipos" class="trajectory-entry trajectory-entry--gallery trajectory-entry--equipment" aria-labelledby="trajectory-equipment-title">
-        <div class="trajectory-copy">
-          <h3 id="trajectory-equipment-title">Instalación de equipos</h3>
-          <p>Instalamos, organizamos y ponemos a punto equipos para piscinas y fuentes.</p>
-        </div>
-        <div class="trajectory-photo" data-photo-slot="instalacion-equipos-1" aria-hidden="true"></div>
-        <div class="trajectory-photo" data-photo-slot="instalacion-equipos-2" aria-hidden="true"></div>
-        <div class="trajectory-photo" data-photo-slot="instalacion-equipos-3" aria-hidden="true"></div>
+      <li id="trayectoria-equipos" aria-labelledby="trajectory-equipment-title" class="trajectory-tile trajectory-copy">
+        <h3 id="trajectory-equipment-title">Instalación de equipos</h3>
+        <p>Instalamos, organizamos y ponemos a punto equipos para piscinas y fuentes.</p>
       </li>
+      <li class="trajectory-tile trajectory-photo trajectory-slot" data-photo-slot="instalacion-equipos-1" aria-hidden="true"></li>
+      <li class="trajectory-tile trajectory-photo trajectory-slot" data-photo-slot="instalacion-equipos-2" aria-hidden="true"></li>
+      <li class="trajectory-tile trajectory-photo trajectory-slot" data-photo-slot="instalacion-equipos-3" aria-hidden="true"></li>
     </ol>
   </div>
 </section>
