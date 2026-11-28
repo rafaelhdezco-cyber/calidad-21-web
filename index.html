@@ -5501,21 +5501,22 @@ section[id]:not(#hero) {
 
     #trayectoria .trajectory-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 4px;
       list-style: none;
     }
 
     #trayectoria .trajectory-entry {
       display: grid;
+      grid-column: span 2;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 4px;
       min-height: clamp(215px, 20vw, 285px);
     }
 
-    #trayectoria .trajectory-entry:is(:nth-child(4n + 2), :nth-child(4n + 3)):not(:last-child) .trajectory-photo { grid-column: 1; grid-row: 1; }
+    #trayectoria .trajectory-entry:is(:nth-child(4n + 2), :nth-child(4n + 3)):not(.trajectory-entry--azteca, :last-child) .trajectory-photo { grid-column: 1; grid-row: 1; }
 
-    #trayectoria .trajectory-entry:is(:nth-child(4n + 2), :nth-child(4n + 3)):not(:last-child) .trajectory-copy { grid-column: 2; grid-row: 1; }
+    #trayectoria .trajectory-entry:is(:nth-child(4n + 2), :nth-child(4n + 3)):not(.trajectory-entry--azteca, :last-child) .trajectory-copy { grid-column: 2; grid-row: 1; }
 
     #trayectoria .trajectory-entry:last-child {
       grid-column: 1 / -1;
@@ -5575,29 +5576,32 @@ section[id]:not(#hero) {
       line-height: 1.25;
     }
 
-    #trayectoria .trajectory-photo-pair {
-      display: grid;
-      grid-template-rows: repeat(2, minmax(140px, 1fr));
-      gap: 4px;
-      min-width: 0;
+    #trayectoria .trajectory-entry--televisa {
+      grid-column: span 3;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    #trayectoria .trajectory-entry--azteca {
+      grid-column: span 1;
+      grid-template-columns: minmax(0, 1fr);
     }
 
     @media (max-width: 980px) {
       #trayectoria .trajectory-grid { grid-template-columns: minmax(0, 1fr); }
-      #trayectoria .trajectory-entry { min-height: 195px; }
+      #trayectoria .trajectory-entry { grid-column: 1 / -1; min-height: 195px; }
+      #trayectoria .trajectory-entry--azteca { min-height: 0; }
     }
 
     @media (max-width: 540px) {
       #trayectoria .trajectory-entry { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
-      #trayectoria .trajectory-entry:is(:nth-child(4n + 2), :nth-child(4n + 3)):not(:last-child) {
+      #trayectoria .trajectory-entry:is(:nth-child(4n + 2), :nth-child(4n + 3)):not(.trajectory-entry--azteca, :last-child) {
         grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
       }
 
-      #trayectoria .trajectory-entry--televisa { grid-template-columns: minmax(0, 1fr); }
-      #trayectoria .trajectory-photo-pair {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        grid-template-rows: minmax(135px, 1fr);
-      }
+      #trayectoria .trajectory-entry--televisa { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #trayectoria .trajectory-entry--televisa .trajectory-copy { grid-column: 1 / -1; }
+      #trayectoria .trajectory-entry--televisa .trajectory-photo { min-height: 135px; }
+      #trayectoria .trajectory-entry--azteca { grid-template-columns: minmax(0, 1fr); }
 
       #trayectoria .trajectory-entry:last-child { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       #trayectoria .trajectory-entry:last-child .trajectory-copy { grid-column: 1 / -1; }
@@ -5645,23 +5649,20 @@ section[id]:not(#hero) {
           <h3>Instalaciones y proyectos para Televisa</h3>
           <p>Realizamos instalaciones completas y desarrollamos proyectos para producciones como <em>Sabadazo</em>, <em>Big Brother</em>, <em>Hoy</em>, <em>Canta y no te rajes</em> y <em>El hotel de los secretos</em>, entre otras. También colaboramos con <em>Bandamax</em>.</p>
         </div>
-        <div class="trajectory-photo-pair">
-          <figure class="trajectory-photo" data-photo-slot="televisa" style="--photo-focus: center 64%">
-            <img src="assets/images/trayectoria/sabadazo.jpg" width="650" height="434" alt="Piscina instalada en el foro del programa" loading="lazy" decoding="async">
-            <figcaption>Sabadazo</figcaption>
-          </figure>
-          <figure class="trajectory-photo" data-photo-slot="televisa-el-hotel" style="--photo-focus: center 65%">
-            <img src="assets/images/trayectoria/el-hotel-de-los-secretos.jpg" width="937" height="703" alt="Fuentes en funcionamiento en el exterior de la locación" loading="lazy" decoding="async">
-            <figcaption>El hotel de los secretos</figcaption>
-          </figure>
-        </div>
+        <figure class="trajectory-photo" data-photo-slot="televisa" style="--photo-focus: center 64%">
+          <img src="assets/images/trayectoria/sabadazo.jpg" width="650" height="434" alt="Piscina instalada en el foro del programa" loading="lazy" decoding="async">
+          <figcaption>Sabadazo</figcaption>
+        </figure>
+        <figure class="trajectory-photo" data-photo-slot="televisa-el-hotel" style="--photo-focus: center 65%">
+          <img src="assets/images/trayectoria/el-hotel-de-los-secretos.jpg" width="937" height="703" alt="Fuentes en funcionamiento en el exterior de la locación" loading="lazy" decoding="async">
+          <figcaption>El hotel de los secretos</figcaption>
+        </figure>
       </li>
-      <li class="trajectory-entry">
+      <li class="trajectory-entry trajectory-entry--azteca">
         <div class="trajectory-copy">
           <h3>Proyectos para TV Azteca</h3>
           <p>También trabajamos con TV Azteca, ampliando nuestra experiencia en proyectos para televisión.</p>
         </div>
-        <div class="trajectory-photo" data-photo-slot="tv-azteca"></div>
       </li>
       <li class="trajectory-entry">
         <div class="trajectory-copy">
