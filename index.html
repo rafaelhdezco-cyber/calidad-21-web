@@ -4932,12 +4932,6 @@ section[id]:not(#hero) {
         </figure>
       </li>
       <li class="trajectory-tile">
-        <figure class="trajectory-photo" data-photo-slot="gladiolas-la-punta" style="--photo-focus: center">
-          <img src="assets/images/trayectoria/gladiolas-la-punta.jpg" width="720" height="960" alt="Vista cercana del acabado de mosaico azul alrededor de una salida de agua" loading="lazy" decoding="async">
-          <figcaption>Gladiolas, La Punta · Detalle de mosaico</figcaption>
-        </figure>
-      </li>
-      <li class="trajectory-tile">
         <figure class="trajectory-photo" data-photo-slot="gladiolas-la-punta-2" style="--photo-focus: center">
           <img src="assets/images/trayectoria/gladiolas-la-punta-2.jpg" width="720" height="960" alt="Detalle de las franjas curvas en el mosaico azul de la piscina" loading="lazy" decoding="async">
           <figcaption>Gladiolas, La Punta · Detalle de mosaico</figcaption>
@@ -5770,15 +5764,15 @@ function closeMobile() { mobileNav.classList.remove('open'); }
   let played = false;
   let running = null;
   let assetTimer;
-  let jumpTimer;
-  let headingJump = location.hash === '#trayectoria';
+  let previousScrollY = Math.max(0, window.scrollY);
+  let scrollingUp = false;
   const gate = hide => section.classList.toggle('trajectory-intro-gated', hide && !reducedMotion.matches);
 
-  function clearHeadingJump() {
-    headingJump = false;
-    window.clearTimeout(jumpTimer);
-    jumpTimer = undefined;
-  }
+  window.addEventListener('scroll', () => {
+    const scrollY = Math.max(0, window.scrollY);
+    if (scrollY !== previousScrollY) scrollingUp = scrollY < previousScrollY;
+    previousScrollY = scrollY;
+  }, { passive: true });
 
   function stop() {
     if (!running) return;
@@ -5795,7 +5789,6 @@ function closeMobile() { mobileNav.classList.remove('open'); }
     played = true;
     window.clearTimeout(assetTimer);
     assetTimer = undefined;
-    clearHeadingJump();
     stop();
     gate(false);
   }
@@ -5806,8 +5799,8 @@ function closeMobile() { mobileNav.classList.remove('open'); }
     if (region.bottom <= 0 || region.top >= window.innerHeight) return;
     const navBottom = navbar ? Math.max(0, navbar.getBoundingClientRect().bottom) : 0;
 
-    // A deep link or a natural return from below must never hide the part of the grid being read.
-    if (reducedMotion.matches || (!headingJump && header.getBoundingClientRect().bottom <= navBottom)) {
+    // A visit from below (including a jump back from Contacto) skips the entrance.
+    if (reducedMotion.matches || scrollingUp || header.getBoundingClientRect().bottom <= navBottom) {
       finish();
       return;
     }
@@ -5823,7 +5816,6 @@ function closeMobile() { mobileNav.classList.remove('open'); }
     }
     window.clearTimeout(assetTimer);
     assetTimer = undefined;
-    clearHeadingJump();
 
     const dest = emblem.getBoundingClientRect();
     const navHeight = navbar ? navbar.getBoundingClientRect().height : 0;
@@ -5903,7 +5895,8 @@ function closeMobile() { mobileNav.classList.remove('open'); }
     window.clearTimeout(assetTimer);
     assetTimer = undefined;
     stop();
-    gate(true);
+    // Keep the grid ready to read when it is above the viewport and the visitor returns upward.
+    gate(record.boundingClientRect.top >= window.innerHeight);
   });
 
   const loader = new MutationObserver(function () {
@@ -5912,25 +5905,6 @@ function closeMobile() { mobileNav.classList.remove('open'); }
     play();
   });
 
-  // Leave room for an intentional smooth jump to the heading from Contacto.
-  function expectHeading() {
-    if (played || running || reducedMotion.matches) return;
-    window.clearTimeout(jumpTimer);
-    headingJump = true;
-    jumpTimer = window.setTimeout(() => {
-      clearHeadingJump();
-      play();
-    }, 1800);
-  }
-  document.addEventListener('click', event => {
-    if (event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey &&
-        event.target instanceof Element && event.target.closest('a[href="#trayectoria"]')) expectHeading();
-  });
-  window.addEventListener('hashchange', () => {
-    if (location.hash === '#trayectoria') expectHeading();
-    else clearHeadingJump();
-  });
-  if (headingJump) window.addEventListener('load', expectHeading, { once: true });
   art.addEventListener('load', play, { once: true });
   art.addEventListener('error', play, { once: true });
   reducedMotion.addEventListener('change', () => {
