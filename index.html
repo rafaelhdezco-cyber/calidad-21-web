@@ -3862,9 +3862,9 @@ section[id]:not(#hero) {
 </a>
       <ul class="nav-links">
         <li><a href="#services">Servicios y Productos</a></li>
-        <li><a href="#portfolio">Proyectos</a></li>
         <li><a href="#contact">Contacto</a></li>
         <li><a href="#why">Nosotros</a></li>
+        <li><a href="#trayectoria">Trayectoria</a></li>
       </ul>
       <a href="https://wa.me/5215550602915?text=Hola%2C%20me%20interesa%20un%20servicio%20de%20CALIDAD%2021" class="btn btn-glass nav-cta" target="_blank">
         Cotizar Ahora
@@ -3880,9 +3880,9 @@ section[id]:not(#hero) {
 <div class="mobile-nav" id="mobileNav">
   <button class="mobile-close" id="mobileClose" aria-label="Cerrar">✕</button>
   <a href="#services" onclick="closeMobile()">Servicios y Productos</a>
-  <a href="#portfolio" onclick="closeMobile()">Proyectos</a>
   <a href="#contact" onclick="closeMobile()">Contacto</a>
   <a href="#why" onclick="closeMobile()">Nosotros</a>
+  <a href="#trayectoria" onclick="closeMobile()">Trayectoria</a>
   <a href="https://wa.me/5215550602915?text=Hola%2C%20me%20interesa%20un%20servicio" class="btn btn-wa" target="_blank" style="margin-top:16px;">Cotizar por WhatsApp</a>
 </div>
 
@@ -3903,7 +3903,7 @@ section[id]:not(#hero) {
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>
             Cotizar ahora
           </a>
-          <a href="#portfolio" class="btn btn-glass">Ver proyectos</a>
+          <a href="#trayectoria" class="btn btn-glass">Ver trayectoria</a>
         </div>
         <div class="hero-stats">
           <div class="hero-stat">
@@ -4344,620 +4344,6 @@ section[id]:not(#hero) {
       <p class="brand-support-copy">Trabajamos con marcas reconocidas para garantizar calidad, durabilidad y respaldo t&eacute;cnico en cada proyecto.</p>
     </div>
   </div>
-</section>
-
-<!-- ─── PORTFOLIO ─── -->
-<section id="portfolio" class="section projects-premium-section">
-  <style>
-    #portfolio.projects-premium-section {
-      background:
-        radial-gradient(circle at 18% 18%, rgba(74,159,212,0.08), transparent 28%),
-        linear-gradient(180deg, var(--white) 0%, var(--off-white) 100%);
-      overflow: hidden;
-    }
-
-    #portfolio.projects-premium-section .projects-premium-header {
-      text-align: center;
-      max-width: 760px;
-      margin: 0 auto 34px;
-    }
-
-    #portfolio.projects-premium-section .projects-premium-header .label {
-      margin-bottom: 0.9rem;
-    }
-
-    #portfolio.projects-premium-section .projects-premium-header h2 {
-      margin-bottom: 14px;
-      color: var(--royal-dark);
-      font-size: clamp(2.4rem, 4.8vw, 4.2rem);
-      line-height: 1.02;
-    }
-
-    #portfolio.projects-premium-section .projects-premium-header p {
-      max-width: 680px;
-      margin: 0 auto;
-      color: var(--text-mid);
-      font-size: 1.02rem;
-      line-height: 1.75;
-    }
-
-    #portfolio.projects-premium-section .projects-filter-pills {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin: 0 auto 44px;
-      padding: 4px 2px 8px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    #portfolio.projects-premium-section .projects-filter-pills::-webkit-scrollbar {
-      display: none;
-    }
-
-    #portfolio.projects-premium-section .projects-filter-pill {
-      flex: 0 0 auto;
-      min-height: 42px;
-      padding: 0 22px;
-      border: 1px solid rgba(13,31,60,0.16);
-      border-radius: 999px;
-      background: rgba(255,255,255,0.72);
-      color: var(--royal-dark);
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.82rem;
-      font-weight: 500;
-      letter-spacing: 0.02em;
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(26,58,110,0.05), inset 0 1px 0 rgba(255,255,255,0.8);
-      transition: background 260ms ease, color 260ms ease, border-color 260ms ease, transform 260ms ease, box-shadow 260ms ease;
-      white-space: nowrap;
-    }
-
-    #portfolio.projects-premium-section .projects-filter-pill:hover {
-      transform: translateY(-1px);
-      border-color: rgba(74,159,212,0.36);
-      box-shadow: 0 12px 30px rgba(26,58,110,0.08), inset 0 1px 0 rgba(255,255,255,0.92);
-    }
-
-    #portfolio.projects-premium-section .projects-filter-pill.is-active {
-      background: var(--royal-deep);
-      color: var(--white);
-      border-color: var(--royal-deep);
-      box-shadow: 0 14px 36px rgba(9,24,41,0.22), inset 0 1px 0 rgba(255,255,255,0.16);
-    }
-
-    #portfolio.projects-premium-section .projects-premium-carousel {
-      position: relative;
-      width: min(1180px, 100vw);
-      margin: 0 auto;
-      padding: 8px 0 4px;
-    }
-
-    #portfolio.projects-premium-section .projects-premium-viewport {
-      position: relative;
-      height: clamp(360px, 47vw, 520px);
-      margin: 0 calc(50% - 50vw);
-      overflow: hidden;
-      touch-action: pan-y;
-      cursor: grab;
-      user-select: none;
-    }
-
-    #portfolio.projects-premium-section .projects-premium-viewport.is-dragging {
-      cursor: grabbing;
-    }
-
-    #portfolio.projects-premium-section .projects-premium-viewport.is-dragging .projects-premium-card {
-      transition: none;
-    }
-
-    #portfolio.projects-premium-section .projects-premium-track {
-      position: absolute;
-      inset: 0;
-    }
-
-    #portfolio.projects-premium-section .projects-premium-card {
-      --card-offset: 0;
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: min(54vw, 500px);
-      height: clamp(310px, 41vw, 470px);
-      border: 0;
-      padding: 0;
-      border-radius: 0;
-      overflow: hidden;
-      background: var(--royal-deep);
-      box-shadow: 0 22px 60px rgba(9,24,41,0.18);
-      transform: translate(calc(-50% + (var(--card-offset) * min(32vw, 330px)) + var(--projects-drag, 0px)), -50%) scale(0.82);
-      opacity: 0;
-      pointer-events: none;
-      transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1), opacity 420ms ease, filter 620ms ease, box-shadow 620ms ease;
-      will-change: transform, opacity;
-    }
-
-    #portfolio.projects-premium-section .projects-premium-card.is-visible {
-      opacity: 0.72;
-      pointer-events: auto;
-      filter: saturate(0.9) brightness(0.86);
-    }
-
-    #portfolio.projects-premium-section .projects-premium-card.is-active {
-      z-index: 5;
-      opacity: 1;
-      transform: translate(calc(-50% + var(--projects-drag, 0px)), -50%) scale(1);
-      filter: none;
-      box-shadow: 0 30px 80px rgba(9,24,41,0.24), 0 8px 28px rgba(74,159,212,0.16);
-    }
-
-    #portfolio.projects-premium-section .projects-premium-card[data-offset="-1"],
-    #portfolio.projects-premium-section .projects-premium-card[data-offset="1"] {
-      z-index: 3;
-      transform: translate(calc(-50% + (var(--card-offset) * min(34vw, 360px)) + var(--projects-drag, 0px)), -50%) scale(0.86);
-    }
-
-    #portfolio.projects-premium-section .projects-premium-card[data-offset="-2"],
-    #portfolio.projects-premium-section .projects-premium-card[data-offset="2"] {
-      z-index: 1;
-      opacity: 0.38;
-      transform: translate(calc(-50% + (var(--card-offset) * min(35vw, 400px)) + var(--projects-drag, 0px)), -50%) scale(0.72);
-      filter: saturate(0.75) brightness(0.82);
-    }
-
-    #portfolio.projects-premium-section .projects-premium-card img {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: cover;
-      object-position: center;
-      transform: scale(1.04);
-      transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
-      pointer-events: none;
-    }
-
-    #portfolio.projects-premium-section .projects-premium-card.is-active img {
-      transform: scale(1);
-    }
-
-    #portfolio.projects-premium-section .projects-card-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(9,24,41,0.04) 0%, rgba(9,24,41,0.14) 42%, rgba(9,24,41,0.82) 100%);
-      pointer-events: none;
-    }
-
-    #portfolio.projects-premium-section .projects-card-content {
-      position: absolute;
-      left: 26px;
-      right: 26px;
-      bottom: 24px;
-      z-index: 2;
-      color: var(--white);
-      text-align: left;
-    }
-
-    #portfolio.projects-premium-section .projects-card-category {
-      display: inline-flex;
-      margin-bottom: 10px;
-      padding: 7px 12px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.13);
-      border: 1px solid rgba(255,255,255,0.18);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      color: rgba(255,255,255,0.86);
-      font-size: 0.66rem;
-      font-weight: 600;
-      letter-spacing: 0.13em;
-      text-transform: uppercase;
-    }
-
-    #portfolio.projects-premium-section .projects-card-content h3 {
-      margin: 0 0 7px;
-      color: var(--white);
-      font-size: clamp(1.45rem, 3vw, 2.35rem);
-      line-height: 1.02;
-      text-shadow: 0 10px 28px rgba(0,0,0,0.28);
-    }
-
-    #portfolio.projects-premium-section .projects-card-content p {
-      margin: 0;
-      color: rgba(255,255,255,0.78);
-      font-size: 0.92rem;
-      line-height: 1.45;
-    }
-
-    #portfolio.projects-premium-section .projects-premium-controls {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 12px;
-      margin-top: 30px;
-    }
-
-    #portfolio.projects-premium-section .projects-premium-arrow {
-      width: 46px;
-      height: 46px;
-      border: 1px solid rgba(13,31,60,0.18);
-      border-radius: 50%;
-      background: rgba(255,255,255,0.78);
-      color: var(--royal-dark);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      box-shadow: 0 10px 26px rgba(26,58,110,0.08), inset 0 1px 0 rgba(255,255,255,0.85);
-      transition: transform 240ms ease, background 240ms ease, border-color 240ms ease, color 240ms ease;
-    }
-
-    #portfolio.projects-premium-section .projects-premium-arrow:hover {
-      transform: translateY(-2px) scale(1.03);
-      background: var(--royal-deep);
-      border-color: var(--royal-deep);
-      color: var(--white);
-    }
-
-    #portfolio.projects-premium-section .projects-premium-arrow svg {
-      width: 18px;
-      height: 18px;
-      fill: currentColor;
-    }
-
-    #portfolio.projects-premium-section .projects-empty-state {
-      display: none;
-      margin: 26px auto 0;
-      max-width: 520px;
-      text-align: center;
-      color: var(--text-mid);
-      font-size: 0.95rem;
-    }
-
-    #portfolio.projects-premium-section .projects-empty-state.is-visible {
-      display: block;
-    }
-
-    @media (max-width: 900px) {
-      #portfolio.projects-premium-section .projects-filter-pills {
-        justify-content: flex-start;
-        margin-left: -24px;
-        margin-right: -24px;
-        padding-left: 24px;
-        padding-right: 24px;
-      }
-
-      #portfolio.projects-premium-section .projects-premium-card {
-        width: min(72vw, 440px);
-      }
-
-      #portfolio.projects-premium-section .projects-premium-card[data-offset="-1"],
-      #portfolio.projects-premium-section .projects-premium-card[data-offset="1"] {
-        transform: translate(calc(-50% + (var(--card-offset) * 56vw) + var(--projects-drag, 0px)), -50%) scale(0.82);
-      }
-    }
-
-    @media (max-width: 560px) {
-      #portfolio.projects-premium-section .projects-premium-header {
-        margin-bottom: 24px;
-      }
-
-      #portfolio.projects-premium-section .projects-filter-pills {
-        margin-bottom: 28px;
-      }
-
-      #portfolio.projects-premium-section .projects-filter-pill {
-        min-height: 38px;
-        padding: 0 17px;
-        font-size: 0.78rem;
-      }
-
-      #portfolio.projects-premium-section .projects-premium-viewport {
-        height: 390px;
-      }
-
-      #portfolio.projects-premium-section .projects-premium-card {
-        width: 82vw;
-        height: 330px;
-      }
-
-      #portfolio.projects-premium-section .projects-premium-card[data-offset="-1"],
-      #portfolio.projects-premium-section .projects-premium-card[data-offset="1"] {
-        opacity: 0.34;
-        transform: translate(calc(-50% + (var(--card-offset) * 72vw) + var(--projects-drag, 0px)), -50%) scale(0.72);
-      }
-
-      #portfolio.projects-premium-section .projects-premium-card[data-offset="-2"],
-      #portfolio.projects-premium-section .projects-premium-card[data-offset="2"] {
-        opacity: 0;
-      }
-
-      #portfolio.projects-premium-section .projects-card-content {
-        left: 20px;
-        right: 20px;
-        bottom: 20px;
-      }
-    }
-  </style>
-
-  <div class="container">
-    <div class="projects-premium-header fade-up visible">
-      <span class="label">PROYECTOS</span>
-      <h2>Nuestros Proyectos</h2>
-      <p>Conoce algunos de nuestros trabajos en mosaico, rehabilitación, fuentes y otras soluciones para espacios acuáticos.</p>
-    </div>
-
-    <div class="projects-filter-pills fade-up visible" role="tablist" aria-label="Filtrar proyectos por categoría">
-      <button class="projects-filter-pill is-active" type="button" data-project-filter="Todos" aria-selected="true">Todos</button>
-      <button class="projects-filter-pill" type="button" data-project-filter="Mosaico" aria-selected="false">Mosaico</button>
-      <button class="projects-filter-pill" type="button" data-project-filter="Rehabilitación" aria-selected="false">Rehabilitación</button>
-      <button class="projects-filter-pill" type="button" data-project-filter="Equipos" aria-selected="false">Equipos</button>
-      <button class="projects-filter-pill" type="button" data-project-filter="Fuentes" aria-selected="false">Fuentes</button>
-      <button class="projects-filter-pill" type="button" data-project-filter="Jacuzzis" aria-selected="false">Jacuzzis</button>
-      <button class="projects-filter-pill" type="button" data-project-filter="Diseño hidráulico" aria-selected="false">Diseño hidráulico</button>
-    </div>
-
-    <div class="projects-premium-carousel fade-up visible" data-projects-premium-carousel>
-      <div class="projects-premium-viewport" data-projects-viewport aria-live="polite">
-        <div class="projects-premium-track" data-projects-track>
-          <article class="projects-premium-card" data-project-card data-categories="Mosaico,Rehabilitación">
-            <img src="assets/images/Cambio de liminarias y correccion de mosaico.png" alt="Renovación de luminarias y corrección de mosaico" loading="eager" fetchpriority="high">
-            <div class="projects-card-overlay"></div>
-            <div class="projects-card-content">
-              <span class="projects-card-category">Mosaico</span>
-              <h3>Renovación de luminarias y mosaico</h3>
-              <p>Actualización de iluminación y corrección del acabado</p>
-            </div>
-          </article>
-
-          <article class="projects-premium-card" data-project-card data-categories="Mosaico,Rehabilitación">
-            <img src="assets/images/portfolio-c21/rehabilitacion-alberca-superficie.jpg" alt="Cambio de mosaico veneciano" loading="lazy" style="object-position:center 44%;">
-            <div class="projects-card-overlay"></div>
-            <div class="projects-card-content">
-              <span class="projects-card-category">Mosaico</span>
-              <h3>Cambio de mosaico veneciano</h3>
-              <p>Renovación del recubrimiento en toda la superficie</p>
-            </div>
-          </article>
-
-          
-
-          
-
-          <article class="projects-premium-card" data-project-card data-categories="Equipos,Diseño hidráulico">
-            <img src="assets/images/portfolio-c21/REDISTRIBUCION EH INSTALACION DE CUARTO DE MAQUINAS.jpg" alt="Redistribución e instalación de cuarto de máquinas" loading="lazy">
-            <div class="projects-card-overlay"></div>
-            <div class="projects-card-content">
-              <span class="projects-card-category">Equipos</span>
-              <h3>Redistribución de cuarto de máquinas</h3>
-              <p>Instalación, organización y puesta a punto de equipos</p>
-            </div>
-          </article>
-
-          <article class="projects-premium-card" data-project-card data-categories="Fuentes,Diseño hidráulico">
-            <img src="assets/images/portfolio-c21/RENTA DE FUENTE.jpg" alt="Renta de fuente" loading="lazy">
-            <div class="projects-card-overlay"></div>
-            <div class="projects-card-content">
-              <span class="projects-card-category">Fuentes</span>
-              <h3>Renta de fuente</h3>
-              <p>Instalación, operación y desmontaje del sistema</p>
-            </div>
-          </article>
-
-          <article class="projects-premium-card" data-project-card data-categories="Mosaico,Rehabilitación">
-            <img src="assets/images/Mision catala.png" alt="Cambio de veneciano en toda la piscina" loading="lazy">
-            <div class="projects-card-overlay"></div>
-            <div class="projects-card-content">
-              <span class="projects-card-category">Mosaico</span>
-              <h3>Cambio de veneciano en toda la piscina</h3>
-              <p>Renovación completa del recubrimiento interior</p>
-            </div>
-          </article>
-
-          
-
-          <article class="projects-premium-card" data-project-card data-categories="Mosaico,Jacuzzis">
-            <img src="assets/images/portfolio-c21/CAMBIO DE VENECIANO 01.jpg" alt="Cambio de mosaico veneciano en jacuzzi" loading="lazy">
-            <div class="projects-card-overlay"></div>
-            <div class="projects-card-content">
-              <span class="projects-card-category">Mosaico</span>
-              <h3>Cambio de veneciano en jacuzzi</h3>
-              <p>Renovación del acabado interior y remates</p>
-            </div>
-          </article>
-
-          
-
-          
-        </div>
-      </div>
-
-      <p class="projects-empty-state" data-projects-empty>No hay proyectos disponibles en esta categoría por el momento.</p>
-
-      <div class="projects-premium-controls" aria-label="Controles del carrusel de proyectos">
-        <button class="projects-premium-arrow" type="button" data-project-prev aria-label="Proyecto anterior">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 5.3a1 1 0 0 1 0 1.4L10.4 11H19a1 1 0 1 1 0 2h-8.6l4.3 4.3a1 1 0 0 1-1.4 1.4l-6-6a1 1 0 0 1 0-1.4l6-6a1 1 0 0 1 1.4 0Z"/></svg>
-        </button>
-        <button class="projects-premium-arrow" type="button" data-project-next aria-label="Proyecto siguiente">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.3 18.7a1 1 0 0 1 0-1.4l4.3-4.3H5a1 1 0 1 1 0-2h8.6L9.3 6.7a1 1 0 0 1 1.4-1.4l6 6a1 1 0 0 1 0 1.4l-6 6a1 1 0 0 1-1.4 0Z"/></svg>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    (function() {
-      var section = document.getElementById('portfolio');
-      if (!section) return;
-
-      var carousel = section.querySelector('[data-projects-premium-carousel]');
-      var viewport = section.querySelector('[data-projects-viewport]');
-      var cards = Array.prototype.slice.call(section.querySelectorAll('[data-project-card]'));
-      var filters = Array.prototype.slice.call(section.querySelectorAll('[data-project-filter]'));
-      var prev = section.querySelector('[data-project-prev]');
-      var next = section.querySelector('[data-project-next]');
-      var empty = section.querySelector('[data-projects-empty]');
-      var activeCards = cards.slice();
-      var current = 0;
-      var startX = 0;
-      var deltaX = 0;
-      var isDragging = false;
-      var dragFrame = null;
-      var wheelDelta = 0;
-      var wheelLocked = false;
-
-      function normalizeIndex(index, length) {
-        return ((index % length) + length) % length;
-      }
-
-      function shortestOffset(cardIndex, activeIndex, length) {
-        var offset = cardIndex - activeIndex;
-        if (offset > length / 2) offset -= length;
-        if (offset < -length / 2) offset += length;
-        return offset;
-      }
-
-      function render() {
-        var total = activeCards.length;
-        cards.forEach(function(card) {
-          card.classList.remove('is-active', 'is-visible');
-          card.removeAttribute('data-offset');
-          card.style.setProperty('--card-offset', 0);
-          card.setAttribute('aria-hidden', 'true');
-        });
-
-        if (!total) {
-          if (empty) empty.classList.add('is-visible');
-          if (carousel) carousel.setAttribute('data-empty', 'true');
-          return;
-        }
-
-        if (empty) empty.classList.remove('is-visible');
-        if (carousel) carousel.setAttribute('data-empty', 'false');
-        current = normalizeIndex(current, total);
-
-        activeCards.forEach(function(card, index) {
-          var offset = shortestOffset(index, current, total);
-          if (Math.abs(offset) > 2) return;
-
-          card.classList.add('is-visible');
-          card.classList.toggle('is-active', offset === 0);
-          card.setAttribute('data-offset', String(offset));
-          card.style.setProperty('--card-offset', offset);
-          card.setAttribute('aria-hidden', offset === 0 ? 'false' : 'true');
-        });
-      }
-
-      function move(step) {
-        if (!activeCards.length) return;
-        current = normalizeIndex(current + step, activeCards.length);
-        render();
-      }
-
-      function setDragOffset(value) {
-        if (!viewport) return;
-        viewport.style.setProperty('--projects-drag', value + 'px');
-      }
-
-      function updateDragOffset(value) {
-        if (dragFrame) cancelAnimationFrame(dragFrame);
-        dragFrame = requestAnimationFrame(function() {
-          var limit = Math.min(180, viewport.offsetWidth * 0.24);
-          var eased = Math.max(-limit, Math.min(limit, value * 0.72));
-          setDragOffset(eased);
-        });
-      }
-
-      function filterBy(category) {
-        activeCards = category === 'Todos'
-          ? cards.slice()
-          : cards.filter(function(card) {
-              return (card.getAttribute('data-categories') || '').split(',').map(function(item) {
-                return item.trim();
-              }).indexOf(category) !== -1;
-            });
-        current = 0;
-        render();
-      }
-
-      filters.forEach(function(filter) {
-        filter.addEventListener('click', function() {
-          filters.forEach(function(item) {
-            item.classList.remove('is-active');
-            item.setAttribute('aria-selected', 'false');
-          });
-          filter.classList.add('is-active');
-          filter.setAttribute('aria-selected', 'true');
-          filterBy(filter.getAttribute('data-project-filter'));
-        });
-      });
-
-      if (prev) prev.addEventListener('click', function() { move(-1); });
-      if (next) next.addEventListener('click', function() { move(1); });
-
-      cards.forEach(function(card) {
-        card.addEventListener('click', function() {
-          var index = activeCards.indexOf(card);
-          if (index > -1 && index !== current) {
-            current = index;
-            render();
-          }
-        });
-      });
-
-      if (viewport) {
-        viewport.addEventListener('pointerdown', function(event) {
-          if (event.button !== undefined && event.button !== 0) return;
-          isDragging = true;
-          startX = event.clientX;
-          deltaX = 0;
-          setDragOffset(0);
-          viewport.classList.add('is-dragging');
-          if (viewport.setPointerCapture) viewport.setPointerCapture(event.pointerId);
-        });
-
-        viewport.addEventListener('pointermove', function(event) {
-          if (!isDragging) return;
-          deltaX = event.clientX - startX;
-          if (Math.abs(deltaX) > 6) event.preventDefault();
-          updateDragOffset(deltaX);
-        });
-
-        function endDrag() {
-          if (!isDragging) return;
-          if (Math.abs(deltaX) > 48) move(deltaX < 0 ? 1 : -1);
-          isDragging = false;
-          deltaX = 0;
-          setDragOffset(0);
-          viewport.classList.remove('is-dragging');
-        }
-
-        viewport.addEventListener('pointerup', endDrag);
-        viewport.addEventListener('pointercancel', endDrag);
-        viewport.addEventListener('pointerleave', endDrag);
-
-        viewport.addEventListener('wheel', function(event) {
-          var horizontalIntent = Math.abs(event.deltaX) > Math.abs(event.deltaY) && Math.abs(event.deltaX) > 4;
-          if (!horizontalIntent) return;
-
-          event.preventDefault();
-          wheelDelta += event.deltaX;
-
-          if (wheelLocked || Math.abs(wheelDelta) < 42) return;
-
-          move(wheelDelta > 0 ? 1 : -1);
-          wheelDelta = 0;
-          wheelLocked = true;
-
-          window.setTimeout(function() {
-            wheelLocked = false;
-          }, 420);
-        }, { passive: false });
-      }
-
-      render();
-    })();
-  </script>
 </section>
 
 <!-- ─── CONTACT ─── -->
@@ -5716,7 +5102,7 @@ section[id]:not(#hero) {
   </style>
   <div class="container">
     <header class="trajectory-header">
-      <h2 id="trayectoria-title">Nuestra trayectoria</h2>
+      <h2 id="trayectoria-title">Trayectoria</h2>
     </header>
     <ol class="trajectory-grid">
       <li class="trajectory-tile trajectory-copy">
@@ -5770,7 +5156,7 @@ section[id]:not(#hero) {
       <li class="trajectory-tile">
         <figure class="trajectory-photo" data-photo-slot="fuente-novela-televisa" style="--photo-focus: center 57%">
           <img src="assets/images/trayectoria/fuente-novela-televisa.jpg" width="960" height="720" alt="Chorros de agua en una fuente temporal al aire libre, instalada para una novela" loading="lazy" decoding="async">
-          <figcaption>Renta de fuente · Televisa</figcaption>
+          <figcaption>Renta de fuente · Televisa<span class="trajectory-photo-detail">Instalación, operación y desmontaje del sistema</span></figcaption>
         </figure>
       </li>
       <li class="trajectory-tile trajectory-copy">
@@ -5866,19 +5252,19 @@ section[id]:not(#hero) {
       <li class="trajectory-tile">
         <figure class="trajectory-photo" data-photo-slot="veramonte" style="--photo-focus: center 67%">
           <img src="assets/images/trayectoria/veramonte.jpg" width="640" height="960" alt="Piscina techada con iluminación azul y pasillo de madera" loading="lazy" decoding="async">
-          <figcaption>Veramonte · Piscina</figcaption>
+          <figcaption>Veramonte · Piscina<span class="trajectory-photo-detail">Renovación de luminarias y corrección de mosaico</span></figcaption>
         </figure>
       </li>
       <li class="trajectory-tile">
         <figure class="trajectory-photo" data-photo-slot="jacuzzi-veramonte" style="--photo-focus: center 48%">
           <img src="assets/images/trayectoria/jacuzzi-veramonte.jpg" width="720" height="960" alt="Jacuzzi circular de acabado claro al ras del piso" loading="lazy" decoding="async">
-          <figcaption>Veramonte · Jacuzzi</figcaption>
+          <figcaption>Veramonte · Jacuzzi<span class="trajectory-photo-detail">Cambio de veneciano y renovación de remates</span></figcaption>
         </figure>
       </li>
       <li class="trajectory-tile">
         <figure class="trajectory-photo" data-photo-slot="mision-catala" style="--photo-focus: center 68%">
           <img src="assets/images/trayectoria/mision-catala.jpg" width="640" height="960" alt="Piscina interior con un diseño geométrico de mosaico azul" loading="lazy" decoding="async">
-          <figcaption>Misión Catalá · Piscina</figcaption>
+          <figcaption>Misión Catalá · Piscina<span class="trajectory-photo-detail">Cambio de veneciano en toda la piscina</span></figcaption>
         </figure>
       </li>
       <li class="trajectory-tile">
@@ -5899,11 +5285,22 @@ section[id]:not(#hero) {
           <figcaption>Gladiolas, La Punta · Detalle de mosaico</figcaption>
         </figure>
       </li>
+      <li class="trajectory-tile">
+        <figure class="trajectory-photo" data-photo-slot="proyecto-cambio-veneciano" style="--photo-focus: center 44%">
+          <img src="assets/images/portfolio-c21/rehabilitacion-alberca-superficie.jpg" alt="Superficie de mosaico azul de una piscina durante la obra" loading="lazy" decoding="async">
+          <figcaption>Cambio de mosaico veneciano<span class="trajectory-photo-detail">Renovación del recubrimiento en toda la superficie</span></figcaption>
+        </figure>
+      </li>
       <li id="trayectoria-equipos" aria-labelledby="trajectory-equipment-title" class="trajectory-tile trajectory-copy">
         <h3 id="trajectory-equipment-title">Instalación de equipos</h3>
         <p>Instalamos, organizamos y ponemos a punto equipos para piscinas y fuentes.</p>
       </li>
-      <li class="trajectory-tile trajectory-photo trajectory-slot" data-photo-slot="instalacion-equipos-1" aria-hidden="true"></li>
+      <li class="trajectory-tile">
+        <figure class="trajectory-photo" data-photo-slot="instalacion-equipos-1">
+          <img src="assets/images/portfolio-c21/REDISTRIBUCION EH INSTALACION DE CUARTO DE MAQUINAS.jpg" alt="Equipos instalados en un cuarto de máquinas" loading="lazy" decoding="async">
+          <figcaption>Redistribución de cuarto de máquinas<span class="trajectory-photo-detail">Instalación, organización y puesta a punto de equipos</span></figcaption>
+        </figure>
+      </li>
       <li class="trajectory-tile trajectory-photo trajectory-slot" data-photo-slot="instalacion-equipos-2" aria-hidden="true"></li>
       <li class="trajectory-tile trajectory-photo trajectory-slot" data-photo-slot="instalacion-equipos-3" aria-hidden="true"></li>
     </ol>
@@ -5951,7 +5348,7 @@ src="assets/images/Calidad21logopng.png" alt="Logo CALIDAD 21" class="nav-logo-i
         <h4>Empresa</h4>
         <ul class="footer-links">
           <li><a href="#why">Quiénes somos</a></li>
-          <li><a href="#portfolio">Proyectos</a></li>
+          <li><a href="#trayectoria">Trayectoria</a></li>
           <li><a href="#products">Productos</a></li>
           <li><a href="#contact">Contacto</a></li>
         </ul>
