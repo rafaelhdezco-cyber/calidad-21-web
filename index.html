@@ -5030,14 +5030,23 @@ section[id]:not(#hero) {
       transform-origin: 0 0;
     }
 
+    #trayectoria .trajectory-intro-square {
+      position: absolute;
+      background: linear-gradient(145deg, #def0fa, #a7cde5);
+    }
+
     #trayectoria .trajectory-intro-title {
       position: absolute;
-      width: 100%;
-      text-align: center;
-      color: var(--royal-dark);
-      font: 600 clamp(1.15rem, 2.9vw, 2.6rem)/1 'DM Sans', sans-serif;
-      transform: translateY(-100%);
-      letter-spacing: .07em;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: radial-gradient(ellipse at center, rgba(7,22,41,.54), rgba(7,22,41,.12));
+      font-family: 'Century Gothic', 'DM Sans', sans-serif;
+      font-size: clamp(1.25rem, calc(var(--intro-square) * .105), 2.6rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -.035em;
+      text-shadow: 0 2px 12px rgba(7,22,41,.62);
     }
 
     #trayectoria .trajectory-copy {
@@ -5859,10 +5868,13 @@ function closeMobile() { mobileNav.classList.remove('open'); }
     const dest = emblem.getBoundingClientRect();
     const navHeight = navbar ? navbar.getBoundingClientRect().height : 0;
     const available = Math.min(region.height, window.innerHeight - navHeight);
-    if (dest.width <= 0 || available < 205) return;
+    const reference = document.getElementById('why');
+    const referenceHeight = Math.min(reference ? reference.getBoundingClientRect().height : region.height, available);
+    // Match the square frame used for the Nosotros introduction.
+    const square = Math.round(Math.min(360, region.width - 44, referenceHeight * .66));
+    if (dest.width <= 0 || square < 140) return;
     const halfCloseWidth = Math.min(282, region.width * .58, available * .48) / 2;
-    // Preserve a subtle zoom-out even on one-column phones.
-    const closeWidth = Math.max(dest.width * 1.06, halfCloseWidth);
+    const closeWidth = Math.min(square * .90, Math.max(dest.width * 1.06, halfCloseWidth));
 
     played = true;
     const layer = document.createElement('div');
@@ -5872,6 +5884,8 @@ function closeMobile() { mobileNav.classList.remove('open'); }
 
     const veil = document.createElement('div');
     veil.className = 'trajectory-intro-veil';
+    const plate = document.createElement('div');
+    plate.className = 'trajectory-intro-square';
     const title = document.createElement('span');
     title.className = 'trajectory-intro-title';
     title.textContent = 'TRAYECTORIA';
@@ -5881,21 +5895,27 @@ function closeMobile() { mobileNav.classList.remove('open'); }
     mark.style.width = dest.width + 'px';
     mark.style.height = dest.height + 'px';
 
+    const squareX = (region.width - square) / 2;
+    const squareY = (referenceHeight - square) / 2;
+    [plate, title].forEach(element => {
+      Object.assign(element.style, { left: squareX + 'px', top: squareY + 'px', width: square + 'px', height: square + 'px' });
+    });
+    title.style.setProperty('--intro-square', square + 'px');
     const scale = closeWidth / dest.width;
     const closeHeight = dest.height * scale;
-    const initialX = (region.width - closeWidth) / 2;
-    const initialY = (available - closeHeight) / 2 + 20;
-    title.style.top = initialY - 18 + 'px';
+    const initialX = squareX + (square - closeWidth) / 2;
+    const initialY = squareY + (square - closeHeight) / 2;
     const move = (x, y, scale) => 'translate3d(' + x + 'px,' + y + 'px,0) scale(' + scale + ')';
     const start = move(initialX, initialY, scale);
     const end = move(dest.left - region.left, dest.top - region.top, 1);
 
-    layer.append(veil, title, mark);
+    layer.append(veil, plate, mark, title);
     section.append(layer);
     tile.classList.add('trajectory-brand-in-motion');
     const animations = [
       mark.animate([{ transform: start }, { transform: start, offset: .46, easing: 'cubic-bezier(.62,.03,.21,1)' }, { transform: end }], { duration: 2080, fill: 'both' }),
       title.animate([{ opacity: 1 }, { opacity: 0 }], { delay: 880, duration: 375, fill: 'both', easing: 'ease-out' }),
+      plate.animate([{ opacity: 1 }, { opacity: 0 }], { delay: 1010, duration: 645, fill: 'both', easing: 'ease-in-out' }),
       veil.animate([{ opacity: 1 }, { opacity: 0 }], { delay: 1010, duration: 800, fill: 'both', easing: 'ease-in-out' }),
       wordmark.animate([{ opacity: 0 }, { opacity: 1 }], { delay: 1780, duration: 300, fill: 'both', easing: 'ease-out' })
     ];
