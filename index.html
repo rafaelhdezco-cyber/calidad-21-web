@@ -3754,6 +3754,95 @@ section[id]:not(#hero) {
 @media (max-width: 640px) {
   section[id]:not(#hero) { scroll-margin-top: 60px; }
 }
+
+/* Mobile rhythm: compact spacing, readable copy and generous tap areas. */
+@media (max-width: 650px) {
+  :root {
+    --phone-caption: .75rem;
+    --phone-body: .875rem;
+    --phone-body-line: 1.45;
+    --phone-control: .875rem;
+    --phone-section-title: clamp(1.625rem, 7vw, 2rem);
+  }
+  section[id]:not(#hero) { scroll-margin-top: 64px; }
+  #navbar, #navbar.scrolled { padding-block: 8px; }
+  #navbar .hamburger {
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+    align-items: center;
+  }
+  .mobile-nav { gap: 8px; padding: 76px 18px 22px; }
+  .mobile-nav a:not(.btn) {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    font-size: 1rem;
+  }
+  .mobile-nav :is(.btn, .mobile-close) { min-height: 44px; min-width: 44px; }
+  .mobile-nav .btn { font-size: var(--phone-control); }
+
+  #hero { min-height: clamp(470px, 75svh, 640px); }
+  #hero .hero-content { padding-block: 86px 34px; }
+  #hero .hero-copy-title { font-size: clamp(2.125rem, 9.6vw, 2.95rem); }
+  #hero .hero-copy-sub {
+    margin-top: 12px;
+    font-size: var(--phone-body);
+    line-height: var(--phone-body-line);
+  }
+  #hero .hero-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 16px;
+  }
+  #hero .hero-actions .btn {
+    min-height: 44px;
+    padding: 8px 5px;
+    font-size: var(--phone-control);
+    white-space: normal;
+    text-align: center;
+  }
+  #hero .hero-actions .btn svg { width: 15px; height: 15px; flex: 0 0 15px; }
+  #hero .hero-stats { margin-top: 18px; gap: 10px; }
+  #hero .hero-stat-num { font-size: 1.75rem; }
+  #hero .hero-stat-label { font-size: var(--phone-caption); }
+
+  #brand-support.brand-support-section { padding-block: 20px; }
+  #brand-support .brand-logo-marquee { height: 254px; }
+  #brand-support .brand-logo-track {
+    grid-template-rows: repeat(4, 53px);
+    grid-auto-columns: 108px;
+    row-gap: 8px;
+    padding-block: 8px;
+  }
+  #brand-support .brand-logo-card { width: 108px; height: 53px; padding: 6px 8px; }
+  #brand-support .brand-logo-card img { max-height: 40px; }
+  #brand-support .brand-support-focus { padding: 22px 12px; }
+  #brand-support .brand-support-eyebrow { font-size: var(--phone-caption); }
+  #brand-support .brand-support-title {
+    margin-bottom: 10px;
+    font-size: var(--phone-section-title);
+    line-height: 1.02;
+  }
+  #brand-support .brand-support-copy {
+    padding-inline: 12px;
+    font-size: var(--phone-body);
+    line-height: var(--phone-body-line);
+  }
+
+  #footer { padding-block: 30px 20px; }
+  #footer .footer-top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 14px;
+    margin-bottom: 20px;
+  }
+  #footer .footer-brand, #footer .footer-col:last-child { grid-column: 1 / -1; }
+  #footer .footer-col h4 { margin-bottom: 6px; font-size: var(--phone-caption); }
+  #footer .footer-links { gap: 6px; }
+  #footer .footer-links a { font-size: var(--phone-body); overflow-wrap: anywhere; }
+  #footer .footer-copy { font-size: var(--phone-caption); }
+}
 </style>
 <script src="assets/js/gsap.min.js"></script>
 </head>
@@ -4165,6 +4254,46 @@ section[id]:not(#hero) {
     @media (min-width: 651px) and (max-height: 780px) {
       #services .service-scene--products { padding-block: var(--service-content-start) 20px; }
     }
+
+    @media (max-width: 650px) {
+      #services .service-scene {
+        min-height: clamp(440px, 68svh, 620px);
+        padding-block-end: 15px;
+      }
+      #services .service-scene--photo .service-scene-image { height: 73%; }
+      #services .service-scene h2 {
+        font-size: var(--phone-section-title);
+        line-height: 1.07;
+      }
+      #services .service-scene h3 { font-size: var(--phone-body); line-height: 1.25; }
+      #services .service-scene p,
+      #services .service-scene-quote { font-size: var(--phone-body); line-height: var(--phone-body-line); }
+      #services .service-scene .label { margin-bottom: 8px; font-size: var(--phone-caption); }
+      #services .service-scene-details { margin-top: 14px; padding-top: 10px; row-gap: 10px; }
+      #services .service-scene-quote {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        margin-top: 0;
+      }
+      #services .service-scene-products { gap: 6px; margin-top: 10px; }
+      #services .service-product-family { gap: 9px; }
+      #services .service-product-family:first-child {
+        grid-template-columns: minmax(0, .65fr) minmax(0, 1.35fr);
+      }
+      #services .service-product-copy .service-product-kicker,
+      #services .service-product-copy .service-product-reference { font-size: var(--phone-caption); }
+      #services .service-scene-controls {
+        width: min(calc(100% - 16px), 520px);
+        gap: 2px;
+        padding-inline: 3px;
+      }
+      #services .service-scene-tab {
+        padding-inline: 2px;
+        font-size: clamp(.75rem, 3.2vw, .875rem);
+        letter-spacing: -.02em;
+      }
+    }
   </style>
   <div class="service-scene-controls" role="group" aria-label="Seleccionar sección de servicios">
     <div class="service-scene-tabs">
@@ -4471,6 +4600,27 @@ section[id]:not(#hero) {
 
       #why .why-photo { width: min(100%, 280px); aspect-ratio: 777 / 1200; }
       #why .why-purpose-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 650px) {
+      #why { padding-block: 26px; }
+      #why .why-section-shell, #why .why-intro { gap: 14px; }
+      #why .why-photo { width: 100%; aspect-ratio: 16 / 10; max-height: 240px; }
+      #why .why-photo img { object-position: 64% 56%; }
+      #why .why-intro-copy h2 {
+        gap: 6px;
+        font-size: var(--phone-section-title);
+      }
+      #why .why-intro-copy h2 br { display: none; }
+      #why .why-intro-metrics { gap: 12px; padding-top: 10px; }
+      #why .why-metric span { font-size: var(--phone-caption); }
+      #why .why-purpose { padding-top: 12px; }
+      #why .why-purpose-grid { gap: 13px; }
+      #why .why-team-copy p,
+      #why .why-purpose-block p {
+        font-size: var(--phone-body);
+        line-height: var(--phone-body-line);
+      }
     }
   </style>
 
@@ -4788,25 +4938,158 @@ section[id]:not(#hero) {
       #trayectoria .trajectory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
-    @media (max-width: 540px) {
-      #trayectoria .trajectory-copy { gap: 7px; padding: clamp(10px, 3vw, 16px); }
-      #trayectoria .trajectory-copy h3 { font-size: clamp(.92rem, 3.7vw, 1.05rem); }
-      #trayectoria .trajectory-copy p { font-size: .84rem; line-height: 1.42; }
-    }
-
     @media (min-width: 981px) and (max-width: 1080px) {
       #trayectoria .trajectory-copy { padding: 15px; }
     }
 
-    @media (max-width: 420px) {
-      #trayectoria .trajectory-copy { gap: 6px; padding: 9px; }
-      #trayectoria .trajectory-copy p { font-size: .8rem; line-height: 1.35; }
-    }
+    #trayectoria .trajectory-grid-hint,
+    #trayectoria .trajectory-open,
+    #trayectoria-reader { display: none; }
 
-    @media (max-width: 389px) {
-      #trayectoria .trajectory-grid { grid-template-columns: minmax(0, 1fr); }
-      #trayectoria .trajectory-copy { padding: 20px; }
-      #trayectoria .trajectory-copy p { font-size: .91rem; line-height: 1.5; }
+    @media (max-width: 650px) {
+      #trayectoria { padding-block: 24px; }
+      #trayectoria .trajectory-content { padding-inline: 10px; }
+      #trayectoria .trajectory-header { margin-bottom: 12px; padding: 11px 7px 0; }
+      #trayectoria .trajectory-header h2 { font-size: var(--phone-section-title); line-height: 1.1; }
+      #trayectoria.trajectory-has-reader .trajectory-grid-hint {
+        display: block;
+        margin-top: 4px;
+        font-size: var(--phone-body);
+        line-height: var(--phone-body-line);
+      }
+      #trayectoria .trajectory-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; }
+      #trayectoria .trajectory-tile { position: relative; }
+      #trayectoria .trajectory-copy {
+        align-content: start;
+        min-block-size: min-content;
+        gap: 5px;
+        padding: 10px 7px;
+      }
+      #trayectoria .trajectory-copy h3 {
+        font-size: clamp(.8125rem, 3.35vw, .9375rem);
+        line-height: 1.22;
+        overflow-wrap: anywhere;
+        hyphens: auto;
+      }
+      #trayectoria .trajectory-copy p {
+        font-size: var(--phone-body);
+        line-height: var(--phone-body-line);
+        overflow-wrap: anywhere;
+      }
+      #trayectoria.trajectory-has-reader .trajectory-copy {
+        min-block-size: 0;
+        padding-bottom: 30px;
+        overflow: hidden;
+      }
+      #trayectoria.trajectory-has-reader .trajectory-copy h3 {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 5;
+        overflow: hidden;
+      }
+      #trayectoria.trajectory-has-reader .trajectory-grid .trajectory-copy p,
+      #trayectoria.trajectory-has-reader .trajectory-grid .trajectory-photo-detail { display: none; }
+      #trayectoria .trajectory-grid .trajectory-photo figcaption {
+        padding: 15px 7px 7px;
+        font-size: var(--phone-caption);
+        line-height: 1.18;
+        overflow-wrap: anywhere;
+      }
+      #trayectoria .trajectory-open {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        display: block;
+        width: 100%;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+      }
+      #trayectoria.trajectory-intro-gated .trajectory-open { visibility: hidden; }
+      #trayectoria .trajectory-open:focus-visible {
+        outline: 2px solid #226aa2;
+        outline-offset: -3px;
+      }
+      #trayectoria .trajectory-open-label {
+        position: absolute;
+        inset: auto 7px 7px;
+        color: #245582;
+        font: 700 var(--phone-caption) / 1.1 'DM Sans', sans-serif;
+        text-align: left;
+      }
+      #trayectoria .trajectory-open-icon {
+        position: absolute;
+        top: 6px;
+        right: 6px;
+        display: grid;
+        place-items: center;
+        width: 23px;
+        height: 23px;
+        background: rgba(15,35,71,.85);
+        color: #fff;
+        font: 500 1rem / 1 'DM Sans', sans-serif;
+      }
+
+      body.trajectory-reader-open { overflow: hidden; }
+      #trayectoria-reader[open] {
+        position: fixed;
+        inset: auto 0 0;
+        display: block;
+        width: 100%;
+        max-width: 520px;
+        max-height: min(88dvh, 740px);
+        margin: 0 auto;
+        padding: 0 0 env(safe-area-inset-bottom);
+        overflow: auto;
+        overscroll-behavior: contain;
+        border: 0;
+        background: #fff;
+        color: var(--royal-dark);
+        box-shadow: 0 -12px 40px rgba(12,32,58,.22);
+      }
+      #trayectoria-reader::backdrop { background: rgba(10,24,47,.57); }
+      #trayectoria .trajectory-reader-bar {
+        position: sticky;
+        z-index: 1;
+        top: 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        min-height: 49px;
+        padding-inline: 16px 10px;
+        border-bottom: 1px solid #e2e9f0;
+        background: #fff;
+        font-size: var(--phone-body);
+        font-weight: 700;
+      }
+      #trayectoria .trajectory-reader-close {
+        display: grid;
+        place-items: center;
+        min-width: 44px;
+        min-height: 44px;
+        border: 0;
+        background: transparent;
+        color: var(--royal-dark);
+        font: 400 1.5rem / 1 'DM Sans', sans-serif;
+        cursor: pointer;
+      }
+      #trayectoria .trajectory-reader-body { padding: 16px 16px 20px; }
+      #trayectoria .trajectory-reader-body h3 {
+        margin: 0 0 8px;
+        font: 700 1.125rem / 1.25 'DM Sans', sans-serif;
+        overflow-wrap: anywhere;
+      }
+      #trayectoria .trajectory-reader-body p { font-size: .9375rem; line-height: 1.55; }
+      #trayectoria .trajectory-reader-image {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: 58svh;
+        margin-bottom: 12px;
+        object-fit: contain;
+        background: #eef3f7;
+      }
+      #trayectoria-reader .trajectory-chemical-studio { aspect-ratio: 4 / 3; margin-bottom: 12px; }
     }
   </style>
   <script>
@@ -4827,6 +5110,7 @@ section[id]:not(#hero) {
   <div class="container trajectory-content">
     <header class="trajectory-header">
       <h2 id="trayectoria-title">Trayectoria</h2>
+      <p class="trajectory-grid-hint">Toca una ficha para ampliarla.</p>
     </header>
     <ol class="trajectory-grid">
       <li class="trajectory-tile trajectory-copy">
@@ -5037,6 +5321,16 @@ section[id]:not(#hero) {
       <li class="trajectory-tile trajectory-photo trajectory-slot" data-photo-slot="instalacion-equipos-3" aria-hidden="true"></li>
     </ol>
   </div>
+  <dialog id="trayectoria-reader" aria-labelledby="trajectory-reader-title">
+    <div class="trajectory-reader-bar">
+      <span>Trayectoria</span>
+      <button type="button" class="trajectory-reader-close" aria-label="Cerrar ficha">×</button>
+    </div>
+    <div class="trajectory-reader-body">
+      <h3 id="trajectory-reader-title"></h3>
+      <div class="trajectory-reader-content"></div>
+    </div>
+  </dialog>
 </section>
 
 <!-- ─── CONTACT ─── -->
@@ -5302,6 +5596,22 @@ section[id]:not(#hero) {
       #contact .contact-form-wrap { padding: 11px 12px; }
       #contact .form-group { margin-bottom: 9px; }
       #contact .form-group textarea { height: clamp(68px, 8.5svh, 83px); }
+    }
+
+    @media (max-width: 650px) {
+      #contact.section { padding-block: 18px; scroll-margin-top: 64px; }
+      #contact .contact-grid { gap: 14px; }
+      #contact .contact-info h2 { font-size: var(--phone-section-title); }
+      #contact .contact-info .contact-intro,
+      #contact .contact-detail dd, #contact .form-group label, #contact .form-submit {
+        font-size: var(--phone-body);
+        line-height: var(--phone-body-line);
+      }
+      #contact .contact-detail dt,
+      #contact .contact-social-heading, #contact .form-note { font-size: var(--phone-caption); }
+      #contact .contact-form-wrap { padding: 12px; }
+      #contact .form-group { margin-bottom: 8px; }
+      #contact .form-group :is(input, select, textarea) { font-size: 1rem; }
     }
   </style>
   <div class="container">
@@ -6066,6 +6376,93 @@ function closeMobile() { mobileNav.classList.remove('open'); }
   reducedMotion.addEventListener('change', queueUpdate);
   if (window.ResizeObserver) new ResizeObserver(queueUpdate).observe(grid);
   update();
+})();
+
+(function initTrajectoryReader() {
+  const section = document.getElementById('trayectoria');
+  const grid = section?.querySelector('.trajectory-grid');
+  const dialog = document.getElementById('trayectoria-reader');
+  if (!grid || typeof dialog?.showModal !== 'function') return;
+
+  const mobile = window.matchMedia('(max-width: 650px)');
+  const title = dialog.querySelector('#trajectory-reader-title');
+  const content = dialog.querySelector('.trajectory-reader-content');
+  const close = dialog.querySelector('.trajectory-reader-close');
+  let opener;
+
+  function openEntry(button, name, copy, photo) {
+    if (!mobile.matches || dialog.open || section.classList.contains('trajectory-intro-gated')) return;
+    opener = button;
+    title.textContent = name;
+    content.replaceChildren();
+    const image = photo?.querySelector(':scope > img');
+    if (image) {
+      const expanded = document.createElement('img');
+      expanded.className = 'trajectory-reader-image';
+      expanded.src = image.currentSrc || image.src;
+      expanded.alt = image.alt;
+      content.append(expanded);
+    } else if (photo?.classList.contains('trajectory-chemical-studio')) {
+      const expanded = photo.cloneNode(true);
+      expanded.style.setProperty('--trajectory-reveal', '1');
+      content.append(expanded);
+    }
+    if (copy) content.append(copy.cloneNode(true));
+    dialog.showModal();
+    document.body.classList.add('trajectory-reader-open');
+    dialog.scrollTop = 0;
+    close.focus({ preventScroll: true });
+  }
+
+  function setup() {
+    if (!mobile.matches) {
+      if (dialog.open) dialog.close();
+      return;
+    }
+    if (section.classList.contains('trajectory-has-reader')) return;
+
+    for (const tile of grid.children) {
+      const heading = tile.querySelector(':scope > h3');
+      const photo = tile.querySelector(':scope > figure.trajectory-photo');
+      if (!heading && !photo) continue;
+      const caption = photo?.querySelector('figcaption');
+      const captionText = caption && Array.from(caption.childNodes)
+        .filter(node => node.nodeType === Node.TEXT_NODE).map(node => node.textContent).join('').trim();
+      const name = heading?.textContent.trim() || captionText || photo?.getAttribute('aria-label') ||
+        photo?.querySelector('img')?.alt || 'Foto de Trayectoria';
+      const paragraph = heading
+        ? tile.querySelector(':scope > p')
+        : caption?.querySelector('.trajectory-photo-detail');
+      let copy = paragraph;
+      if (copy && copy.tagName !== 'P') {
+        copy = document.createElement('p');
+        copy.textContent = paragraph.textContent;
+      }
+
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'trajectory-open';
+      button.setAttribute('aria-haspopup', 'dialog');
+      button.setAttribute('aria-label', (heading ? 'Leer ficha: ' : 'Ampliar foto: ') + name);
+      const hint = document.createElement('span');
+      hint.className = heading ? 'trajectory-open-label' : 'trajectory-open-icon';
+      hint.setAttribute('aria-hidden', 'true');
+      hint.textContent = heading ? 'Leer más' : '+';
+      button.append(hint);
+      button.addEventListener('click', () => openEntry(button, name, copy, photo));
+      tile.append(button);
+    }
+    section.classList.add('trajectory-has-reader');
+  }
+
+  close.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => {
+    document.body.classList.remove('trajectory-reader-open');
+    if (mobile.matches) opener?.focus({ preventScroll: true });
+    opener = undefined;
+  });
+  mobile.addEventListener('change', setup);
+  setup();
 })();
 
 (function initServiceScenes() {
