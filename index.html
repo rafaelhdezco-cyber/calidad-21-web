@@ -3846,12 +3846,12 @@ section[id]:not(#hero) {
 
 /* On upright phones the brand header sits above the moving logos, not over them. */
 @media (max-width: 650px) and (orientation: portrait) {
-  #brand-support.brand-support-section { padding-block: 21px 16px; }
+  #brand-support.brand-support-section { padding-block: clamp(31px, 6svh, 58px) 24px; }
   #brand-support.brand-support-section::after { display: none; }
   #brand-support .brand-support-inner {
     display: flex;
     flex-direction: column;
-    gap: 13px;
+    gap: clamp(21px, 4svh, 42px);
     padding: 0;
   }
   #brand-support .brand-support-focus {
@@ -3861,16 +3861,16 @@ section[id]:not(#hero) {
     width: 100%;
     padding: 0 18px;
     transform: none;
-    text-align: left;
+    text-align: center;
   }
   #brand-support .brand-support-focus::before { display: none; }
   #brand-support .brand-support-title { margin-bottom: 7px; }
-  #brand-support .brand-support-copy { max-width: 38ch; margin: 0; padding: 0; }
+  #brand-support .brand-support-copy { max-width: 34ch; margin: 0 auto; padding: 0; }
   #brand-support .brand-logo-marquee { height: auto; }
   #brand-support .brand-logo-marquee::before,
   #brand-support .brand-logo-marquee::after { width: 13px; }
   #brand-support .brand-logo-track {
-    grid-template-rows: repeat(2, 58px);
+    grid-template-rows: repeat(4, 58px);
     grid-auto-columns: 108px;
     gap: 8px 18px;
     padding-block: 7px 10px;
@@ -4350,7 +4350,7 @@ section[id]:not(#hero) {
       #services > .service-scene-controls { display: none; }
       #services .service-mobile-carousel {
         display: grid;
-        grid-template-rows: 46px minmax(0, 1fr) 48px;
+        grid-template-rows: 46px minmax(0, 1fr);
         height: calc(100svh - var(--mobile-services-offset, 64px));
         min-height: 0;
         color: #132949;
@@ -4445,9 +4445,10 @@ section[id]:not(#hero) {
         display: inline-flex;
         justify-content: center;
         align-items: center;
-        min-height: 44px;
-        margin-top: 9px;
-        padding: 6px 21px;
+        position: relative;
+        min-height: 36px;
+        margin-top: 8px;
+        padding: 4px 16px;
         border-radius: 999px;
         color: #fff;
         background: #006dc1;
@@ -4458,6 +4459,7 @@ section[id]:not(#hero) {
         outline: 2px solid #3285bf;
         outline-offset: -2px;
       }
+      #services .service-mobile-cta::after { content: ''; position: absolute; inset: -4px 0; }
       #services .service-mobile-panel--story {
         grid-template-rows: auto minmax(0,1fr) auto;
         background: linear-gradient(#f9fcff 0%, #e5eef4 25%, #11253b 83%, #0d2035 100%);
@@ -4536,98 +4538,51 @@ section[id]:not(#hero) {
         object-fit: contain;
         clip-path: var(--pack-outline);
       }
-      #services .service-mobile-accessories {
-        width: min(100%, 500px);
-        width: min(100%, 500px, 160cqh);
-        height: min(100%, 325px);
-        aspect-ratio: auto;
+      #services .service-mobile-panel--photo {
+        background: linear-gradient(180deg, #fff 0%, #f6faff 25%, #dbe8f3 65%, #e4eff8 100%);
       }
-      #services .service-mobile-accessories img {
-        position: absolute;
+      #services .service-mobile-panel--photo .service-mobile-product-art {
+        align-items: end;
+      }
+      #services .service-mobile-product-photo {
         display: block;
-        object-fit: contain;
-        max-height: 68%;
+        width: min(100%, 540px);
+        width: min(100%, 540px, 80cqh);
         height: auto;
-        filter: drop-shadow(0 5px 5px rgba(23,49,70,.20));
-      }
-      #services .service-mobile-accessories .service-accessory-analyzer { width: 39%; top: 1%; left: -3%; transform: rotate(-7deg); }
-      #services .service-mobile-accessories .service-accessory-net { width: 47%; top: 2%; right: -11%; transform: rotate(14deg); }
-      #services .service-mobile-accessories .service-accessory-brush { width: 41%; top: 1%; left: 34%; transform: rotate(-9deg); }
-      #services .service-mobile-accessories .service-accessory-hose { width: 55%; bottom: 0; left: -10%; }
-      #services .service-mobile-accessories .service-accessory-robot { width: 54%; bottom: -4%; right: -6%; }
-      #services .service-mobile-accessories .service-accessory-head { width: 38%; bottom: 3%; left: 36%; z-index: 2; }
-      #services .service-mobile-product-art .service-product-montage {
-        width: min(100%, 460px);
-        height: min(75%, 320px);
-        max-width: none;
-        margin: 0 auto 5%;
-        align-self: end;
+        max-height: 100%;
+        object-fit: contain;
+        mask-image: linear-gradient(to bottom, transparent, #000 9%, #000 96%, transparent),
+                    linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+        mask-composite: intersect;
       }
 
-      #services .service-mobile-player {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) 44px;
-        gap: 4px;
-        align-items: center;
-        width: min(100%, 520px);
-        margin-inline: auto;
-        padding-inline: 6px 78px;
-        background: #fff;
-      }
-      #services .service-mobile-dots { display: flex; justify-content: center; align-items: center; min-width: 0; }
-      #services :is(.service-mobile-step, .service-mobile-play) {
-        display: grid;
+      #services #service-mobile-accesorios {
+        grid-template: minmax(0,1fr) / minmax(0,1fr);
         place-items: center;
-        height: 44px;
-        border: 0;
-        background: transparent;
-        cursor: pointer;
       }
-      #services .service-mobile-step {
-        flex: 0 1 clamp(24px, 8vw, 36px);
-        min-width: 20px;
-        padding: 0;
-        transition: flex-basis .26s cubic-bezier(.35,.8,.2,1);
+      #services #service-mobile-accesorios > * { grid-area: 1 / 1; }
+      #services #service-mobile-accesorios .service-mobile-product-art {
+        width: 100%;
+        height: 100%;
+        place-items: center;
       }
-      #services .service-mobile-step[aria-current="true"] { flex-basis: 47px; min-width: 39px; }
-      #services .service-mobile-step span {
-        position: relative;
-        width: 6px;
-        height: 6px;
-        overflow: hidden;
-        border-radius: 99px;
-        background: #818895;
-        transition: width .26s ease-out, height .26s ease-out;
+      #services #service-mobile-accesorios .service-mobile-heading {
+        width: min(68%, 265px);
+        padding: 6px 0;
+        align-self: center;
+        isolation: isolate;
       }
-      #services .service-mobile-step[aria-current="true"] span { width: 36px; height: 8px; background: #bbc1c9; }
-      #services .service-mobile-step[aria-current="true"] span::before {
+      #services #service-mobile-accesorios .service-mobile-heading::before {
         content: '';
         position: absolute;
-        inset: 0;
-        border-radius: 99px;
-        background: #0e213b;
-        transform-origin: left center;
-        transform: scaleX(calc(.22 + .78 * var(--service-mobile-progress, 0)));
+        z-index: -1;
+        inset: -14px -22px;
+        background: radial-gradient(ellipse at center, rgba(244,250,255,.93) 20%, rgba(240,248,255,.67) 51%, transparent 76%);
+        pointer-events: none;
       }
-      #services .service-mobile-play { width: 44px; }
-      #services .service-mobile-play span {
-        display: grid;
-        place-items: center;
-        width: 30px;
-        height: 30px;
-        border-radius: 50%;
-        background: #e9edf1;
-      }
-      #services .service-mobile-play span::before {
-        content: '';
-        width: 10px;
-        height: 11px;
-        background: #45576e;
-        clip-path: polygon(18% 0, 100% 50%, 18% 100%);
-      }
-      #services .service-mobile-play[data-running="true"] span::before {
-        clip-path: polygon(0 0, 36% 0, 36% 100%, 0 100%, 0 0, 64% 0, 100% 0, 100% 100%, 64% 100%, 64% 0);
-      }
+      #services #service-mobile-accesorios h2 { font-size: clamp(1.25rem, 5.6vw, 1.72rem); }
+      #services #service-mobile-accesorios .service-mobile-description { line-height: 1.3; }
+
     }
     @media (max-width: 650px) and (max-height: 650px) {
       #services .service-mobile-heading { padding-block-start: 10px; }
@@ -4640,7 +4595,7 @@ section[id]:not(#hero) {
       #services .service-mobile-story-info { padding-bottom: 9px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      #services :is(.service-mobile-group, .service-mobile-group-pill, .service-mobile-step, .service-mobile-step span) { transition: none; }
+      #services :is(.service-mobile-group, .service-mobile-group-pill) { transition: none; }
     }
   </style>
   <div class="service-scene-controls" role="group" aria-label="Seleccionar sección de servicios">
@@ -4757,7 +4712,7 @@ section[id]:not(#hero) {
       <button class="service-mobile-group" type="button" data-first-slide="3" aria-pressed="false">Productos</button>
       <button class="service-mobile-group" type="button" data-first-slide="6" aria-pressed="false">Remodelación</button>
     </div>
-    <div class="service-mobile-stage">
+    <div class="service-mobile-stage" role="group" aria-label="Láminas de servicios y productos" tabindex="0">
         <article id="service-mobile-polizas" class="service-mobile-panel service-mobile-panel--story" data-group="0" aria-labelledby="service-mobile-title-polizas">
           <div class="service-mobile-story-art" style="--story-focus:56%">
             <img src="assets/images/SERVICIOS/MOVIL/bruno-movil-polizas.webp" width="960" height="768" alt="BRUNO revisa su lista de mantenimiento junto a la piscina." decoding="async" loading="lazy">
@@ -4768,7 +4723,7 @@ section[id]:not(#hero) {
           </div>
           <div class="service-mobile-story-info">
             <p class="service-mobile-description">Visitas programadas, reportes y atención prioritaria para cuidar tu piscina o fuente todo el año.</p>
-            <a class="service-mobile-cta" href="https://wa.me/5215550602915?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20P%C3%B3lizas%20Anuales%20de%20CALIDAD%2021." target="_blank" rel="noopener noreferrer">Consultar pólizas</a>
+            <a class="service-mobile-cta" href="https://wa.me/5215550602915?text=Hola%2C%20quisiera%20solicitar%20una%20cotizaci%C3%B3n%20de%20las%20p%C3%B3lizas%20anuales%20con%20CALIDAD%2021." target="_blank" rel="noopener noreferrer">Cotizar</a>
           </div>
         </article>
         <article id="service-mobile-evaluacion" class="service-mobile-panel service-mobile-panel--story" data-group="0" aria-labelledby="service-mobile-title-evaluacion" hidden>
@@ -4781,6 +4736,7 @@ section[id]:not(#hero) {
           </div>
           <div class="service-mobile-story-info">
             <p class="service-mobile-description">Revisamos sistemas hidráulicos, eléctricos y equipos. Detectamos riesgos y priorizamos las correcciones.</p>
+            <a class="service-mobile-cta" href="https://wa.me/5215550602915?text=Hola%2C%20quisiera%20solicitar%20una%20cotizaci%C3%B3n%20de%20evaluaci%C3%B3n%20de%20instalaciones%20con%20CALIDAD%2021." target="_blank" rel="noopener noreferrer">Cotizar</a>
           </div>
         </article>
         <article id="service-mobile-mantenimiento" class="service-mobile-panel service-mobile-panel--story" data-group="0" aria-labelledby="service-mobile-title-mantenimiento" hidden>
@@ -4793,6 +4749,7 @@ section[id]:not(#hero) {
           </div>
           <div class="service-mobile-story-info">
             <p class="service-mobile-description">Diagnosticamos y reparamos bombas, filtros, calentadores y cloradores. Verificamos su funcionamiento.</p>
+            <a class="service-mobile-cta" href="https://wa.me/5215550602915?text=Hola%2C%20quisiera%20solicitar%20una%20cotizaci%C3%B3n%20de%20mantenimiento%20y%20reparaci%C3%B3n%20con%20CALIDAD%2021." target="_blank" rel="noopener noreferrer">Cotizar</a>
           </div>
         </article>
         <article id="service-mobile-quimicos" class="service-mobile-panel service-mobile-panel--product" data-group="1" aria-labelledby="service-mobile-title-quimicos" hidden>
@@ -4805,47 +4762,35 @@ section[id]:not(#hero) {
           </div>
           <div class="service-mobile-product-art">
             <div class="service-mobile-gallery service-mobile-packstage" aria-label="Selección de químicos de CALIDAD 21">
-              <div class="service-mobile-pack" style="--pack-x:-3%;--pack-y:27%;--pack-size:45%;--pack-outline:polygon(14% 28.3%,15% 21.2%,17.1% 14.8%,19.5% 11.4%,23.1% 8.6%,34.5% 6.2%,47.9% 5.5%,62.6% 6.4%,71.2% 8.1%,76% 8.1%,80.2% 9%,82.9% 11.2%,83.8% 15.5%,86% 24%,87.9% 30.5%,87.6% 37.6%,86% 48.8%,84.8% 63.3%,83.6% 76.4%,83.3% 83.1%,81.2% 88.1%,78.3% 91.2%,74% 94%,66.7% 95.5%,54.3% 96.4%,39.8% 96.9%,31.9% 96.4%,26.4% 94.3%,22.6% 91%,20.5% 85.5%,19.3% 77.6%,17.9% 64.8%,16.7% 55%,15.2% 42.6%,14.3% 34.5%)"><img src="assets/images/SERVICIOS/ESCENAS/algisol.png" width="420" height="420" alt="Algisol" loading="lazy" decoding="async"></div>
-              <div class="service-mobile-pack" style="--pack-x:23%;--pack-y:30%;--pack-size:48%;--pack-outline:polygon(19.8% 8.8%,23.3% 7.1%,31% 5.7%,42.9% 5%,55.2% 5%,67.9% 6%,76.7% 7.1%,79.8% 8.8%,79.8% 13.8%,77.6% 17.1%,79.3% 19.8%,78.8% 26.4%,77.4% 29.3%,75.7% 32.6%,73.1% 63.1%,71.4% 78.6%,70.5% 86.2%,68.8% 89%,65.2% 91.7%,57.9% 94%,51% 94.8%,42.1% 94.5%,34.5% 91.9%,31% 89%,29% 85.5%,27.9% 73.8%,26% 56.2%,24.5% 40.7%,23.6% 32.9%,21% 29%,20.2% 26%,20.5% 20%,22.6% 17.1%,20% 14%)"><img src="assets/images/SERVICIOS/ESCENAS/hit-ok.png" width="420" height="420" alt="Hit OK" loading="lazy" decoding="async"></div>
-              <div class="service-mobile-pack" style="--pack-x:57%;--pack-y:24%;--pack-size:43%;--pack-outline:polygon(31% 4.2%,21% 5.6%,16.3% 8.3%,16% 12.5%,16% 20.8%,19.4% 26%,20.7% 37.5%,22.4% 56.2%,24.3% 75%,25.1% 81.2%,27% 86.5%,30% 89.6%,38% 93.8%,45% 95.4%,57.4% 95.4%,63.7% 93.8%,71.4% 89.6%,74.1% 86.5%,75.9% 81.2%,78.5% 62.5%,80.7% 43.8%,82.2% 31.2%,85.3% 26%,86.6% 20.8%,87% 12.5%,85.3% 8.3%,76% 5.6%,64% 4.2%)"><img src="assets/images/trayectoria/quimicos-subir-ph.jpg" width="480" height="480" alt="Subir pH de Biolim" loading="lazy" decoding="async"></div>
-              <div class="service-mobile-pack" style="--pack-x:65%;--pack-y:10%;--pack-size:40%;--pack-outline:polygon(43.5% 3.8%,43.1% 4.2%,43.5% 8.3%,42.4% 12.5%,37.8% 20.8%,31.5% 31.2%,28.6% 37.5%,28.4% 43.8%,29.1% 50%,29.7% 62.5%,30.3% 81.2%,31.5% 86.5%,33.4% 89.6%,38.6% 93.8%,43% 95.4%,57.4% 95.4%,62.3% 93.8%,67.2% 89.6%,68.9% 86.5%,70.1% 81.2%,70.3% 62.5%,70.6% 50%,70.9% 43.8%,70.7% 37.5%,67.8% 31.2%,61.5% 20.8%,56.7% 12.5%,54.6% 8.3%,54.6% 4.2%,54.3% 3.8%)"><img src="assets/images/trayectoria/quimicos-algisol-galon.jpg" width="480" height="480" alt="Algisol de un galón" loading="lazy" decoding="async"></div>
-              <div class="service-mobile-pack" style="--pack-x:27%;--pack-y:3%;--pack-size:51%;--pack-outline:polygon(43.2% 5.6%,28% 6.7%,19.1% 8.3%,17.4% 10.4%,17.6% 20.8%,20.5% 26%,21.8% 37.5%,23.4% 56.2%,24.9% 75%,25.5% 81.2%,27.6% 86.5%,31.3% 89.6%,37% 92.1%,45% 93.8%,57.2% 93.8%,65% 92.1%,70.5% 89.6%,74.3% 86.5%,76.6% 81.2%,77.2% 75%,79.1% 56.2%,80.7% 37.5%,82.2% 26%,85.3% 20.8%,85.1% 10.4%,82.8% 8.3%,72.4% 6.7%,53% 5.6%)"><img src="assets/images/trayectoria/quimicos-tricloro.jpg" width="480" height="480" alt="Tricloro de Biolim" loading="lazy" decoding="async"></div>
-              <div class="service-mobile-pack" style="--pack-x:6%;--pack-y:3%;--pack-size:35%;--pack-outline:polygon(20.7% 15%,23.3% 11.7%,28.1% 10%,35.7% 8.8%,44.3% 8.3%,54.8% 8.3%,64.3% 8.6%,72.6% 10.2%,76.7% 11.7%,79.3% 14.5%,79.5% 17.9%,78.6% 22.9%,78.3% 32.6%,77.1% 52.1%,76.2% 69.3%,75.2% 81.2%,73.6% 85.5%,70.5% 88.6%,65.7% 91.4%,58.6% 93.1%,50% 93.6%,42.1% 93.1%,35.2% 91.7%,29.3% 88.8%,26.7% 86%,24.8% 81.9%,23.8% 73.8%,23.1% 62.4%,22.4% 49.3%,21.9% 37.9%,21.2% 28.3%,20.7% 23.1%)"><img src="assets/images/SERVICIOS/ESCENAS/shock-correctivo.png" width="420" height="420" alt="Shock Correctivo" loading="lazy" decoding="async"></div>
+              <div class="service-mobile-pack" style="--pack-x:-5%;--pack-y:33%;--pack-size:40%;--pack-outline:polygon(14% 28.3%,15% 21.2%,17.1% 14.8%,19.5% 11.4%,23.1% 8.6%,34.5% 6.2%,47.9% 5.5%,62.6% 6.4%,71.2% 8.1%,76% 8.1%,80.2% 9%,82.9% 11.2%,83.8% 15.5%,86% 24%,87.9% 30.5%,87.6% 37.6%,86% 48.8%,84.8% 63.3%,83.6% 76.4%,83.3% 83.1%,81.2% 88.1%,78.3% 91.2%,74% 94%,66.7% 95.5%,54.3% 96.4%,39.8% 96.9%,31.9% 96.4%,26.4% 94.3%,22.6% 91%,20.5% 85.5%,19.3% 77.6%,17.9% 64.8%,16.7% 55%,15.2% 42.6%,14.3% 34.5%)"><img src="assets/images/SERVICIOS/ESCENAS/algisol.png" width="420" height="420" alt="Algisol" loading="lazy" decoding="async"></div>
+              <div class="service-mobile-pack" style="--pack-x:11%;--pack-y:18%;--pack-size:42%;--pack-outline:polygon(19.8% 8.8%,23.3% 7.1%,31% 5.7%,42.9% 5%,55.2% 5%,67.9% 6%,76.7% 7.1%,79.8% 8.8%,79.8% 13.8%,77.6% 17.1%,79.3% 19.8%,78.8% 26.4%,77.4% 29.3%,75.7% 32.6%,73.1% 63.1%,71.4% 78.6%,70.5% 86.2%,68.8% 89%,65.2% 91.7%,57.9% 94%,51% 94.8%,42.1% 94.5%,34.5% 91.9%,31% 89%,29% 85.5%,27.9% 73.8%,26% 56.2%,24.5% 40.7%,23.6% 32.9%,21% 29%,20.2% 26%,20.5% 20%,22.6% 17.1%,20% 14%)"><img src="assets/images/SERVICIOS/ESCENAS/hit-ok.png" width="420" height="420" alt="Hit OK" loading="lazy" decoding="async"></div>
+              <div class="service-mobile-pack" style="--pack-x:64%;--pack-y:34%;--pack-size:39%;--pack-outline:polygon(31% 4.2%,21% 5.6%,16.3% 8.3%,16% 12.5%,16% 20.8%,19.4% 26%,20.7% 37.5%,22.4% 56.2%,24.3% 75%,25.1% 81.2%,27% 86.5%,30% 89.6%,38% 93.8%,45% 95.4%,57.4% 95.4%,63.7% 93.8%,71.4% 89.6%,74.1% 86.5%,75.9% 81.2%,78.5% 62.5%,80.7% 43.8%,82.2% 31.2%,85.3% 26%,86.6% 20.8%,87% 12.5%,85.3% 8.3%,76% 5.6%,64% 4.2%)"><img src="assets/images/trayectoria/quimicos-subir-ph.jpg" width="480" height="480" alt="Subir pH de Biolim" loading="lazy" decoding="async"></div>
+              <div class="service-mobile-pack" style="--pack-x:49%;--pack-y:17%;--pack-size:44%;--pack-outline:polygon(43.5% 3.8%,43.1% 4.2%,43.5% 8.3%,42.4% 12.5%,37.8% 20.8%,31.5% 31.2%,28.6% 37.5%,28.4% 43.8%,29.1% 50%,29.7% 62.5%,30.3% 81.2%,31.5% 86.5%,33.4% 89.6%,38.6% 93.8%,43% 95.4%,57.4% 95.4%,62.3% 93.8%,67.2% 89.6%,68.9% 86.5%,70.1% 81.2%,70.3% 62.5%,70.6% 50%,70.9% 43.8%,70.7% 37.5%,67.8% 31.2%,61.5% 20.8%,56.7% 12.5%,54.6% 8.3%,54.6% 4.2%,54.3% 3.8%)"><img src="assets/images/trayectoria/quimicos-algisol-galon.jpg" width="480" height="480" alt="Algisol de un galón" loading="lazy" decoding="async"></div>
+              <div class="service-mobile-pack" style="--pack-x:23%;--pack-y:3%;--pack-size:54%;--pack-outline:polygon(43.2% 5.6%,28% 6.7%,19.1% 8.3%,17.4% 10.4%,17.6% 20.8%,20.5% 26%,21.8% 37.5%,23.4% 56.2%,24.9% 75%,25.5% 81.2%,27.6% 86.5%,31.3% 89.6%,37% 92.1%,45% 93.8%,57.2% 93.8%,65% 92.1%,70.5% 89.6%,74.3% 86.5%,76.6% 81.2%,77.2% 75%,79.1% 56.2%,80.7% 37.5%,82.2% 26%,85.3% 20.8%,85.1% 10.4%,82.8% 8.3%,72.4% 6.7%,53% 5.6%)"><img src="assets/images/trayectoria/quimicos-tricloro.jpg" width="480" height="480" alt="Tricloro de Biolim" loading="lazy" decoding="async"></div>
+              <div class="service-mobile-pack" style="--pack-x:16%;--pack-y:2%;--pack-size:27%;--pack-outline:polygon(20.7% 15%,23.3% 11.7%,28.1% 10%,35.7% 8.8%,44.3% 8.3%,54.8% 8.3%,64.3% 8.6%,72.6% 10.2%,76.7% 11.7%,79.3% 14.5%,79.5% 17.9%,78.6% 22.9%,78.3% 32.6%,77.1% 52.1%,76.2% 69.3%,75.2% 81.2%,73.6% 85.5%,70.5% 88.6%,65.7% 91.4%,58.6% 93.1%,50% 93.6%,42.1% 93.1%,35.2% 91.7%,29.3% 88.8%,26.7% 86%,24.8% 81.9%,23.8% 73.8%,23.1% 62.4%,22.4% 49.3%,21.9% 37.9%,21.2% 28.3%,20.7% 23.1%)"><img src="assets/images/SERVICIOS/ESCENAS/shock-correctivo.png" width="420" height="420" alt="Shock Correctivo" loading="lazy" decoding="async"></div>
             </div>
           </div>
         </article>
-        <article id="service-mobile-accesorios" class="service-mobile-panel service-mobile-panel--product" data-group="1" aria-labelledby="service-mobile-title-accesorios" hidden>
+        <article id="service-mobile-accesorios" class="service-mobile-panel service-mobile-panel--product service-mobile-panel--photo" data-group="1" aria-labelledby="service-mobile-title-accesorios" hidden>
           <div class="service-mobile-heading">
             <p class="service-mobile-kicker">Accesorios</p>
             <h2 id="service-mobile-title-accesorios">Todo para una limpieza eficiente.</h2>
             <p class="service-mobile-description">Redes, cepillos, analizadores y equipos de aspirado y limpieza automática.</p>
+            <a class="service-mobile-cta" href="https://wa.me/5215550602915?text=Hola%2C%20quisiera%20solicitar%20una%20cotizaci%C3%B3n%20de%20accesorios%20para%20piscina%20con%20CALIDAD%2021." target="_blank" rel="noopener noreferrer">Cotizar</a>
           </div>
           <div class="service-mobile-product-art">
-            <div class="service-mobile-gallery service-mobile-accessories" aria-label="Selección de accesorios para piscinas">
-              <img class="service-accessory-net" src="assets/images/SERVICIOS/ESCENAS/red.png" alt="Red para piscina" width="465" height="465" decoding="async" loading="lazy">
-              <img class="service-accessory-brush" src="assets/images/SERVICIOS/ESCENAS/cepillo.png" alt="Cepillo para piscina" width="435" height="209" decoding="async" loading="lazy">
-              <img class="service-accessory-hose" src="assets/images/SERVICIOS/ESCENAS/manguera.png" alt="Manguera de aspirado" width="520" height="442" decoding="async" loading="lazy">
-              <img class="service-accessory-analyzer" src="assets/images/SERVICIOS/ESCENAS/analizador.png" alt="Analizador de agua" width="360" height="299" decoding="async" loading="lazy">
-              <img class="service-accessory-robot" src="assets/images/SERVICIOS/ESCENAS/robot.png" alt="Robot Polaris" width="540" height="540" decoding="async" loading="lazy">
-              <img class="service-accessory-head" src="assets/images/SERVICIOS/ESCENAS/cabezal.png" alt="Cabezal de aspirado" width="400" height="230" decoding="async" loading="lazy">
-            </div>
+            <img class="service-mobile-product-photo" src="assets/images/SERVICIOS/MOVIL/accesorios-movil-estudio.webp" alt="Accesorios para piscina: red, cepillo, kit de análisis, manguera y equipos de limpieza." width="1122" height="1402" loading="lazy" decoding="async">
           </div>
         </article>
-        <article id="service-mobile-equipos" class="service-mobile-panel service-mobile-panel--product" data-group="1" aria-labelledby="service-mobile-title-equipos" hidden>
+        <article id="service-mobile-equipos" class="service-mobile-panel service-mobile-panel--product service-mobile-panel--photo" data-group="1" aria-labelledby="service-mobile-title-equipos" hidden>
           <div class="service-mobile-heading">
             <p class="service-mobile-kicker">Equipos</p>
             <h2 id="service-mobile-title-equipos">Equipos que hacen la diferencia.</h2>
             <p class="service-mobile-description">Bombas, filtros, calentadores y cloradores. Te orientamos según la capacidad, el consumo y la compatibilidad.</p>
+            <a class="service-mobile-cta" href="https://wa.me/5215550602915?text=Hola%2C%20quisiera%20solicitar%20una%20cotizaci%C3%B3n%20de%20equipos%20para%20piscina%20con%20CALIDAD%2021." target="_blank" rel="noopener noreferrer">Cotizar</a>
           </div>
           <div class="service-mobile-product-art">
-            <div class="service-product-montage service-montage--equipment">
-              <div class="service-equipment-stage">
-                <img class="service-equipment-heat" src="assets/images/SERVICIOS/ESCENAS/bomba-calor-estudio.webp" alt="Bomba de calor Hayward" width="569" height="640" decoding="async" loading="lazy">
-                <img class="service-equipment-filter" src="assets/images/SERVICIOS/ESCENAS/filtro-estudio.webp" alt="Filtro Hayward" width="333" height="640" decoding="async" loading="lazy">
-                <img class="service-equipment-chlorinator" src="assets/images/SERVICIOS/ESCENAS/clorador-estudio.webp" alt="Clorador Pentair" width="205" height="640" decoding="async" loading="lazy">
-                <img class="service-equipment-motor" src="assets/images/SERVICIOS/ESCENAS/motobomba-estudio.webp" alt="Motobomba Hayward" width="640" height="429" decoding="async" loading="lazy">
-              </div>
-            </div>
+            <img class="service-mobile-product-photo" src="assets/images/SERVICIOS/MOVIL/equipos-movil-estudio.webp" alt="Bomba de calor, filtro, motobomba y clorador para piscina." width="1122" height="1402" loading="lazy" decoding="async">
           </div>
         </article>
         <article id="service-mobile-remodelacion" class="service-mobile-panel service-mobile-panel--story" data-group="2" aria-labelledby="service-mobile-title-remodelacion" hidden>
@@ -4858,22 +4803,9 @@ section[id]:not(#hero) {
           </div>
           <div class="service-mobile-story-info">
             <p class="service-mobile-description">Renovamos instalaciones y acabados. Instalamos o reponemos mosaico veneciano.</p>
+            <a class="service-mobile-cta" href="https://wa.me/5215550602915?text=Hola%2C%20quisiera%20solicitar%20una%20cotizaci%C3%B3n%20de%20construcci%C3%B3n%20y%20remodelaci%C3%B3n%20con%20CALIDAD%2021." target="_blank" rel="noopener noreferrer">Cotizar</a>
           </div>
         </article>
-    </div>
-    <div class="service-mobile-player">
-      <div class="service-mobile-dots" role="group" aria-label="Elegir lámina">
-        <button class="service-mobile-step" type="button" aria-label="1 de 7: Pólizas anuales" aria-controls="service-mobile-polizas" aria-current="true"><span aria-hidden="true"></span></button>
-        <button class="service-mobile-step" type="button" aria-label="2 de 7: Evaluación de instalaciones" aria-controls="service-mobile-evaluacion"><span aria-hidden="true"></span></button>
-        <button class="service-mobile-step" type="button" aria-label="3 de 7: Mantenimiento y reparación" aria-controls="service-mobile-mantenimiento"><span aria-hidden="true"></span></button>
-        <button class="service-mobile-step" type="button" aria-label="4 de 7: Químicos" aria-controls="service-mobile-quimicos"><span aria-hidden="true"></span></button>
-        <button class="service-mobile-step" type="button" aria-label="5 de 7: Accesorios" aria-controls="service-mobile-accesorios"><span aria-hidden="true"></span></button>
-        <button class="service-mobile-step" type="button" aria-label="6 de 7: Equipos" aria-controls="service-mobile-equipos"><span aria-hidden="true"></span></button>
-        <button class="service-mobile-step" type="button" aria-label="7 de 7: Construcción y remodelación" aria-controls="service-mobile-remodelacion"><span aria-hidden="true"></span></button>
-      </div>
-      <button type="button" class="service-mobile-play" aria-label="Reproducir carrusel de servicios">
-        <span aria-hidden="true"></span>
-      </button>
     </div>
   </div>
 </section>
@@ -5160,7 +5092,7 @@ section[id]:not(#hero) {
     }
 
     @media (prefers-reduced-motion: no-preference) {
-      #trayectoria .trajectory-content { transition: opacity 240ms ease-out; }
+      #trayectoria .trajectory-content { transition: opacity 550ms cubic-bezier(.2,.7,.26,1); }
       #trayectoria.trajectory-intro-gated .trajectory-content {
         opacity: 0;
         pointer-events: none;
@@ -5417,8 +5349,6 @@ section[id]:not(#hero) {
     }
 
     #trayectoria .trajectory-grid-hint,
-    #trayectoria .trajectory-open,
-    #trayectoria-reader,
     #trayectoria-press-preview { display: none; }
 
     @media (max-width: 650px) {
@@ -5453,16 +5383,14 @@ section[id]:not(#hero) {
       }
       #trayectoria.trajectory-has-reader .trajectory-copy {
         --trajectory-card-ink: #132a4e;
-        --trajectory-card-action: #245582;
         min-block-size: 0;
         align-content: center;
-        padding: 9px 9px 29px;
+        padding: 9px;
         overflow: hidden;
         background: linear-gradient(145deg, #f3f8fb, #dcebf6);
       }
       #trayectoria.trajectory-has-reader .trajectory-copy:nth-child(odd) {
         --trajectory-card-ink: #fff;
-        --trajectory-card-action: #c8e6fb;
         background: linear-gradient(150deg, #1d4577, #0e2142 78%);
       }
       #trayectoria.trajectory-has-reader .trajectory-copy h3 {
@@ -5480,160 +5408,91 @@ section[id]:not(#hero) {
         line-height: 1.18;
         overflow-wrap: anywhere;
       }
-      #trayectoria .trajectory-open {
-        position: absolute;
-        inset: 0;
-        z-index: 1;
-        display: block;
-        width: 100%;
-        border: 0;
-        background: transparent;
-        cursor: pointer;
-      }
-      #trayectoria.trajectory-intro-gated .trajectory-open { visibility: hidden; }
-      #trayectoria .trajectory-open[data-press-photo] {
-        touch-action: pan-y pinch-zoom;
-        -webkit-touch-callout: none;
-        user-select: none;
-      }
-      #trayectoria .trajectory-open:focus-visible {
-        outline: 2px solid #226aa2;
-        outline-offset: -3px;
-      }
-      #trayectoria .trajectory-open-label {
-        position: absolute;
-        inset: auto 7px 7px;
-        color: var(--trajectory-card-action, #245582);
-        font: 700 var(--phone-caption) / 1.1 'DM Sans', sans-serif;
-        text-align: left;
-      }
-      #trayectoria .trajectory-open-icon {
-        position: absolute;
-        top: 6px;
-        right: 6px;
-        display: grid;
-        place-items: center;
-        width: 23px;
-        height: 23px;
-        background: rgba(15,35,71,.85);
-        color: #fff;
-        font: 500 1rem / 1 'DM Sans', sans-serif;
-      }
-
-      body.trajectory-reader-open { overflow: hidden; }
-      #trayectoria-reader[open] {
-        position: fixed;
-        inset: auto 0 0;
-        display: block;
-        width: 100%;
-        max-width: 520px;
-        max-height: min(88dvh, 740px);
-        margin: 0 auto;
-        padding: 0 0 env(safe-area-inset-bottom);
-        overflow: auto;
-        overscroll-behavior: contain;
-        border: 0;
-        background: #fff;
-        color: var(--royal-dark);
-        box-shadow: 0 -12px 40px rgba(12,32,58,.22);
-      }
-      #trayectoria-reader::backdrop { background: rgba(10,24,47,.57); }
-      #trayectoria .trajectory-reader-bar {
-        position: sticky;
-        z-index: 1;
-        top: 0;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        min-height: 49px;
-        padding-inline: 16px 10px;
-        border-bottom: 1px solid #e2e9f0;
-        background: #fff;
-        font-size: var(--phone-body);
-        font-weight: 700;
-      }
-      #trayectoria .trajectory-reader-close {
-        display: grid;
-        place-items: center;
-        min-width: 44px;
-        min-height: 44px;
-        border: 0;
-        background: transparent;
-        color: var(--royal-dark);
-        font: 400 1.5rem / 1 'DM Sans', sans-serif;
-        cursor: pointer;
-      }
-      #trayectoria .trajectory-reader-body { padding: 16px 16px 20px; }
-      #trayectoria .trajectory-reader-body h3 {
-        margin: 0 0 8px;
-        font: 700 1.125rem / 1.25 'DM Sans', sans-serif;
-        overflow-wrap: anywhere;
-      }
-      #trayectoria .trajectory-reader-body p { font-size: .9375rem; line-height: 1.55; }
-      #trayectoria .trajectory-reader-image {
-        display: block;
-        width: 100%;
-        height: auto;
-        max-height: 58svh;
-        margin-bottom: 12px;
-        object-fit: contain;
-        background: #eef3f7;
-      }
-      #trayectoria-reader .trajectory-chemical-studio { aspect-ratio: 4 / 3; margin-bottom: 12px; }
-      #trayectoria-press-preview:not([hidden]) {
-        position: fixed;
-        z-index: 2600;
-        inset: 0;
-        display: grid;
-        place-items: center;
-        padding: 16px;
-        background: rgba(8,20,39,.65);
-        pointer-events: none;
-        user-select: none;
-      }
-      #trayectoria-press-preview .trajectory-press-card {
-        width: min(100%, 480px);
-        overflow: hidden;
-        background: #fff;
-        color: var(--royal-dark);
-        box-shadow: 0 12px 48px rgba(7,22,41,.28);
-      }
-      #trayectoria-press-preview .trajectory-press-media > img {
-        display: block;
-        width: 100%;
-        height: auto;
-        max-height: 72svh;
-        object-fit: contain;
-        background: #152438;
-      }
-      #trayectoria-press-preview .trajectory-chemical-studio {
-        position: relative;
-        margin: 0;
-        aspect-ratio: 4 / 3;
-      }
-      #trayectoria-press-preview .trajectory-chemical-studio img {
-        position: absolute;
-        inset: 0;
-        display: block;
-        width: 100%;
-        height: 100%;
-      }
-      #trayectoria-press-preview .trajectory-press-name {
-        padding: 11px 14px;
-        color: inherit;
-        font-size: var(--phone-body);
-        font-weight: 700;
-        line-height: 1.3;
-        overflow-wrap: anywhere;
-      }
     }
-    @media (max-width: 650px) and (prefers-reduced-motion: no-preference) {
-      #trayectoria-press-preview:not([hidden]) .trajectory-press-card {
-        animation: trajectory-press-in .16s ease-out;
-      }
+
+    #trayectoria .trajectory-tile { position: relative; }
+    #trayectoria .trajectory-open {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: block;
+      width: 100%;
+      border: 0;
+      background: transparent;
+      cursor: zoom-in;
+      touch-action: pan-y pinch-zoom;
+      -webkit-touch-callout: none;
+      user-select: none;
+    }
+    #trayectoria.trajectory-intro-gated .trajectory-open { visibility: hidden; }
+    #trayectoria .trajectory-open:focus-visible { outline: 2px solid #226aa2; outline-offset: -3px; }
+    #trayectoria-press-preview:not([hidden]) {
+      position: fixed;
+      z-index: 2600;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      background: rgba(8,20,39,.62);
+      pointer-events: none;
+      user-select: none;
+    }
+    #trayectoria-press-preview .trajectory-press-card {
+      display: flex;
+      flex-direction: column;
+      width: min(100%, 510px);
+      max-height: calc(100dvh - 36px);
+      overflow: hidden;
+      background: #fff;
+      color: var(--royal-dark);
+      box-shadow: 0 12px 48px rgba(7,22,41,.29);
+    }
+    #trayectoria-press-preview .trajectory-press-media > img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 70dvh;
+      object-fit: contain;
+      background: #eef3f7;
+    }
+    #trayectoria-press-preview .trajectory-chemical-studio {
+      position: relative;
+      margin: 0;
+      aspect-ratio: 4 / 3;
+    }
+    #trayectoria-press-preview .trajectory-chemical-studio img {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    #trayectoria-press-preview .trajectory-press-name {
+      padding: 11px 16px;
+      color: inherit;
+      font: 700 .95rem / 1.35 'DM Sans', sans-serif;
+      overflow-wrap: anywhere;
+    }
+    #trayectoria-press-preview .trajectory-press-card.is-text .trajectory-press-name {
+      order: -1;
+      padding: clamp(18px, 5vw, 36px) clamp(18px, 5vw, 36px) 0;
+      font-size: clamp(1.3rem, 5vw, 1.65rem);
+      line-height: 1.12;
+    }
+    #trayectoria-press-preview .trajectory-press-copy {
+      padding: 6px 16px 15px;
+      font: 400 .9rem / 1.5 'DM Sans', sans-serif;
+      color: #284362;
+    }
+    #trayectoria-press-preview .is-text .trajectory-press-copy {
+      padding: 12px clamp(18px, 5vw, 36px) clamp(18px, 5vw, 36px);
+      font-size: 1rem;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      #trayectoria-press-preview:not([hidden]) .trajectory-press-card { animation: trajectory-press-in .2s ease-out; }
     }
     @keyframes trajectory-press-in {
-      from { opacity: 0; transform: scale(.95); }
+      from { opacity: 0; transform: scale(.96); }
       to { opacity: 1; transform: scale(1); }
     }
   </style>
@@ -5655,7 +5514,7 @@ section[id]:not(#hero) {
   <div class="container trajectory-content">
     <header class="trajectory-header">
       <h2 id="trayectoria-title">Trayectoria</h2>
-      <p class="trajectory-grid-hint">Toca una ficha o mantén presionada una foto.</p>
+      <p class="trajectory-grid-hint">Mantén presionada una ficha para ampliarla.</p>
     </header>
     <ol class="trajectory-grid">
       <li class="trajectory-tile trajectory-copy">
@@ -5866,16 +5725,6 @@ section[id]:not(#hero) {
       <li class="trajectory-tile trajectory-photo trajectory-slot" data-photo-slot="instalacion-equipos-3" aria-hidden="true"></li>
     </ol>
   </div>
-  <dialog id="trayectoria-reader" aria-labelledby="trajectory-reader-title">
-    <div class="trajectory-reader-bar">
-      <span>Trayectoria</span>
-      <button type="button" class="trajectory-reader-close" aria-label="Cerrar ficha">×</button>
-    </div>
-    <div class="trajectory-reader-body">
-      <h3 id="trajectory-reader-title"></h3>
-      <div class="trajectory-reader-content"></div>
-    </div>
-  </dialog>
 </section>
 <div id="trayectoria-press-preview" aria-hidden="true" hidden>
   <div class="trajectory-press-card">
@@ -6719,6 +6568,7 @@ function closeMobile() { mobileNav.classList.remove('open'); }
     if (!running) return;
     const previous = running;
     running = null;
+    window.clearTimeout(previous.revealTimer);
     previous.animations.forEach(animation => animation.cancel());
     emblem.append(art);
     previous.layer.remove();
@@ -6818,7 +6668,10 @@ function closeMobile() { mobileNav.classList.remove('open'); }
     const run = running = { layer, animations };
     window.addEventListener('resize', finish, { once: true });
     Promise.allSettled(animations.map(animation => animation.finished)).then(() => {
-      if (running === run) finish();
+      if (running !== run) return;
+      // Keep the mark in its final position as the heading and grid fade in behind it.
+      gate(false);
+      run.revealTimer = window.setTimeout(() => { if (running === run) finish(); }, 570);
     });
   }
 
@@ -6929,166 +6782,118 @@ function closeMobile() { mobileNav.classList.remove('open'); }
   update();
 })();
 
-(function initTrajectoryReader() {
+(function initTrajectoryPressPreview() {
   const section = document.getElementById('trayectoria');
   const grid = section?.querySelector('.trajectory-grid');
-  const dialog = document.getElementById('trayectoria-reader');
-  if (!grid || typeof dialog?.showModal !== 'function') return;
-
-  const mobile = window.matchMedia('(max-width: 650px)');
-  const title = dialog.querySelector('#trajectory-reader-title');
-  const content = dialog.querySelector('.trajectory-reader-content');
-  const close = dialog.querySelector('.trajectory-reader-close');
   const preview = document.getElementById('trayectoria-press-preview');
+  if (!grid || !preview) return;
+  const card = preview.querySelector('.trajectory-press-card');
   const previewMedia = preview.querySelector('.trajectory-press-media');
   const previewName = preview.querySelector('.trajectory-press-name');
-  let opener;
   let press = null;
-  let ignoredClick = null;
-
-  const canPreview = () => mobile.matches && !dialog.open &&
-    !section.classList.contains('trajectory-intro-gated');
-
-  function expandedPhoto(photo) {
-    const image = photo?.querySelector(':scope > img');
-    if (image) {
-      const expanded = document.createElement('img');
-      expanded.className = 'trajectory-reader-image';
-      expanded.src = image.currentSrc || image.src;
-      expanded.alt = image.alt;
-      return expanded;
-    }
-    if (photo?.classList.contains('trajectory-chemical-studio')) {
-      const expanded = photo.cloneNode(true);
-      expanded.style.setProperty('--trajectory-reveal', '1');
-      return expanded;
-    }
-    return null;
-  }
 
   function stopPress() {
-    const activePress = press;
-    if (!activePress) return;
+    if (press) window.clearTimeout(press.timer);
     press = null;
-    window.clearTimeout(activePress.timer);
-    if (!activePress.shown) return;
-    ignoredClick = { button: activePress.button, until: performance.now() + 750 };
     preview.hidden = true;
     previewMedia.replaceChildren();
   }
 
-  function startPress(event, button, photo, name) {
-    if (!event.isPrimary || event.button !== 0 || !canPreview()) return;
-    if (ignoredClick?.button === button) ignoredClick = null;
+  function previewEntry(entry) {
+    if (section.classList.contains('trajectory-intro-gated')) return;
+    card.classList.toggle('is-text', !entry.image && !entry.montage);
+    if (entry.image) {
+      const image = document.createElement('img');
+      image.src = entry.image.currentSrc || entry.image.src;
+      image.alt = entry.image.alt;
+      previewMedia.append(image);
+    } else if (entry.montage) {
+      const scene = entry.montage.cloneNode(true);
+      scene.style.setProperty('--trajectory-reveal', 1);
+      previewMedia.append(scene);
+    }
+
+    if (entry.copy) {
+      const paragraph = document.createElement('p');
+      paragraph.className = 'trajectory-press-copy';
+      paragraph.textContent = entry.copy;
+      if (entry.image || entry.montage) previewName.after(paragraph);
+      else previewMedia.append(paragraph);
+    }
+    previewName.textContent = entry.name;
+    preview.hidden = false;
+  }
+
+  function clear() {
     stopPress();
+    card.querySelector(':scope > .trajectory-press-copy')?.remove();
+  }
+
+  function startPress(event, entry) {
+    if (!event.isPrimary || event.button !== 0 ||
+        section.classList.contains('trajectory-intro-gated')) return;
+    clear();
     const pending = press = {
-      pointerId: event.pointerId, x: event.clientX, y: event.clientY, button, shown: false
+      id: event.pointerId, x: event.clientX, y: event.clientY, shown: false
     };
     pending.timer = window.setTimeout(() => {
-      if (press !== pending || !canPreview()) return;
-      const image = expandedPhoto(photo);
-      if (!image) return;
-      previewMedia.replaceChildren(image);
-      previewName.textContent = name;
+      if (press !== pending) return;
       pending.shown = true;
-      preview.hidden = false;
-    }, 445);
+      previewEntry(entry);
+    }, 380);
   }
 
-  function openEntry(button, name, copy, photo) {
-    if (!canPreview()) return;
-    stopPress();
-    opener = button;
-    title.textContent = name;
-    content.replaceChildren();
-    const image = expandedPhoto(photo);
-    if (image) content.append(image);
-    if (copy) content.append(copy.cloneNode(true));
-    dialog.showModal();
-    document.body.classList.add('trajectory-reader-open');
-    dialog.scrollTop = 0;
-    close.focus({ preventScroll: true });
+  for (const tile of grid.children) {
+    if (tile.getAttribute('aria-hidden') === 'true') continue;
+    const heading = tile.querySelector(':scope > h3');
+    const photo = tile.querySelector(':scope > figure.trajectory-photo');
+    const lockup = tile.querySelector('.trajectory-brand-lockup img[alt]:not([alt=""])');
+    if (!heading && !photo && !lockup) continue;
+    const caption = photo?.querySelector('figcaption');
+    const captionText = caption && Array.from(caption.childNodes)
+      .filter(node => node.nodeType === Node.TEXT_NODE).map(node => node.textContent).join('').trim();
+    const entry = {
+      image: photo?.querySelector(':scope > img') || lockup,
+      montage: photo?.classList.contains('trajectory-chemical-studio') ? photo : null,
+      name: heading?.textContent.trim() || captionText || photo?.getAttribute('aria-label') ||
+        photo?.querySelector('img')?.alt || lockup?.alt || 'Foto de Trayectoria',
+      copy: (heading ? tile.querySelector(':scope > p') : caption?.querySelector('.trajectory-photo-detail'))?.textContent.trim()
+    };
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'trajectory-open';
+    button.setAttribute('aria-label', 'Mantén presionado para ampliar: ' + entry.name);
+    if (entry.copy) button.setAttribute('aria-description', entry.copy);
+    button.addEventListener('pointerdown', event => startPress(event, entry), {passive:true});
+    button.addEventListener('contextmenu', event => event.preventDefault());
+    button.addEventListener('keydown', event => {
+      if (event.key !== ' ' && event.key !== 'Enter') return;
+      event.preventDefault();
+      if (event.repeat) return;
+      clear();
+      press = { key: event.key, shown: true };
+      previewEntry(entry);
+    });
+    button.addEventListener('blur', () => { if (press?.key) clear(); });
+    tile.append(button);
   }
-
-  function setup() {
-    if (!mobile.matches) {
-      stopPress();
-      if (dialog.open) dialog.close();
-      return;
-    }
-    if (section.classList.contains('trajectory-has-reader')) return;
-
-    for (const tile of grid.children) {
-      const heading = tile.querySelector(':scope > h3');
-      const photo = tile.querySelector(':scope > figure.trajectory-photo');
-      if (!heading && !photo) continue;
-      const caption = photo?.querySelector('figcaption');
-      const captionText = caption && Array.from(caption.childNodes)
-        .filter(node => node.nodeType === Node.TEXT_NODE).map(node => node.textContent).join('').trim();
-      const name = heading?.textContent.trim() || captionText || photo?.getAttribute('aria-label') ||
-        photo?.querySelector('img')?.alt || 'Foto de Trayectoria';
-      const paragraph = heading
-        ? tile.querySelector(':scope > p')
-        : caption?.querySelector('.trajectory-photo-detail');
-      let copy = paragraph;
-      if (copy && copy.tagName !== 'P') {
-        copy = document.createElement('p');
-        copy.textContent = paragraph.textContent;
-      }
-
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'trajectory-open';
-      button.setAttribute('aria-haspopup', 'dialog');
-      button.setAttribute('aria-label', (heading ? 'Leer ficha: ' : 'Ampliar foto: ') + name);
-      const hint = document.createElement('span');
-      hint.className = heading ? 'trajectory-open-label' : 'trajectory-open-icon';
-      hint.setAttribute('aria-hidden', 'true');
-      hint.textContent = heading ? 'Leer más' : '+';
-      button.append(hint);
-      if (photo && window.PointerEvent) {
-        button.dataset.pressPhoto = '';
-        button.addEventListener('pointerdown', event => startPress(event, button, photo, name), { passive: true });
-        button.addEventListener('contextmenu', event => { if (mobile.matches) event.preventDefault(); });
-      }
-      button.addEventListener('click', event => {
-        // Do not let the tap synthesized on release open the persistent reader too.
-        if (press?.shown || (event.detail > 0 && ignoredClick?.button === button && performance.now() <= ignoredClick.until)) {
-          event.preventDefault();
-          return;
-        }
-        openEntry(button, name, copy, photo);
-      });
-      tile.append(button);
-    }
-    section.classList.add('trajectory-has-reader');
-  }
+  section.classList.add('trajectory-has-reader');
 
   window.addEventListener('pointerdown', event => {
-    if (press && event.pointerId !== press.pointerId) stopPress();
-  }, { capture: true, passive: true });
+    if (press && event.pointerId !== press.id) clear();
+  }, {capture:true, passive:true});
   window.addEventListener('pointermove', event => {
-    if (press && event.pointerId === press.pointerId && !press.shown &&
-        Math.hypot(event.clientX - press.x, event.clientY - press.y) > 12) stopPress();
-  }, { capture: true, passive: true });
-
-  const endPointer = event => { if (press?.pointerId === event.pointerId) stopPress(); };
+    if (press?.id === event.pointerId && !press.shown &&
+        Math.hypot(event.clientX - press.x, event.clientY - press.y) > 12) clear();
+  }, {capture:true, passive:true});
   for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) {
-    window.addEventListener(event, endPointer, { capture: true, passive: true });
+    window.addEventListener(event, e => { if (press?.id === e.pointerId) clear(); }, {capture:true, passive:true});
   }
-  window.addEventListener('scroll', stopPress, { passive: true });
-  window.addEventListener('blur', stopPress);
-  window.addEventListener('pagehide', stopPress);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) stopPress(); });
-
-  close.addEventListener('click', () => dialog.close());
-  dialog.addEventListener('close', () => {
-    document.body.classList.remove('trajectory-reader-open');
-    if (mobile.matches) opener?.focus({ preventScroll: true });
-    opener = undefined;
-  });
-  mobile.addEventListener('change', setup);
-  setup();
+  window.addEventListener('keyup', event => { if (press?.key === event.key) clear(); });
+  window.addEventListener('scroll', clear, {passive:true});
+  window.addEventListener('blur', clear);
+  window.addEventListener('pagehide', clear);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) clear(); });
 })();
 
 (function initPhoneServiceScenes() {
@@ -7101,144 +6906,137 @@ function closeMobile() { mobileNav.classList.remove('open'); }
   const stage = carousel.querySelector('.service-mobile-stage');
   const panels = [...stage.querySelectorAll('.service-mobile-panel')];
   const groups = [...carousel.querySelectorAll('.service-mobile-group')];
-  const dots = [...carousel.querySelectorAll('.service-mobile-step')];
-  const play = carousel.querySelector('.service-mobile-play');
-  if (panels.length !== dots.length) return;
+  if (!panels.length) return;
 
-  const slideTime = 6800;
+  const slideTime = 5000;
   let index = 0;
-  let elapsed = 0;
-  let frame = 0;
-  let lastTick = 0;
-  let playing = false;
-  let inView = false;
+  let remaining = slideTime;
+  let advanceTimer = null;
+  let startedAt = 0;
   let entrance;
-  let swipe = null;
-
-  function fitViewport() {
-    if (!mobile.matches) {
-      section.style.removeProperty('--mobile-services-offset');
-      setPlaying(false);
-      return;
-    }
-    const offset = Math.max(64, Math.ceil((navbar?.getBoundingClientRect().height || 0) + 3));
-    section.style.setProperty('--mobile-services-offset', offset + 'px');
-    queue();
-  }
-
-  function paintProgress() {
-    dots[index].style.setProperty('--service-mobile-progress', Math.min(1, elapsed / slideTime).toFixed(3));
-  }
+  let gesture = null;
+  let ignoreClickUntil = 0;
 
   function show(next, direction) {
-    if (!mobile.matches || next === index || !panels[next]) return;
-    const previous = index;
-    if (panels[previous].contains(document.activeElement)) dots[next].focus({ preventScroll: true });
-    if (entrance) { entrance.cancel(); entrance = undefined; }
-    dots[previous].style.removeProperty('--service-mobile-progress');
-    dots[previous].removeAttribute('aria-current');
-    panels[previous].hidden = true;
+    if (next === index || !panels[next]) return;
+    if (entrance) entrance.cancel();
+    panels[index].hidden = true;
     index = next;
-    elapsed = 0;
-    dots[index].setAttribute('aria-current', 'true');
     panels[index].hidden = false;
     const group = Number(panels[index].dataset.group);
     carousel.style.setProperty('--service-mobile-group', group);
     groups.forEach((button, i) => button.setAttribute('aria-pressed', String(i === group)));
-    paintProgress();
-
     if (!reducedMotion.matches && panels[index].animate) {
       entrance = panels[index].animate(
-        [{ opacity: .5, transform: 'translateX(' + (6 * direction) + '%)' },
+        [{ opacity: .48, transform: 'translateX(' + (8 * direction) + '%)' },
          { opacity: 1, transform: 'translateX(0)' }],
-        { duration: 320, easing: 'cubic-bezier(.2,.71,.25,1)' }
+        { duration: 360, easing: 'cubic-bezier(.2,.71,.25,1)' }
       );
     }
   }
 
-  function canRun() {
-    return playing && inView && mobile.matches && !document.hidden && !stage.contains(document.activeElement);
+  function stopTimer() {
+    if (advanceTimer === null) return;
+    window.clearTimeout(advanceTimer);
+    advanceTimer = null;
+    remaining = Math.max(0, remaining - (performance.now() - startedAt));
   }
 
-  function queue() {
-    if (canRun()) {
-      if (!frame) frame = window.requestAnimationFrame(tick);
-    } else {
-      if (frame) window.cancelAnimationFrame(frame);
-      frame = 0;
-      lastTick = 0;
-    }
+  function canAdvance() {
+    if (!mobile.matches || reducedMotion.matches || document.hidden || gesture ||
+        document.body.classList.contains('preloading') ||
+        stage.contains(document.activeElement) && document.activeElement.matches(':focus-visible')) return false;
+    const rect = stage.getBoundingClientRect();
+    const top = navbar ? Math.max(0, navbar.getBoundingClientRect().bottom) : 0;
+    return rect.height > 0 && Math.min(window.innerHeight, rect.bottom) - Math.max(top, rect.top) >= rect.height * .55;
   }
 
-  function tick(now) {
-    frame = 0;
-    if (!canRun()) { lastTick = 0; return; }
-    if (lastTick) elapsed += now - lastTick;
-    lastTick = now;
-    if (elapsed >= slideTime) show((index + 1) % panels.length, 1);
-    else paintProgress();
-    queue();
+  function syncPlayback() {
+    if (!canAdvance()) { stopTimer(); return; }
+    if (advanceTimer !== null) return;
+    startedAt = performance.now();
+    advanceTimer = window.setTimeout(() => {
+      advanceTimer = null;
+      remaining = 0;
+      if (!canAdvance()) return;
+      navigate((index + 1) % panels.length, 1);
+    }, remaining);
   }
 
-  function setPlaying(value) {
-    playing = value;
-    play.dataset.running = String(value);
-    play.setAttribute('aria-label', value ? 'Pausar carrusel de servicios' : 'Reproducir carrusel de servicios');
-    queue();
-  }
-
-  function manual(next, direction) {
-    setPlaying(false);
+  function navigate(next, direction) {
+    stopTimer();
+    remaining = slideTime;
     show(next, direction);
+    syncPlayback();
+  }
+
+  function fitViewport() {
+    if (!mobile.matches) section.style.removeProperty('--mobile-services-offset');
+    else section.style.setProperty('--mobile-services-offset',
+      Math.max(64, Math.ceil((navbar?.getBoundingClientRect().height || 0) + 3)) + 'px');
+    syncPlayback();
   }
 
   groups.forEach(button => button.addEventListener('click', () => {
     const next = Number(button.dataset.firstSlide);
-    if (Number(panels[index].dataset.group) !== groups.indexOf(button)) manual(next, next > index ? 1 : -1);
+    navigate(next, next >= index ? 1 : -1);
   }));
-  dots.forEach((button, i) => button.addEventListener('click', () => manual(i, i > index ? 1 : -1)));
-  play.addEventListener('click', () => setPlaying(!playing));
 
   carousel.addEventListener('keydown', event => {
-    if (!mobile.matches || !dots.includes(event.target) || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    if (!mobile.matches || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
     event.preventDefault();
-    const step = event.key === 'ArrowLeft' ? -1 : 1;
-    const next = event.key === 'Home' ? 0 : event.key === 'End' ? panels.length - 1
-      : (dots.indexOf(event.target) + step + panels.length) % panels.length;
-    manual(next, step);
-    dots[next].focus({ preventScroll: true });
+    const direction = event.key === 'ArrowLeft' || event.key === 'Home' ? -1 : 1;
+    if (stage.contains(event.target) && event.target !== stage) stage.focus({preventScroll:true});
+    navigate(event.key === 'Home' ? 0 : event.key === 'End' ? panels.length - 1 :
+      (index + direction + panels.length) % panels.length, direction);
   });
 
   stage.addEventListener('pointerdown', event => {
-    if (event.isPrimary && event.button === 0 && !event.target.closest('a, button')) {
-      swipe = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    if (!event.isPrimary || event.button !== 0) return;
+    ignoreClickUntil = 0;
+    gesture = { id: event.pointerId, x: event.clientX, y: event.clientY, at: performance.now() };
+    syncPlayback();
+  }, { passive: true });
+  function finishGesture(event, released) {
+    if (!gesture || event.pointerId !== gesture.id) return;
+    const drag = gesture;
+    gesture = null;
+    if (released) {
+      const x = event.clientX - drag.x, y = event.clientY - drag.y;
+      if (Math.abs(x) >= 43 && Math.abs(x) > Math.abs(y) * 1.28) {
+        ignoreClickUntil = performance.now() + 500;
+        const direction = x < 0 ? 1 : -1;
+        navigate((index + direction + panels.length) % panels.length, direction);
+        return;
+      }
+      if (performance.now() - drag.at > 450) ignoreClickUntil = performance.now() + 500;
     }
-  }, { passive: true });
-  stage.addEventListener('pointercancel', () => { swipe = null; });
-  stage.addEventListener('pointerleave', () => { swipe = null; });
-  stage.addEventListener('pointerup', event => {
-    if (!swipe || event.pointerId !== swipe.id) return;
-    const x = event.clientX - swipe.x;
-    const y = event.clientY - swipe.y;
-    swipe = null;
-    if (Math.abs(x) < 48 || Math.abs(x) <= Math.abs(y) * 1.35) return;
-    const direction = x < 0 ? 1 : -1;
-    manual((index + direction + panels.length) % panels.length, direction);
-  }, { passive: true });
+    syncPlayback();
+  }
+  window.addEventListener('pointerup', event => finishGesture(event, true), {capture:true, passive:true});
+  window.addEventListener('pointercancel', event => finishGesture(event, false), {capture:true, passive:true});
+  window.addEventListener('blur', () => { gesture = null; syncPlayback(); });
+  stage.addEventListener('contextmenu', event => { if (gesture) event.preventDefault(); });
+  stage.addEventListener('click', event => {
+    if (event.detail > 0 && performance.now() < ignoreClickUntil) event.preventDefault();
+  }, true);
 
-  stage.addEventListener('focusin', queue);
-  stage.addEventListener('focusout', () => window.requestAnimationFrame(queue));
-  document.addEventListener('visibilitychange', queue);
+  stage.addEventListener('focusin', syncPlayback);
+  stage.addEventListener('focusout', () => queueMicrotask(syncPlayback));
+  document.addEventListener('visibilitychange', syncPlayback);
+  window.addEventListener('scroll', syncPlayback, { passive: true });
+  window.addEventListener('resize', fitViewport);
   mobile.addEventListener('change', fitViewport);
+  reducedMotion.addEventListener('change', syncPlayback);
   if (window.ResizeObserver && navbar) new ResizeObserver(fitViewport).observe(navbar);
-  else window.addEventListener('resize', fitViewport);
-  if (window.IntersectionObserver) {
-    const observer = new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
-      queue();
-    }, { threshold: .55 });
-    observer.observe(carousel);
-  } else inView = true;
+  if (document.body.classList.contains('preloading')) {
+    const loader = new MutationObserver(() => {
+      if (document.body.classList.contains('preloading')) return;
+      loader.disconnect();
+      syncPlayback();
+    });
+    loader.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  }
   fitViewport();
 })();
 
