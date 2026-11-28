@@ -5040,7 +5040,7 @@ section[id]:not(#hero) {
       display: grid;
       place-items: center;
       color: #fff;
-      background: radial-gradient(ellipse at center, rgba(7,22,41,.54), rgba(7,22,41,.12));
+      background: radial-gradient(ellipse at center, rgba(7,22,41,.43), rgba(7,22,41,.18) 55%, rgba(7,22,41,.04));
       font-family: 'Century Gothic', 'DM Sans', sans-serif;
       font-size: clamp(1.25rem, calc(var(--intro-square) * .105), 2.6rem);
       font-weight: 700;
@@ -5855,6 +5855,7 @@ function closeMobile() { mobileNav.classList.remove('open'); }
     const previous = running;
     running = null;
     previous.animations.forEach(animation => animation.cancel());
+    emblem.append(art);
     previous.layer.remove();
     tile.classList.remove('trajectory-brand-in-motion');
     window.removeEventListener('resize', stop);
@@ -5890,7 +5891,7 @@ function closeMobile() { mobileNav.classList.remove('open'); }
     title.className = 'trajectory-intro-title';
     title.textContent = 'TRAYECTORIA';
 
-    const mark = emblem.cloneNode(true);
+    const mark = emblem.cloneNode(false);
     mark.classList.add('trajectory-intro-mark');
     mark.style.width = dest.width + 'px';
     mark.style.height = dest.height + 'px';
@@ -5911,6 +5912,7 @@ function closeMobile() { mobileNav.classList.remove('open'); }
 
     layer.append(veil, plate, mark, title);
     section.append(layer);
+    mark.append(art);
     tile.classList.add('trajectory-brand-in-motion');
     const animations = [
       mark.animate([{ transform: start }, { transform: start, offset: .46, easing: 'cubic-bezier(.62,.03,.21,1)' }, { transform: end }], { duration: 2080, fill: 'both' }),
