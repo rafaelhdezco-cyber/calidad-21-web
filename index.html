@@ -4684,12 +4684,11 @@ section[id]:not(#hero) {
     <div class="projects-premium-header fade-up visible">
       <span class="label">PROYECTOS</span>
       <h2>Nuestros Proyectos</h2>
-      <p>Conoce algunos de los trabajos que hemos realizado en mantenimiento, mosaico, rehabilitación y otras soluciones especializadas para espacios acuáticos.</p>
+      <p>Conoce algunos de nuestros trabajos en mosaico, rehabilitación, fuentes y otras soluciones para espacios acuáticos.</p>
     </div>
 
     <div class="projects-filter-pills fade-up visible" role="tablist" aria-label="Filtrar proyectos por categoría">
       <button class="projects-filter-pill is-active" type="button" data-project-filter="Todos" aria-selected="true">Todos</button>
-      <button class="projects-filter-pill" type="button" data-project-filter="Mantenimiento" aria-selected="false">Mantenimiento</button>
       <button class="projects-filter-pill" type="button" data-project-filter="Mosaico" aria-selected="false">Mosaico</button>
       <button class="projects-filter-pill" type="button" data-project-filter="Rehabilitación" aria-selected="false">Rehabilitación</button>
       <button class="projects-filter-pill" type="button" data-project-filter="Equipos" aria-selected="false">Equipos</button>
@@ -4721,25 +4720,9 @@ section[id]:not(#hero) {
             </div>
           </article>
 
-          <article class="projects-premium-card" data-project-card data-categories="Mantenimiento">
-            <img src="assets/images/MANTENIMIENTO PISCINA.png" alt="Mantenimiento preventivo de piscina" loading="lazy" style="object-position:center 50%;">
-            <div class="projects-card-overlay"></div>
-            <div class="projects-card-content">
-              <span class="projects-card-category">Mantenimiento</span>
-              <h3>Mantenimiento preventivo de piscina</h3>
-              <p>Limpieza, balance químico y revisión general</p>
-            </div>
-          </article>
+          
 
-          <article class="projects-premium-card" data-project-card data-categories="Fuentes,Diseño hidráulico">
-            <img src="assets/images/portfolio-c21/CONSTRUCCION FUENTE.jpg" alt="Construcción de fuente" loading="lazy">
-            <div class="projects-card-overlay"></div>
-            <div class="projects-card-content">
-              <span class="projects-card-category">Fuentes</span>
-              <h3>Construcción de fuente</h3>
-              <p>Integración hidráulica, acabados e iluminación</p>
-            </div>
-          </article>
+          
 
           <article class="projects-premium-card" data-project-card data-categories="Equipos,Diseño hidráulico">
             <img src="assets/images/portfolio-c21/REDISTRIBUCION EH INSTALACION DE CUARTO DE MAQUINAS.jpg" alt="Redistribución e instalación de cuarto de máquinas" loading="lazy">
@@ -4771,15 +4754,7 @@ section[id]:not(#hero) {
             </div>
           </article>
 
-          <article class="projects-premium-card" data-project-card data-categories="Rehabilitación,Mantenimiento">
-            <img src="assets/images/MANTENIMIENTO DE REHABILITACION PISCINA.png" alt="Rehabilitación integral de piscina" loading="lazy">
-            <div class="projects-card-overlay"></div>
-            <div class="projects-card-content">
-              <span class="projects-card-category">Rehabilitación</span>
-              <h3>Rehabilitación integral de piscina</h3>
-              <p>Recuperación de superficie, agua y funcionamiento</p>
-            </div>
-          </article>
+          
 
           <article class="projects-premium-card" data-project-card data-categories="Mosaico,Jacuzzis">
             <img src="assets/images/portfolio-c21/CAMBIO DE VENECIANO 01.jpg" alt="Cambio de mosaico veneciano en jacuzzi" loading="lazy">
@@ -4791,25 +4766,9 @@ section[id]:not(#hero) {
             </div>
           </article>
 
-          <article class="projects-premium-card" data-project-card data-categories="Mantenimiento">
-            <img src="assets/images/MANTENIMIENTO.png" alt="Mantenimiento de piscina y jacuzzi" loading="lazy">
-            <div class="projects-card-overlay"></div>
-            <div class="projects-card-content">
-              <span class="projects-card-category">Mantenimiento</span>
-              <h3>Mantenimiento de piscina y jacuzzi</h3>
-              <p>Conservación integral para operación continua</p>
-            </div>
-          </article>
+          
 
-          <article class="projects-premium-card" data-project-card data-categories="Mantenimiento,Diseño hidráulico">
-            <img src="assets/images/PROYE 7.png" alt="Mantenimiento integral de piscina" loading="lazy">
-            <div class="projects-card-overlay"></div>
-            <div class="projects-card-content">
-              <span class="projects-card-category">Mantenimiento</span>
-              <h3>Mantenimiento integral de piscina</h3>
-              <p>Control del agua, limpieza y revisión operativa</p>
-            </div>
-          </article>
+          
         </div>
       </div>
 
@@ -5720,6 +5679,14 @@ section[id]:not(#hero) {
       line-height: 1.25;
     }
 
+    #trayectoria .trajectory-photo-detail {
+      display: block;
+      margin-top: 3px;
+      font-size: .7rem;
+      font-weight: 400;
+      line-height: 1.3;
+    }
+
     @media (prefers-reduced-motion: no-preference) {
       #trayectoria figure.trajectory-photo {
         opacity: var(--trajectory-reveal, 1);
@@ -5849,6 +5816,36 @@ section[id]:not(#hero) {
         <figure class="trajectory-photo" data-photo-slot="jacuzzi-proyecto" style="--photo-focus: center">
           <img src="assets/images/trayectoria/jacuzzi-proyecto.jpg" width="960" height="720" alt="Jacuzzi cuadrado al ras de una terraza de madera" loading="lazy" decoding="async">
           <figcaption>Jacuzzi exterior</figcaption>
+        </figure>
+      </li>
+      <li class="trajectory-tile">
+        <figure class="trajectory-photo" data-photo-slot="proyecto-mantenimiento-preventivo" style="--photo-focus: center 50%">
+          <img src="assets/images/MANTENIMIENTO PISCINA.png" alt="Piscina exterior junto a un patio y una fachada blanca" loading="lazy" decoding="async">
+          <figcaption>Mantenimiento preventivo de piscina<span class="trajectory-photo-detail">Limpieza, balance químico y revisión general</span></figcaption>
+        </figure>
+      </li>
+      <li class="trajectory-tile">
+        <figure class="trajectory-photo" data-photo-slot="proyecto-construccion-fuente">
+          <img src="assets/images/portfolio-c21/CONSTRUCCION FUENTE.jpg" alt="Fuente interior de mosaico azul con chorros iluminados" loading="lazy" decoding="async">
+          <figcaption>Construcción de fuente<span class="trajectory-photo-detail">Integración hidráulica, acabados e iluminación</span></figcaption>
+        </figure>
+      </li>
+      <li class="trajectory-tile">
+        <figure class="trajectory-photo" data-photo-slot="proyecto-rehabilitacion-integral">
+          <img src="assets/images/MANTENIMIENTO DE REHABILITACION PISCINA.png" alt="Piscina interior de agua turquesa junto a un área de descanso" loading="lazy" decoding="async">
+          <figcaption>Rehabilitación integral de piscina<span class="trajectory-photo-detail">Recuperación de superficie, agua y funcionamiento</span></figcaption>
+        </figure>
+      </li>
+      <li class="trajectory-tile">
+        <figure class="trajectory-photo" data-photo-slot="proyecto-mantenimiento-piscina-jacuzzi">
+          <img src="assets/images/MANTENIMIENTO.png" alt="Piscina y jacuzzi interiores con ventanales verticales" loading="lazy" decoding="async">
+          <figcaption>Mantenimiento de piscina y jacuzzi<span class="trajectory-photo-detail">Conservación integral para operación continua</span></figcaption>
+        </figure>
+      </li>
+      <li class="trajectory-tile">
+        <figure class="trajectory-photo" data-photo-slot="proyecto-mantenimiento-integral">
+          <img src="assets/images/PROYE 7.png" alt="Piscina rectangular techada con vista hacia edificios" loading="lazy" decoding="async">
+          <figcaption>Mantenimiento integral de piscina<span class="trajectory-photo-detail">Control del agua, limpieza y revisión operativa</span></figcaption>
         </figure>
       </li>
       <li id="trayectoria-galeria-title" aria-labelledby="trajectory-venetian-title" class="trajectory-tile trajectory-copy">
