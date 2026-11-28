@@ -3848,7 +3848,16 @@ section[id]:not(#hero) {
 <!-- ─── SERVICES ─── -->
 <section id="services" class="section" aria-label="Nuestros servicios">
   <style>
-    #services.section { padding: 0; background: #fff; overflow: hidden; }
+    #services.section {
+      --service-toolbar-offset: clamp(8px, 1.6svh, 14px);
+      --service-toolbar-height: 50px;
+      --service-content-start: calc(var(--service-toolbar-offset) + var(--service-toolbar-height) + 12px);
+      position: relative;
+      isolation: isolate;
+      padding: 0;
+      background: #fff;
+      overflow: hidden;
+    }
     #services .service-scenes { display: grid; isolation: isolate; overflow: hidden; touch-action: pan-y; }
     #services .service-scene {
       grid-area: 1 / 1;
@@ -3858,7 +3867,7 @@ section[id]:not(#hero) {
       isolation: isolate;
       visibility: hidden;
       min-height: clamp(490px, calc(100svh - 140px), 720px);
-      padding-block: clamp(28px, 5svh, 64px);
+      padding-block: var(--service-content-start) clamp(24px, 4svh, 58px);
       background: #14212b;
       color: #fff;
     }
@@ -4029,13 +4038,23 @@ section[id]:not(#hero) {
     #services .service-equipment-chlorinator { --left: 84%; --width: 15%; --bottom: 5%; z-index: 3; }
     #services .service-equipment-motor { --left: 0%; --width: 57%; z-index: 4; }
     #services .service-scene-controls {
+      position: absolute;
+      z-index: 3;
+      inset: var(--service-toolbar-offset) 0 auto;
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 6px;
-      min-height: 52px;
-      padding-inline: clamp(8px, 2vw, 20px);
-      background: #fff;
+      gap: 4px;
+      width: min(calc(100% - 24px), 520px);
+      min-height: var(--service-toolbar-height);
+      margin-inline: auto;
+      padding-inline: clamp(4px, 1.3vw, 10px);
+      border: 1px solid rgba(255,255,255,.82);
+      border-radius: 999px;
+      background: rgba(255,255,255,.94);
+      box-shadow: 0 6px 22px rgba(9,28,51,.20);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
     }
     #services .service-scene-tabs {
       position: relative;
@@ -4097,7 +4116,7 @@ section[id]:not(#hero) {
     @media (max-width: 650px) {
       #services .service-scene {
         min-height: clamp(550px, calc(100svh - 112px), 690px);
-        padding-block: clamp(18px, 2.4svh, 24px);
+        padding-block: var(--service-content-start) clamp(18px, 2.4svh, 24px);
       }
       #services .service-scene--photo .service-scene-image {
         height: 76%;
@@ -4144,9 +4163,18 @@ section[id]:not(#hero) {
     #services .service-chemical-f { clip-path: polygon(35.7% 9.5%, 22.4% 11.7%, 20.2% 13.8%, 20% 22.4%, 24% 82.4%, 28.8% 88.8%, 40.2% 93.1%, 59.3% 93.1%, 66.9% 91%, 73.6% 86.7%, 76% 82.4%, 76.7% 76%, 80% 16%, 77.9% 11.7%, 66.7% 9.5%); }
     #services .service-chemical-g { clip-path: polygon(33.6% 9.5%, 25.7% 11.7%, 23.3% 18.1%, 22.9% 24.5%, 26.9% 80.2%, 28.6% 82.4%, 34.8% 84.5%, 59.3% 84.5%, 72.9% 82.4%, 74% 80.2%, 80% 28.8%, 78.3% 22.4%, 79.5% 16%, 77.1% 11.7%, 62.1% 9.5%); }
     @media (min-width: 651px) and (max-height: 780px) {
-      #services .service-scene--products { padding-block: 20px; }
+      #services .service-scene--products { padding-block: var(--service-content-start) 20px; }
     }
   </style>
+  <div class="service-scene-controls" role="group" aria-label="Seleccionar sección de servicios">
+    <div class="service-scene-tabs">
+      <span class="service-scene-indicator" aria-hidden="true"><span class="service-scene-indicator-fill"></span></span>
+      <button type="button" class="service-scene-tab" aria-label="Mantenimiento y reparación" aria-controls="service-maintenance" aria-current="true">Mantenimiento</button>
+      <button type="button" class="service-scene-tab" aria-label="Productos: químicos, equipos e instalaciones" aria-controls="service-products">Productos</button>
+      <button type="button" class="service-scene-tab" aria-label="Construcción y remodelación" aria-controls="service-construction">Remodelación</button>
+    </div>
+    <button type="button" class="service-scene-toggle" aria-label="Pausar carrusel" hidden>Ⅱ</button>
+  </div>
   <div class="service-scenes">
     <article class="service-scene service-scene--photo is-current" id="service-maintenance" aria-labelledby="service-maintenance-title">
       <img class="service-scene-image" src="assets/images/SERVICIOS/ESCENAS/mantenimiento-personaje.webp" alt="" width="1774" height="887" decoding="async" loading="lazy">
@@ -4244,15 +4272,6 @@ section[id]:not(#hero) {
         </div>
       </div>
     </article>
-  </div>
-  <div class="service-scene-controls" role="group" aria-label="Seleccionar sección de servicios">
-    <div class="service-scene-tabs">
-      <span class="service-scene-indicator" aria-hidden="true"><span class="service-scene-indicator-fill"></span></span>
-      <button type="button" class="service-scene-tab" aria-label="Mantenimiento y reparación" aria-controls="service-maintenance" aria-current="true">Mantenimiento</button>
-      <button type="button" class="service-scene-tab" aria-label="Productos: químicos, equipos e instalaciones" aria-controls="service-products">Productos</button>
-      <button type="button" class="service-scene-tab" aria-label="Construcción y remodelación" aria-controls="service-construction">Remodelación</button>
-    </div>
-    <button type="button" class="service-scene-toggle" aria-label="Pausar carrusel" hidden>Ⅱ</button>
   </div>
 </section>
 
