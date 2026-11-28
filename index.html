@@ -3881,7 +3881,8 @@ section[id]:not(#hero) {
         linear-gradient(0deg, rgba(8,18,25,.96), rgba(8,18,25,.57) 34%, transparent 78%),
         linear-gradient(90deg, rgba(8,18,25,.66), rgba(8,18,25,.16) 58%, transparent 83%);
     }
-    #services .service-scene--construction { --scene-focus: 54% 56%; }
+    #services .service-scene--photo { --scene-focus: 73% 33%; }
+    #services .service-scene--construction { --scene-focus: 71% 30%; }
     #services .service-scene .label {
       margin-bottom: 12px;
       padding-left: 0;
@@ -3939,7 +3940,7 @@ section[id]:not(#hero) {
     }
     #services .service-scene--products {
       align-items: center;
-      background: #fff;
+      background: #e9f3fb url('assets/images/SERVICIOS/ESCENAS/fondo-productos-estudio.webp') center / cover no-repeat;
       color: #152d50;
     }
     #services .service-scene--products h2 {
@@ -4008,16 +4009,25 @@ section[id]:not(#hero) {
     #services .service-accessory-analyzer { --left: 3%; --bottom: 36%; --width: 40%; --height: 45%; }
     #services .service-accessory-robot { --left: 33%; --width: 62%; --height: 63%; }
     #services .service-accessory-head { --left: 61%; --width: 36%; --height: 26%; }
-    #services .service-equipment-filter { --left: 1%; --width: 42%; --height: 90%; }
-    #services .service-equipment-pump { --left: 53%; --width: 47%; --height: 75%; z-index: 1; }
-    #services .service-equipment-heater {
-      --left: 26%;
-      --bottom: -10%;
-      --width: 49%;
-      --height: 91%;
-      mix-blend-mode: multiply;
-      filter: none;
+    #services .service-montage--equipment { width: 100%; container-type: size; }
+    #services .service-equipment-stage {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 94%;
+      width: min(94%, 142cqh);
+      aspect-ratio: 1.44;
+      transform: translateX(-50%);
+      isolation: isolate;
     }
+    #services .service-equipment-stage img {
+      height: auto;
+      filter: drop-shadow(0 3px 3px rgba(27,53,75,.22));
+    }
+    #services .service-equipment-heat { --left: 6%; --width: 50%; --bottom: 17%; z-index: 1; }
+    #services .service-equipment-filter { --left: 52%; --width: 30%; --bottom: 14%; z-index: 2; }
+    #services .service-equipment-chlorinator { --left: 84%; --width: 15%; --bottom: 5%; z-index: 3; }
+    #services .service-equipment-motor { --left: 0%; --width: 57%; z-index: 4; }
     #services .service-scene-controls {
       position: relative;
       display: flex;
@@ -4057,7 +4067,7 @@ section[id]:not(#hero) {
     @media (max-width: 650px) {
       #services .service-scene { min-height: clamp(550px, calc(100svh - 112px), 690px); }
       #services .service-scene--photo::after {
-        background: linear-gradient(0deg, rgba(8,18,25,.97), rgba(8,18,25,.84) 52%, rgba(8,18,25,.08) 94%);
+        background: linear-gradient(0deg, rgba(8,18,25,.98), rgba(8,18,25,.91) 42%, rgba(8,18,25,.63) 59%, rgba(8,18,25,.14) 78%, transparent);
       }
       #services .service-scene h2 { font-size: clamp(2.75rem, 10vw, 4rem); }
       #services .service-scene-details,
@@ -4075,8 +4085,7 @@ section[id]:not(#hero) {
       #services .service-product-copy { border: 0; padding: 5px 0; margin: 0; }
     }
     /* Contours follow the supplied cutouts while retaining their original labels. */
-    #services .service-montage--chemicals img,
-    #services .service-equipment-heater {
+    #services .service-montage--chemicals img {
       height: auto;
       filter: none;
       mix-blend-mode: normal;
@@ -4088,14 +4097,13 @@ section[id]:not(#hero) {
     #services .service-chemical-e { clip-path: polygon(42.9% 9.5%, 22.1% 11.7%, 15.5% 13.8%, 13.3% 20.2%, 14.3% 26.7%, 12.6% 28.8%, 16.4% 39.5%, 20.5% 43.8%, 27.4% 78.1%, 33.8% 84.5%, 38.1% 86.7%, 47.6% 88.8%, 55.7% 88.8%, 65.2% 86.7%, 69.5% 84.5%, 75.7% 78.1%, 84% 37.4%, 88.6% 33.1%, 90.2% 20.2%, 90% 16%, 88.1% 13.8%, 81.2% 11.7%, 60.2% 9.5%); }
     #services .service-chemical-f { clip-path: polygon(35.7% 9.5%, 22.4% 11.7%, 20.2% 13.8%, 20% 22.4%, 24% 82.4%, 28.8% 88.8%, 40.2% 93.1%, 59.3% 93.1%, 66.9% 91%, 73.6% 86.7%, 76% 82.4%, 76.7% 76%, 80% 16%, 77.9% 11.7%, 66.7% 9.5%); }
     #services .service-chemical-g { clip-path: polygon(33.6% 9.5%, 25.7% 11.7%, 23.3% 18.1%, 22.9% 24.5%, 26.9% 80.2%, 28.6% 82.4%, 34.8% 84.5%, 59.3% 84.5%, 72.9% 82.4%, 74% 80.2%, 80% 28.8%, 78.3% 22.4%, 79.5% 16%, 77.1% 11.7%, 62.1% 9.5%); }
-    #services .service-equipment-heater { clip-path: polygon(38.6% 27.1%, 39.4% 29%, 21.2% 30.8%, 14% 32.7%, 12.7% 38.3%, 10.7% 40.2%, 12.9% 68.3%, 13.5% 70.2%, 48.5% 75.8%, 65% 75.8%, 84.8% 64.6%, 87.1% 60.8%, 88.2% 51.5%, 92.3% 49.6%, 93.1% 45.8%, 88.7% 42.1%, 88.4% 34.6%, 86.5% 30.8%, 52.3% 29%, 51.5% 27.1%); }
     @media (min-width: 651px) and (max-height: 780px) {
       #services .service-scene--products { padding-block: 20px; }
     }
   </style>
   <div class="service-scenes">
     <article class="service-scene service-scene--photo is-current" id="service-maintenance" aria-labelledby="service-maintenance-title">
-      <img src="assets/images/SERVICIOS/ESCENAS/mantenimiento.jpg" alt="" width="1920" height="1440" decoding="async" class="service-scene-image" loading="lazy">
+      <img class="service-scene-image" src="assets/images/SERVICIOS/ESCENAS/mantenimiento-personaje.webp" alt="" width="1774" height="887" decoding="async" loading="lazy">
       <div class="container service-scene-copy" data-scene-text>
         <span class="label">Nuestros servicios</span>
         <h2 id="service-maintenance-title">Mantenimiento y reparación</h2>
@@ -4156,10 +4164,13 @@ section[id]:not(#hero) {
           </div>
           </div>
           <div class="service-product-family">
-            <div class="service-product-montage">
-              <img class="service-equipment-filter" src="assets/images/SERVICIOS/ESCENAS/filtro.png" alt="Filtro Hayward" width="363" height="480" decoding="async">
-              <img class="service-equipment-pump" src="assets/images/SERVICIOS/ESCENAS/bomba-calor.png" alt="Bomba de calor Hayward" width="480" height="480" decoding="async">
-              <img class="service-equipment-heater" src="assets/images/SERVICIOS/ESCENAS/caldera.png" alt="Caldera Hayward" width="363" height="480" decoding="async">
+            <div class="service-product-montage service-montage--equipment">
+              <div class="service-equipment-stage">
+                <img class="service-equipment-heat" src="assets/images/SERVICIOS/ESCENAS/bomba-calor-estudio.webp" alt="Bomba de calor Hayward" width="569" height="640" decoding="async" loading="lazy">
+                <img class="service-equipment-filter" src="assets/images/SERVICIOS/ESCENAS/filtro-estudio.webp" alt="Filtro Hayward" width="333" height="640" decoding="async" loading="lazy">
+                <img class="service-equipment-chlorinator" src="assets/images/SERVICIOS/ESCENAS/clorador-estudio.webp" alt="Clorador Pentair" width="205" height="640" decoding="async" loading="lazy">
+                <img class="service-equipment-motor" src="assets/images/SERVICIOS/ESCENAS/motobomba-estudio.webp" alt="Motobomba Hayward" width="640" height="429" decoding="async" loading="lazy">
+              </div>
             </div>
           <div class="service-product-copy" data-scene-text>
             <h3>Venta de equipos</h3>
@@ -4171,7 +4182,7 @@ section[id]:not(#hero) {
     </article>
 
     <article class="service-scene service-scene--photo service-scene--construction" id="service-construction" aria-labelledby="service-construction-title" aria-hidden="true" inert>
-      <img src="assets/images/SERVICIOS/ESCENAS/remodelacion.jpg" alt="" width="1280" height="960" decoding="async" class="service-scene-image" loading="lazy">
+      <img class="service-scene-image" src="assets/images/SERVICIOS/ESCENAS/remodelacion-personaje.webp" alt="" width="1774" height="887" decoding="async" loading="lazy">
       <div class="container service-scene-copy" data-scene-text>
         <span class="label">Nuestros servicios</span>
         <h2 id="service-construction-title">Construcción y remodelación</h2>
