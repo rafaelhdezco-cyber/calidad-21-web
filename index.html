@@ -4928,6 +4928,8 @@ section[id]:not(#hero) {
 <section id="trayectoria" class="section" aria-labelledby="trayectoria-title">
   <style>
     #trayectoria {
+      position: relative;
+      isolation: isolate;
       padding-block: clamp(32px, 6vw, 76px);
       background: #fff;
     }
@@ -4958,7 +4960,83 @@ section[id]:not(#hero) {
       width: 100%;
       min-width: 0;
       min-height: 0;
-      aspect-ratio: 1 / 1.618033989;
+      aspect-ratio: 3 / 4;
+    }
+
+    #trayectoria .trajectory-brand-tile {
+      place-items: center;
+      background: #fff;
+    }
+
+    #trayectoria .trajectory-brand-lockup {
+      display: grid;
+      justify-items: center;
+      width: 100%;
+      gap: clamp(7px, 1.15vw, 15px);
+    }
+
+    #trayectoria .trajectory-brand-emblem,
+    #trayectoria .trajectory-brand-wordmark {
+      display: block;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #trayectoria .trajectory-brand-emblem {
+      width: min(46%, 136px);
+      aspect-ratio: 400 / 420;
+      --art-width: 163%;
+      --art-left: -29.25%;
+      --art-top: -.9524%;
+    }
+
+    #trayectoria .trajectory-brand-wordmark {
+      width: min(75%, 222px);
+      aspect-ratio: 652 / 102;
+      --art-width: 100%;
+      --art-left: 0%;
+      --art-top: -455.8824%;
+    }
+
+    #trayectoria :is(.trajectory-brand-emblem, .trajectory-brand-wordmark) img {
+      position: absolute;
+      display: block;
+      width: var(--art-width);
+      max-width: none;
+      height: auto;
+      left: var(--art-left);
+      top: var(--art-top);
+    }
+
+    #trayectoria .trajectory-brand-in-motion .trajectory-brand-emblem { visibility: hidden; }
+
+    #trayectoria .trajectory-intro-layer {
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    #trayectoria .trajectory-intro-veil {
+      position: absolute;
+      inset: 0;
+      background: #fff;
+    }
+
+    #trayectoria .trajectory-intro-mark {
+      display: block;
+      position: absolute;
+      inset: 0 auto auto 0;
+      transform-origin: 0 0;
+    }
+
+    #trayectoria .trajectory-intro-title {
+      position: absolute;
+      width: 100%;
+      text-align: center;
+      color: var(--royal-dark);
+      font: 600 clamp(1.65rem, 4.4vw, 3.75rem)/1 'DM Sans', sans-serif;
+      letter-spacing: .07em;
     }
 
     #trayectoria .trajectory-copy {
@@ -5095,9 +5173,19 @@ section[id]:not(#hero) {
       #trayectoria .trajectory-copy p { font-size: .84rem; line-height: 1.42; }
     }
 
+    @media (min-width: 981px) and (max-width: 1080px) {
+      #trayectoria .trajectory-copy { padding: 15px; }
+    }
+
+    @media (max-width: 420px) {
+      #trayectoria .trajectory-copy { gap: 6px; padding: 9px; }
+      #trayectoria .trajectory-copy p { font-size: .8rem; line-height: 1.35; }
+    }
+
     @media (max-width: 380px) {
       #trayectoria .trajectory-grid { grid-template-columns: minmax(0, 1fr); }
       #trayectoria .trajectory-copy { padding: 20px; }
+      #trayectoria .trajectory-copy p { font-size: .91rem; line-height: 1.5; }
     }
   </style>
   <div class="container">
@@ -5109,7 +5197,12 @@ section[id]:not(#hero) {
         <h3>Los inicios del Ing. Rafael Hernández Meneses</h3>
         <p>El fundador y director de CALIDAD 21 inició su trayectoria en una empresa dedicada a las piscinas y fuentes, donde adquirió su primera experiencia en el sector.</p>
       </li>
-      <li class="trajectory-tile trajectory-photo trajectory-slot" data-photo-slot="inicios-fundador" aria-hidden="true"></li>
+      <li class="trajectory-tile trajectory-brand-tile" data-photo-slot="inicios-fundador">
+        <div class="trajectory-brand-lockup">
+          <span class="trajectory-brand-emblem" aria-hidden="true"><img src="assets/images/trayectoria/logo-original-calidad-21.png" width="652" height="652" alt="" decoding="async"></span>
+          <span class="trajectory-brand-wordmark"><img src="assets/images/trayectoria/logo-original-calidad-21.png" width="652" height="652" alt="CALIDAD 21" decoding="async"></span>
+        </div>
+      </li>
       <li class="trajectory-tile trajectory-photo trajectory-slot" data-photo-slot="fundacion" aria-hidden="true"></li>
       <li class="trajectory-tile trajectory-copy">
         <h3>La fundación de CALIDAD 21</h3>
@@ -5729,6 +5822,114 @@ function closeMobile() { mobileNav.classList.remove('open'); }
   }
   entry.observe(shell);
   exit.observe(section);
+})();
+
+(function initTrajectoryIntro() {
+  const section = document.getElementById('trayectoria');
+  if (!section || !window.IntersectionObserver || !Element.prototype.animate) return;
+
+  const header = section.querySelector('.trajectory-header');
+  const tile = section.querySelector('.trajectory-brand-tile');
+  if (!header || !tile) return;
+  const emblem = tile.querySelector('.trajectory-brand-emblem');
+  const art = emblem.querySelector('img');
+  const wordmark = tile.querySelector('.trajectory-brand-wordmark');
+  const navbar = document.getElementById('navbar');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let inRange = false;
+  let played = false;
+  let running = null;
+
+  function stop() {
+    if (!running) return;
+    const previous = running;
+    running = null;
+    previous.animations.forEach(animation => animation.cancel());
+    previous.layer.remove();
+    tile.classList.remove('trajectory-brand-in-motion');
+    window.removeEventListener('resize', stop);
+  }
+
+  function play() {
+    if (!inRange || played || reducedMotion.matches || document.body.classList.contains('preloading') ||
+        !art.complete || !art.naturalWidth) return;
+
+    const region = section.getBoundingClientRect();
+    const dest = emblem.getBoundingClientRect();
+    const navHeight = navbar ? navbar.getBoundingClientRect().height : 0;
+    const available = Math.min(region.height, window.innerHeight - navHeight);
+    const closeWidth = Math.min(282, region.width * .58, available * .48);
+    if (closeWidth < 96 || dest.width <= 0) return;
+
+    played = true;
+    const layer = document.createElement('div');
+    layer.className = 'trajectory-intro-layer';
+    layer.setAttribute('aria-hidden', 'true');
+    layer.style.height = available + 'px';
+
+    const veil = document.createElement('div');
+    veil.className = 'trajectory-intro-veil';
+    const title = document.createElement('span');
+    title.className = 'trajectory-intro-title';
+    title.textContent = 'TRAYECTORIA';
+
+    const mark = emblem.cloneNode(true);
+    mark.classList.add('trajectory-intro-mark');
+    mark.style.width = dest.width + 'px';
+    mark.style.height = dest.height + 'px';
+
+    const scale = closeWidth / dest.width;
+    const closeHeight = dest.height * scale;
+    const initialX = (region.width - closeWidth) / 2;
+    const initialY = (available - closeHeight) / 2 + 20;
+    title.style.top = Math.max(16, initialY - 74) + 'px';
+    const move = (x, y, scale) => 'translate3d(' + x + 'px,' + y + 'px,0) scale(' + scale + ')';
+    const start = move(initialX, initialY, scale);
+    const end = move(dest.left - region.left, dest.top - region.top, 1);
+
+    layer.append(veil, title, mark);
+    section.append(layer);
+    tile.classList.add('trajectory-brand-in-motion');
+    const animations = [
+      mark.animate([{ transform: start }, { transform: start, offset: .46, easing: 'cubic-bezier(.62,.03,.21,1)' }, { transform: end }], { duration: 2080, fill: 'both' }),
+      title.animate([{ opacity: 1 }, { opacity: 0 }], { delay: 880, duration: 375, fill: 'both', easing: 'ease-out' }),
+      veil.animate([{ opacity: 1 }, { opacity: 0 }], { delay: 1010, duration: 800, fill: 'both', easing: 'ease-in-out' }),
+      wordmark.animate([{ opacity: 0 }, { opacity: 1 }], { delay: 1780, duration: 300, fill: 'both', easing: 'ease-out' })
+    ];
+    const run = running = { layer, animations };
+    window.addEventListener('resize', stop, { once: true });
+    Promise.allSettled(animations.map(animation => animation.finished)).then(() => {
+      if (running === run) stop();
+    });
+  }
+
+  const arrival = new IntersectionObserver(function ([record]) {
+    inRange = record.isIntersecting;
+    if (inRange) play();
+  }, { rootMargin: '0px 0px -30% 0px' });
+
+  const departure = new IntersectionObserver(function ([record]) {
+    if (record.isIntersecting) return;
+    played = false;
+    stop();
+  });
+
+  const loader = new MutationObserver(function () {
+    if (document.body.classList.contains('preloading')) return;
+    loader.disconnect();
+    play();
+  });
+
+  art.addEventListener('load', play, { once: true });
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) stop();
+    else play();
+  });
+  if (document.body.classList.contains('preloading')) {
+    loader.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  }
+  arrival.observe(header);
+  departure.observe(header);
 })();
 
 (function initTrajectoryScroll() {
