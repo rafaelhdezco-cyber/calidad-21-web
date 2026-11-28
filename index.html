@@ -4294,6 +4294,11 @@ section[id]:not(#hero) {
         letter-spacing: -.02em;
       }
     }
+    @media (max-width: 360px) {
+      #services .service-scene-controls { width: calc(100% - 10px); padding-inline: 2px; gap: 0; }
+      #services .service-scene-tab { padding-inline: 0; }
+      #services .service-scene-indicator-fill { inset-inline: 1px; }
+    }
   </style>
   <div class="service-scene-controls" role="group" aria-label="Seleccionar sección de servicios">
     <div class="service-scene-tabs">
