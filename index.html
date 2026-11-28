@@ -4942,7 +4942,7 @@ section[id]:not(#hero) {
 
     #trayectoria .trajectory-header h2 {
       color: var(--royal-dark);
-      font-size: clamp(2.6rem, 6vw, 5rem);
+      font-size: clamp(2rem, 4.2vw, 3.5rem);
       line-height: .98;
       letter-spacing: -.035em;
     }
@@ -5035,7 +5035,8 @@ section[id]:not(#hero) {
       width: 100%;
       text-align: center;
       color: var(--royal-dark);
-      font: 600 clamp(1.65rem, 4.4vw, 3.75rem)/1 'DM Sans', sans-serif;
+      font: 600 clamp(1.15rem, 2.9vw, 2.6rem)/1 'DM Sans', sans-serif;
+      transform: translateY(-100%);
       letter-spacing: .07em;
     }
 
@@ -5858,8 +5859,10 @@ function closeMobile() { mobileNav.classList.remove('open'); }
     const dest = emblem.getBoundingClientRect();
     const navHeight = navbar ? navbar.getBoundingClientRect().height : 0;
     const available = Math.min(region.height, window.innerHeight - navHeight);
-    const closeWidth = Math.min(282, region.width * .58, available * .48);
-    if (closeWidth < 96 || dest.width <= 0) return;
+    if (dest.width <= 0 || available < 205) return;
+    const halfCloseWidth = Math.min(282, region.width * .58, available * .48) / 2;
+    // Preserve a subtle zoom-out even on one-column phones.
+    const closeWidth = Math.max(dest.width * 1.06, halfCloseWidth);
 
     played = true;
     const layer = document.createElement('div');
@@ -5882,7 +5885,7 @@ function closeMobile() { mobileNav.classList.remove('open'); }
     const closeHeight = dest.height * scale;
     const initialX = (region.width - closeWidth) / 2;
     const initialY = (available - closeHeight) / 2 + 20;
-    title.style.top = Math.max(16, initialY - 74) + 'px';
+    title.style.top = initialY - 18 + 'px';
     const move = (x, y, scale) => 'translate3d(' + x + 'px,' + y + 'px,0) scale(' + scale + ')';
     const start = move(initialX, initialY, scale);
     const end = move(dest.left - region.left, dest.top - region.top, 1);
