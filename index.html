@@ -5750,6 +5750,19 @@ section[id]:not(#hero) {
 
     #trayectoria .trajectory-entry--gallery .trajectory-photo { aspect-ratio: 1 / 1; }
 
+    #trayectoria .trajectory-entry--venetian .trajectory-copy { grid-column: span 2; }
+    #trayectoria .trajectory-entry--other {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      min-height: 0;
+    }
+
+    #trayectoria .trajectory-entry--other .trajectory-photo {
+      aspect-ratio: auto;
+      min-height: clamp(140px, 18vw, 245px);
+    }
+
+    #trayectoria :is(#trayectoria-galeria-title, #trayectoria-equipos) { scroll-margin-top: 88px; }
+
     #trayectoria .trajectory-entry--azteca {
       grid-column: span 1;
       grid-template-columns: minmax(0, 1fr);
@@ -5758,7 +5771,7 @@ section[id]:not(#hero) {
     @media (max-width: 980px) {
       #trayectoria .trajectory-grid { grid-template-columns: minmax(0, 1fr); }
       #trayectoria .trajectory-entry { grid-column: 1 / -1; min-height: 195px; }
-      #trayectoria .trajectory-entry--azteca { min-height: 0; }
+      #trayectoria :is(.trajectory-entry--azteca, .trajectory-entry--other) { min-height: 0; }
       #trayectoria .trajectory-entry--clients {
         grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
       }
@@ -5885,7 +5898,21 @@ section[id]:not(#hero) {
           <figcaption>Piscina interior</figcaption>
         </figure>
       </li>
-      <li id="trayectoria-galeria-title" class="trajectory-entry trajectory-entry--gallery" aria-label="Más proyectos">
+      <li class="trajectory-entry trajectory-entry--gallery trajectory-entry--other" aria-label="Otros proyectos">
+        <figure class="trajectory-photo" data-photo-slot="the-limited" style="--photo-focus: center 66%">
+          <img src="assets/images/trayectoria/the-limited.jpg" width="960" height="720" alt="Piscina interior junto a ventanales y lámparas colgantes" loading="lazy" decoding="async">
+          <figcaption>The Limited · Piscina</figcaption>
+        </figure>
+        <figure class="trajectory-photo" data-photo-slot="jacuzzi-proyecto" style="--photo-focus: center">
+          <img src="assets/images/trayectoria/jacuzzi-proyecto.jpg" width="960" height="720" alt="Jacuzzi cuadrado al ras de una terraza de madera" loading="lazy" decoding="async">
+          <figcaption>Jacuzzi exterior</figcaption>
+        </figure>
+      </li>
+      <li id="trayectoria-galeria-title" class="trajectory-entry trajectory-entry--gallery trajectory-entry--venetian" aria-labelledby="trajectory-venetian-title">
+        <div class="trajectory-copy">
+          <h3 id="trajectory-venetian-title">Cambio de veneciano</h3>
+          <p>Estos son algunos de los trabajos de cambio de mosaico veneciano que hemos realizado en piscinas y jacuzzis.</p>
+        </div>
         <figure class="trajectory-photo" data-photo-slot="veramonte" style="--photo-focus: center 67%">
           <img src="assets/images/trayectoria/veramonte.jpg" width="640" height="960" alt="Piscina techada con iluminación azul y pasillo de madera" loading="lazy" decoding="async">
           <figcaption>Veramonte · Piscina</figcaption>
@@ -5897,10 +5924,6 @@ section[id]:not(#hero) {
         <figure class="trajectory-photo" data-photo-slot="mision-catala" style="--photo-focus: center 68%">
           <img src="assets/images/trayectoria/mision-catala.jpg" width="640" height="960" alt="Piscina interior con un diseño geométrico de mosaico azul" loading="lazy" decoding="async">
           <figcaption>Misión Catalá · Piscina</figcaption>
-        </figure>
-        <figure class="trajectory-photo" data-photo-slot="the-limited" style="--photo-focus: center 66%">
-          <img src="assets/images/trayectoria/the-limited.jpg" width="960" height="720" alt="Piscina interior junto a ventanales y lámparas colgantes" loading="lazy" decoding="async">
-          <figcaption>The Limited · Piscina</figcaption>
         </figure>
         <figure class="trajectory-photo" data-photo-slot="gladiolas-la-punta-3" style="--photo-focus: center 62%">
           <img src="assets/images/trayectoria/gladiolas-la-punta-3.jpg" width="960" height="720" alt="Piscina interior revestida de mosaico azul junto a un ventanal" loading="lazy" decoding="async">
@@ -5914,10 +5937,15 @@ section[id]:not(#hero) {
           <img src="assets/images/trayectoria/gladiolas-la-punta-2.jpg" width="720" height="960" alt="Detalle de las franjas curvas en el mosaico azul de la piscina" loading="lazy" decoding="async">
           <figcaption>Gladiolas, La Punta · Detalle de mosaico</figcaption>
         </figure>
-        <figure class="trajectory-photo" data-photo-slot="jacuzzi-proyecto" style="--photo-focus: center">
-          <img src="assets/images/trayectoria/jacuzzi-proyecto.jpg" width="960" height="720" alt="Jacuzzi cuadrado al ras de una terraza de madera" loading="lazy" decoding="async">
-          <figcaption>Jacuzzi exterior</figcaption>
-        </figure>
+      </li>
+      <li id="trayectoria-equipos" class="trajectory-entry trajectory-entry--gallery trajectory-entry--equipment" aria-labelledby="trajectory-equipment-title">
+        <div class="trajectory-copy">
+          <h3 id="trajectory-equipment-title">Instalación de equipos</h3>
+          <p>Instalamos, organizamos y ponemos a punto equipos para piscinas y fuentes.</p>
+        </div>
+        <div class="trajectory-photo" data-photo-slot="instalacion-equipos-1" aria-hidden="true"></div>
+        <div class="trajectory-photo" data-photo-slot="instalacion-equipos-2" aria-hidden="true"></div>
+        <div class="trajectory-photo" data-photo-slot="instalacion-equipos-3" aria-hidden="true"></div>
       </li>
     </ol>
   </div>
