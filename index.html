@@ -5514,13 +5514,13 @@ section[id]:not(#hero) {
       min-height: clamp(215px, 20vw, 285px);
     }
 
-    #trayectoria .trajectory-entry:is(:nth-child(4n + 2), :nth-child(4n + 3)):not(.trajectory-entry--azteca, :last-child) .trajectory-photo { grid-column: 1; grid-row: 1; }
+    #trayectoria .trajectory-entry:is(:nth-child(2), :nth-child(3)) .trajectory-photo { grid-column: 1; grid-row: 1; }
 
-    #trayectoria .trajectory-entry:is(:nth-child(4n + 2), :nth-child(4n + 3)):not(.trajectory-entry--azteca, :last-child) .trajectory-copy { grid-column: 2; grid-row: 1; }
+    #trayectoria .trajectory-entry:is(:nth-child(2), :nth-child(3)) .trajectory-copy { grid-column: 2; grid-row: 1; }
 
-    #trayectoria .trajectory-entry:last-child {
-      grid-column: 1 / -1;
-      grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+    #trayectoria .trajectory-entry--clients {
+      grid-column: span 3;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     #trayectoria .trajectory-copy {
@@ -5553,7 +5553,7 @@ section[id]:not(#hero) {
     }
 
     #trayectoria .trajectory-entry:nth-child(2n) .trajectory-photo,
-    #trayectoria .trajectory-entry:last-child .trajectory-photo:last-child { background: #e9eff3; }
+    #trayectoria .trajectory-entry--clients .trajectory-photo:last-child { background: #e9eff3; }
 
     #trayectoria .trajectory-photo img {
       position: absolute;
@@ -5585,9 +5585,19 @@ section[id]:not(#hero) {
       }
     }
 
-    #trayectoria .trajectory-entry--televisa {
-      grid-column: span 3;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+    #trayectoria .trajectory-entry--televisa,
+    #trayectoria .trajectory-entry--gallery {
+      grid-column: 1 / -1;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    #trayectoria .trajectory-entry--gallery .trajectory-photo { aspect-ratio: 1 / 1; }
+
+    #trayectoria .trajectory-gallery-label {
+      grid-column: 1 / -1;
+      margin-block: clamp(16px, 2.5vw, 30px) 10px;
+      color: var(--royal-dark);
+      font-size: clamp(1.3rem, 2vw, 1.75rem);
     }
 
     #trayectoria .trajectory-entry--azteca {
@@ -5599,22 +5609,32 @@ section[id]:not(#hero) {
       #trayectoria .trajectory-grid { grid-template-columns: minmax(0, 1fr); }
       #trayectoria .trajectory-entry { grid-column: 1 / -1; min-height: 195px; }
       #trayectoria .trajectory-entry--azteca { min-height: 0; }
+      #trayectoria .trajectory-entry--clients {
+        grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      #trayectoria .trajectory-entry--televisa,
+      #trayectoria .trajectory-entry--clients,
+      #trayectoria .trajectory-entry--gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #trayectoria .trajectory-entry--televisa .trajectory-copy,
+      #trayectoria .trajectory-entry--clients .trajectory-copy,
+      #trayectoria .trajectory-photo--wide-mobile { grid-column: 1 / -1; }
+      #trayectoria .trajectory-entry--televisa .trajectory-photo { min-height: clamp(135px, 36vw, 215px); }
+      #trayectoria .trajectory-entry--clients .trajectory-photo { min-height: 115px; }
     }
 
     @media (max-width: 540px) {
       #trayectoria .trajectory-entry { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
-      #trayectoria .trajectory-entry:is(:nth-child(4n + 2), :nth-child(4n + 3)):not(.trajectory-entry--azteca, :last-child) {
+      #trayectoria .trajectory-entry:is(:nth-child(2), :nth-child(3)) {
         grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
       }
 
-      #trayectoria .trajectory-entry--televisa { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      #trayectoria .trajectory-entry--televisa .trajectory-copy { grid-column: 1 / -1; }
-      #trayectoria .trajectory-entry--televisa .trajectory-photo { min-height: 135px; }
+      #trayectoria .trajectory-entry--televisa,
+      #trayectoria .trajectory-entry--clients,
+      #trayectoria .trajectory-entry--gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       #trayectoria .trajectory-entry--azteca { grid-template-columns: minmax(0, 1fr); }
-
-      #trayectoria .trajectory-entry:last-child { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      #trayectoria .trajectory-entry:last-child .trajectory-copy { grid-column: 1 / -1; }
-      #trayectoria .trajectory-entry:last-child .trajectory-photo { min-height: 115px; }
     }
   </style>
   <div class="container">
@@ -5666,6 +5686,10 @@ section[id]:not(#hero) {
           <img src="assets/images/trayectoria/el-hotel-de-los-secretos.jpg" width="937" height="703" alt="Fuentes en funcionamiento en el exterior de la locación" loading="lazy" decoding="async">
           <figcaption>El hotel de los secretos</figcaption>
         </figure>
+        <figure class="trajectory-photo trajectory-photo--wide-mobile" data-photo-slot="fuente-novela-televisa" style="--photo-focus: center 57%">
+          <img src="assets/images/trayectoria/fuente-novela-televisa.jpg" width="960" height="720" alt="Chorros de agua en una fuente temporal al aire libre, instalada para una novela" loading="lazy" decoding="async">
+          <figcaption>Renta de fuente · Televisa</figcaption>
+        </figure>
       </li>
       <li class="trajectory-entry trajectory-entry--azteca">
         <div class="trajectory-copy">
@@ -5673,7 +5697,7 @@ section[id]:not(#hero) {
           <p>También trabajamos con TV Azteca, ampliando nuestra experiencia en proyectos para televisión.</p>
         </div>
       </li>
-      <li class="trajectory-entry">
+      <li class="trajectory-entry trajectory-entry--clients">
         <div class="trajectory-copy">
           <h3>Clientes actuales</h3>
           <p>Seguimos trabajando con Televisa y Aeroméxico (AM Formación Interna). Entre nuestros clientes también están Veramonte, Monte Fénix, Residencial Privée Bosques, Condominio Magno Misión Catalá y Condominio BA, entre otros.</p>
@@ -5685,6 +5709,41 @@ section[id]:not(#hero) {
         <figure class="trajectory-photo" data-photo-slot="clientes-actuales-2" style="--photo-focus: center 72%">
           <img src="assets/images/trayectoria/piscina-cliente.jpg" width="900" height="1600" alt="Piscina interior junto a un ventanal con vista a un jardín" loading="lazy" decoding="async">
           <figcaption>Piscina interior</figcaption>
+        </figure>
+      </li>
+      <li class="trajectory-entry trajectory-entry--gallery" aria-labelledby="trayectoria-galeria-title">
+        <h3 class="trajectory-gallery-label" id="trayectoria-galeria-title">Más proyectos</h3>
+        <figure class="trajectory-photo" data-photo-slot="veramonte" style="--photo-focus: center 67%">
+          <img src="assets/images/trayectoria/veramonte.jpg" width="640" height="960" alt="Piscina techada con iluminación azul y pasillo de madera" loading="lazy" decoding="async">
+          <figcaption>Veramonte · Piscina</figcaption>
+        </figure>
+        <figure class="trajectory-photo" data-photo-slot="jacuzzi-veramonte" style="--photo-focus: center 48%">
+          <img src="assets/images/trayectoria/jacuzzi-veramonte.jpg" width="720" height="960" alt="Jacuzzi circular de acabado claro al ras del piso" loading="lazy" decoding="async">
+          <figcaption>Veramonte · Jacuzzi</figcaption>
+        </figure>
+        <figure class="trajectory-photo" data-photo-slot="mision-catala" style="--photo-focus: center 68%">
+          <img src="assets/images/trayectoria/mision-catala.jpg" width="640" height="960" alt="Piscina interior con un diseño geométrico de mosaico azul" loading="lazy" decoding="async">
+          <figcaption>Misión Catalá · Piscina</figcaption>
+        </figure>
+        <figure class="trajectory-photo" data-photo-slot="the-limited" style="--photo-focus: center 66%">
+          <img src="assets/images/trayectoria/the-limited.jpg" width="960" height="720" alt="Piscina interior junto a ventanales y lámparas colgantes" loading="lazy" decoding="async">
+          <figcaption>The Limited · Piscina</figcaption>
+        </figure>
+        <figure class="trajectory-photo" data-photo-slot="gladiolas-la-punta-3" style="--photo-focus: center 62%">
+          <img src="assets/images/trayectoria/gladiolas-la-punta-3.jpg" width="960" height="720" alt="Piscina interior revestida de mosaico azul junto a un ventanal" loading="lazy" decoding="async">
+          <figcaption>Gladiolas, La Punta · Piscina</figcaption>
+        </figure>
+        <figure class="trajectory-photo" data-photo-slot="gladiolas-la-punta" style="--photo-focus: center">
+          <img src="assets/images/trayectoria/gladiolas-la-punta.jpg" width="720" height="960" alt="Vista cercana del acabado de mosaico azul alrededor de una salida de agua" loading="lazy" decoding="async">
+          <figcaption>Gladiolas, La Punta · Detalle de mosaico</figcaption>
+        </figure>
+        <figure class="trajectory-photo" data-photo-slot="gladiolas-la-punta-2" style="--photo-focus: center">
+          <img src="assets/images/trayectoria/gladiolas-la-punta-2.jpg" width="720" height="960" alt="Detalle de las franjas curvas en el mosaico azul de la piscina" loading="lazy" decoding="async">
+          <figcaption>Gladiolas, La Punta · Detalle de mosaico</figcaption>
+        </figure>
+        <figure class="trajectory-photo" data-photo-slot="jacuzzi-proyecto" style="--photo-focus: center">
+          <img src="assets/images/trayectoria/jacuzzi-proyecto.jpg" width="960" height="720" alt="Jacuzzi cuadrado al ras de una terraza de madera" loading="lazy" decoding="async">
+          <figcaption>Jacuzzi exterior</figcaption>
         </figure>
       </li>
     </ol>
