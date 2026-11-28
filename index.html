@@ -4104,6 +4104,7 @@ section[id]:not(#hero) {
         -webkit-mask-image: linear-gradient(#000 73%, transparent);
         mask-image: linear-gradient(#000 73%, transparent);
       }
+      body.service-controls-near-bottom #wa-float { translate: 0 -62px; }
       #services .service-scene--photo::after {
         background: linear-gradient(0deg, rgba(8,18,25,.98), rgba(8,18,25,.91) 42%, rgba(8,18,25,.63) 59%, rgba(8,18,25,.14) 78%, transparent);
       }
@@ -6192,6 +6193,12 @@ function closeMobile() { mobileNav.classList.remove('open'); }
     schedule();
   }, { threshold: 0.35 });
   observer.observe(stage);
+  const toolbar = controls.parentElement;
+  // On narrow screens keep the fixed WhatsApp shortcut clear of the carousel buttons.
+  const clearance = new IntersectionObserver(([entry]) => {
+    document.body.classList.toggle('service-controls-near-bottom', entry.isIntersecting);
+  }, { rootMargin: '-77% 0px 0px 0px' });
+  clearance.observe(toolbar);
 })();
 
 (function() {
