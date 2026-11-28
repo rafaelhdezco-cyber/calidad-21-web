@@ -5591,13 +5591,6 @@ section[id]:not(#hero) {
 
     #trayectoria .trajectory-entry--gallery .trajectory-photo { aspect-ratio: 1 / 1; }
 
-    #trayectoria .trajectory-gallery-label {
-      grid-column: 1 / -1;
-      margin-block: clamp(16px, 2.5vw, 30px) 10px;
-      color: var(--royal-dark);
-      font-size: clamp(1.3rem, 2vw, 1.75rem);
-    }
-
     #trayectoria .trajectory-entry--azteca {
       grid-column: span 1;
       grid-template-columns: minmax(0, 1fr);
@@ -5709,8 +5702,7 @@ section[id]:not(#hero) {
           <figcaption>Piscina interior</figcaption>
         </figure>
       </li>
-      <li class="trajectory-entry trajectory-entry--gallery" aria-labelledby="trayectoria-galeria-title">
-        <h3 class="trajectory-gallery-label" id="trayectoria-galeria-title">Más proyectos</h3>
+      <li id="trayectoria-galeria-title" class="trajectory-entry trajectory-entry--gallery" aria-label="Más proyectos">
         <figure class="trajectory-photo" data-photo-slot="veramonte" style="--photo-focus: center 67%">
           <img src="assets/images/trayectoria/veramonte.jpg" width="640" height="960" alt="Piscina techada con iluminación azul y pasillo de madera" loading="lazy" decoding="async">
           <figcaption>Veramonte · Piscina</figcaption>
