@@ -4456,6 +4456,15 @@ section[id]:not(#hero) {
       background: #fff;
     }
 
+    @media (prefers-reduced-motion: no-preference) {
+      #trayectoria .trajectory-content { transition: opacity 240ms ease-out; }
+      #trayectoria.trajectory-intro-gated .trajectory-content {
+        opacity: 0;
+        pointer-events: none;
+        transition: none;
+      }
+    }
+
     #trayectoria .trajectory-header {
       margin-bottom: clamp(18px, 3vw, 34px);
       padding-top: clamp(18px, 2.5vw, 32px);
@@ -4720,7 +4729,22 @@ section[id]:not(#hero) {
       #trayectoria .trajectory-copy p { font-size: .91rem; line-height: 1.5; }
     }
   </style>
-  <div class="container">
+  <script>
+    // Arm before the heading or grid can paint, including while the site preloader fades out.
+    (function () {
+      if (!window.IntersectionObserver || !Element.prototype.animate ||
+          matchMedia('(prefers-reduced-motion: reduce)').matches ||
+          location.hash.startsWith('#trayectoria-')) return;
+      const section = document.currentScript.parentElement;
+      section.classList.add('trajectory-intro-gated');
+      document.addEventListener('DOMContentLoaded', () => {
+        if (!section.classList.contains('trajectory-intro-managed')) {
+          section.classList.remove('trajectory-intro-gated');
+        }
+      }, { once: true });
+    })();
+  </script>
+  <div class="container trajectory-content">
     <header class="trajectory-header">
       <h2 id="trayectoria-title">Trayectoria</h2>
     </header>
@@ -5739,12 +5763,22 @@ function closeMobile() { mobileNav.classList.remove('open'); }
   if (!header || !tile) return;
   const emblem = tile.querySelector('.trajectory-brand-emblem');
   const art = emblem.querySelector('img');
-  const wordmark = tile.querySelector('.trajectory-brand-wordmark');
+  if (!art) return;
   const navbar = document.getElementById('navbar');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let inRange = false;
   let played = false;
   let running = null;
+  let assetTimer;
+  let jumpTimer;
+  let headingJump = location.hash === '#trayectoria';
+  const gate = hide => section.classList.toggle('trajectory-intro-gated', hide && !reducedMotion.matches);
+
+  function clearHeadingJump() {
+    headingJump = false;
+    window.clearTimeout(jumpTimer);
+    jumpTimer = undefined;
+  }
 
   function stop() {
     if (!running) return;
@@ -5754,14 +5788,43 @@ function closeMobile() { mobileNav.classList.remove('open'); }
     emblem.append(art);
     previous.layer.remove();
     tile.classList.remove('trajectory-brand-in-motion');
-    window.removeEventListener('resize', stop);
+    window.removeEventListener('resize', finish);
+  }
+
+  function finish() {
+    played = true;
+    window.clearTimeout(assetTimer);
+    assetTimer = undefined;
+    clearHeadingJump();
+    stop();
+    gate(false);
   }
 
   function play() {
-    if (!inRange || played || reducedMotion.matches || document.body.classList.contains('preloading') ||
-        !art.complete || !art.naturalWidth) return;
-
+    if (played || running) return;
     const region = section.getBoundingClientRect();
+    if (region.bottom <= 0 || region.top >= window.innerHeight) return;
+    const navBottom = navbar ? Math.max(0, navbar.getBoundingClientRect().bottom) : 0;
+
+    // A deep link or a natural return from below must never hide the part of the grid being read.
+    if (reducedMotion.matches || (!headingJump && header.getBoundingClientRect().bottom <= navBottom)) {
+      finish();
+      return;
+    }
+    if (!inRange || document.body.classList.contains('preloading')) return;
+    gate(true);
+    if (!art.complete) {
+      if (assetTimer === undefined) assetTimer = window.setTimeout(finish, 1500);
+      return;
+    }
+    if (!art.naturalWidth) {
+      finish();
+      return;
+    }
+    window.clearTimeout(assetTimer);
+    assetTimer = undefined;
+    clearHeadingJump();
+
     const dest = emblem.getBoundingClientRect();
     const navHeight = navbar ? navbar.getBoundingClientRect().height : 0;
     const available = Math.min(region.height, window.innerHeight - navHeight);
@@ -5769,7 +5832,10 @@ function closeMobile() { mobileNav.classList.remove('open'); }
     const referenceHeight = Math.min(reference ? reference.getBoundingClientRect().height : region.height, available);
     // Match the square frame used for the Nosotros introduction.
     const square = Math.round(Math.min(360, region.width - 44, referenceHeight * .66));
-    if (dest.width <= 0 || square < 140) return;
+    if (dest.width <= 0 || square < 140) {
+      finish();
+      return;
+    }
     const halfCloseWidth = Math.min(282, region.width * .58, available * .48) / 2;
     const closeWidth = Math.min(square * .90, Math.max(dest.width * 1.06, halfCloseWidth));
 
@@ -5814,25 +5880,30 @@ function closeMobile() { mobileNav.classList.remove('open'); }
       mark.animate([{ transform: start }, { transform: start, offset: .46, easing: 'cubic-bezier(.62,.03,.21,1)' }, { transform: end }], { duration: 2080, fill: 'both' }),
       title.animate([{ opacity: 1 }, { opacity: 0 }], { delay: 880, duration: 375, fill: 'both', easing: 'ease-out' }),
       plate.animate([{ opacity: 1 }, { opacity: 0 }], { delay: 1010, duration: 645, fill: 'both', easing: 'ease-in-out' }),
-      veil.animate([{ opacity: 1 }, { opacity: 0 }], { delay: 1010, duration: 800, fill: 'both', easing: 'ease-in-out' }),
-      wordmark.animate([{ opacity: 0 }, { opacity: 1 }], { delay: 1780, duration: 300, fill: 'both', easing: 'ease-out' })
+      veil.animate([{ opacity: 1 }, { opacity: 0 }], { delay: 1010, duration: 800, fill: 'both', easing: 'ease-in-out' })
     ];
     const run = running = { layer, animations };
-    window.addEventListener('resize', stop, { once: true });
+    window.addEventListener('resize', finish, { once: true });
     Promise.allSettled(animations.map(animation => animation.finished)).then(() => {
-      if (running === run) stop();
+      if (running === run) finish();
     });
   }
 
   const arrival = new IntersectionObserver(function ([record]) {
     inRange = record.isIntersecting;
-    if (inRange) play();
+    play();
   }, { rootMargin: '0px 0px -30% 0px' });
 
   const departure = new IntersectionObserver(function ([record]) {
-    if (record.isIntersecting) return;
+    if (record.isIntersecting) {
+      play();
+      return;
+    }
     played = false;
+    window.clearTimeout(assetTimer);
+    assetTimer = undefined;
     stop();
+    gate(true);
   });
 
   const loader = new MutationObserver(function () {
@@ -5841,10 +5912,31 @@ function closeMobile() { mobileNav.classList.remove('open'); }
     play();
   });
 
+  // Leave room for an intentional smooth jump to the heading from Contacto.
+  function expectHeading() {
+    if (played || running || reducedMotion.matches) return;
+    window.clearTimeout(jumpTimer);
+    headingJump = true;
+    jumpTimer = window.setTimeout(() => {
+      clearHeadingJump();
+      play();
+    }, 1800);
+  }
+  document.addEventListener('click', event => {
+    if (event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey &&
+        event.target instanceof Element && event.target.closest('a[href="#trayectoria"]')) expectHeading();
+  });
+  window.addEventListener('hashchange', () => {
+    if (location.hash === '#trayectoria') expectHeading();
+    else clearHeadingJump();
+  });
+  if (headingJump) window.addEventListener('load', expectHeading, { once: true });
   art.addEventListener('load', play, { once: true });
+  art.addEventListener('error', play, { once: true });
   reducedMotion.addEventListener('change', () => {
-    if (reducedMotion.matches) stop();
-    else play();
+    if (reducedMotion.matches && running) finish();
+    else if (reducedMotion.matches) gate(false);
+    else if (!played) { gate(true); play(); }
   });
   if (document.body.classList.contains('preloading')) {
     loader.observe(document.body, { attributes: true, attributeFilter: ['class'] });
@@ -5852,6 +5944,7 @@ function closeMobile() { mobileNav.classList.remove('open'); }
   arrival.observe(header);
   // Do not rearm while any part of Trayectoria is still visible.
   departure.observe(section);
+  section.classList.add('trajectory-intro-managed');
 })();
 
 (function initTrajectoryScroll() {
