@@ -5998,14 +5998,12 @@ section[id]:not(#hero) {
       #contact .form-group textarea { height: clamp(68px, 8.5svh, 83px); }
     }
 
-    #contact .contact-switch,
-    #contact .contact-intro-short,
-    #contact .contact-note-short { display: none; }
+    #contact .contact-intro-short { display: none; }
 
     @media (max-width: 650px), (orientation: landscape) and (max-height: 500px) and (hover: none) and (pointer: coarse) {
       #contact.section {
         display: flex;
-        align-items: flex-start;
+        align-items: center;
         min-height: calc(100svh - var(--contact-nav-offset, 64px));
         padding: clamp(15px, 5.2svh, 46px) 0;
         scroll-margin-top: var(--contact-nav-offset, 64px);
@@ -6030,72 +6028,19 @@ section[id]:not(#hero) {
       }
       #contact .contact-info .contact-intro {
         max-width: 35ch;
-        margin: 0 auto 9px;
+        margin: 0 auto 16px;
         font-size: .84rem;
         line-height: 1.35;
       }
       #contact .contact-intro-full { display: none; }
-      #contact .contact-intro-short,
-      #contact .contact-note-short { display: inline; }
-      #contact .contact-note-full { display: none; }
-      #contact .contact-switch:not([hidden]) {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 3px;
-        margin: 0 auto 9px;
-        padding: 3px;
-        background: #e3ecf3;
-        border: 1px solid #d5e2ed;
-      }
-      #contact .contact-switch button {
-        min-height: 39px;
-        padding: 4px;
-        border: 0;
-        background: transparent;
-        color: #243e57;
-        font: 600 .83rem / 1.12 'DM Sans', sans-serif;
-        cursor: pointer;
-      }
-      #contact .contact-switch button[aria-pressed="true"] {
-        background: #fff;
-        color: #113b61;
-        font-weight: 700;
-        box-shadow: 0 1px 5px rgba(17,52,84,.12);
-      }
-      #contact [data-contact-view="message"] .contact-channels,
-      #contact [data-contact-view="details"] .contact-form-wrap { display: none; }
-      #contact :is(.contact-channels, .contact-form-wrap) {
-        padding: clamp(10px, 3.2vw, 15px);
+      #contact .contact-intro-short { display: inline; }
+      #contact .contact-form-wrap { display: none; }
+      #contact .contact-channels {
+        padding: clamp(12px, 4vw, 18px);
         border: 1px solid #dce6ee;
         background: #fff;
         box-shadow: 0 6px 20px rgba(19,52,81,.07);
       }
-      #contact .contact-form-wrap { margin-top: 9px; }
-      #contact .contact-switch:not([hidden]) ~ .contact-channels,
-      #contact [data-contact-view] .contact-form-wrap { margin-top: 0; }
-      #contact #contactForm { display: grid; gap: clamp(5px, 1.55svh, 11px); }
-      #contact .form-row { gap: 9px; }
-      #contact .form-group { margin: 0; }
-      #contact .form-group label {
-        margin-bottom: 3px;
-        color: #263c52;
-        font: 600 .79rem / 1.2 'DM Sans', sans-serif;
-      }
-      #contact .form-group :is(input, select, textarea) {
-        min-height: 44px;
-        padding: 7px 8px;
-        font-size: 1rem;
-        line-height: 1.2;
-        border-radius: 3px;
-      }
-      #contact .form-group textarea { height: clamp(49px, 9svh, 77px); }
-      #contact .form-submit {
-        min-height: 44px;
-        padding: 5px 15px 5px 6px;
-        font-size: .85rem;
-        margin: 0;
-      }
-      #contact .form-note { margin: 0; font-size: .76rem; line-height: 1.28; }
       #contact .contact-details {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px 10px;
@@ -6119,25 +6064,21 @@ section[id]:not(#hero) {
 
     @media (max-width: 360px) and (max-height: 620px) {
       #contact.section { padding-block: 11px; }
-      #contact .contact-info .contact-intro { margin-bottom: 7px; }
-      #contact .contact-switch:not([hidden]) { margin-bottom: 7px; }
-      #contact #contactForm { gap: 6px; }
+      #contact .contact-info .contact-intro { margin-bottom: 12px; }
     }
 
     @media (orientation: landscape) and (max-height: 500px) and (hover: none) and (pointer: coarse) {
       #contact.section { align-items: center; padding-block: 8px; }
       #contact .container { max-width: 780px; }
-      #contact .contact-grid {
+      #contact .contact-info {
         display: grid;
-        grid-template-columns: minmax(0, .72fr) minmax(0, 1fr);
-        gap: 12px;
+        grid-template-columns: minmax(0, .8fr) minmax(0, 1fr);
+        gap: 16px;
         align-items: center;
       }
-      #contact [data-contact-view="details"] { grid-template-columns: minmax(0, 1fr); }
-      #contact [data-contact-view="details"] .contact-info { max-width: 480px; width: 100%; margin-inline: auto; }
       #contact .contact-info h2 { font-size: clamp(1.35rem, 5.4svh, 1.75rem); }
-      #contact #contactForm { gap: 5px; }
-      #contact .form-group textarea { height: 44px; }
+      #contact .contact-info .contact-intro { margin-bottom: 0; }
+      #contact .contact-details { gap: 7px 10px; margin-bottom: 8px; }
     }
   </style>
   <div class="container">
@@ -6147,10 +6088,6 @@ section[id]:not(#hero) {
           <p class="contact-overline">Contacto</p>
           <h2 id="contact-title">¿Listo para tener una <strong>piscina impecable?</strong></h2>
           <p class="contact-intro"><span class="contact-intro-full">Cuéntanos qué necesitas. Te orientamos con un diagnóstico claro y una propuesta honesta.</span><span class="contact-intro-short">Cuéntanos qué necesitas y te orientamos.</span></p>
-        </div>
-        <div class="contact-switch" role="group" aria-label="Opciones de contacto" hidden>
-          <button type="button" data-contact-panel="message" aria-controls="contact-message" aria-pressed="true">Escríbenos</button>
-          <button type="button" data-contact-panel="details" aria-controls="contact-channels" aria-pressed="false">Datos y redes</button>
         </div>
         <div class="contact-channels" id="contact-channels">
           <dl class="contact-details">
@@ -6241,7 +6178,7 @@ section[id]:not(#hero) {
             <span class="contact-submit-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
             Enviar mensaje
           </button>
-          <p class="form-note"><span class="contact-note-full">O contáctanos directamente por </span><span class="contact-note-short">O escríbenos por </span><a href="https://wa.me/5215550602915" target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
+          <p class="form-note">O contáctanos directamente por <a href="https://wa.me/5215550602915" target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
         </form>
       </div>
     </div>
@@ -6249,29 +6186,18 @@ section[id]:not(#hero) {
   <script>
     (function initMobileContact() {
       const contact = document.currentScript.parentElement;
-      const grid = contact.querySelector('.contact-grid');
-      const selector = contact.querySelector('.contact-switch');
-      const buttons = [...selector.querySelectorAll('button')];
       const navbar = document.getElementById('navbar');
       const phone = window.matchMedia('(max-width: 650px), (orientation: landscape) and (max-height: 500px) and (hover: none) and (pointer: coarse)');
 
-      function select(view) {
-        grid.dataset.contactView = view;
-        buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.contactPanel === view)));
-      }
-
       function fitViewport() {
-        selector.hidden = !phone.matches;
         if (!phone.matches) {
           contact.style.removeProperty('--contact-nav-offset');
           return;
         }
-        if (!grid.dataset.contactView) select('message');
         const navHeight = navbar?.getBoundingClientRect().height || 0;
         contact.style.setProperty('--contact-nav-offset', Math.max(64, Math.ceil(navHeight + 3)) + 'px');
       }
 
-      buttons.forEach(button => button.addEventListener('click', () => select(button.dataset.contactPanel)));
       phone.addEventListener('change', fitViewport);
       if (window.ResizeObserver && navbar) new ResizeObserver(fitViewport).observe(navbar);
       fitViewport();
