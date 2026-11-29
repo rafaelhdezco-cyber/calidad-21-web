@@ -7321,8 +7321,8 @@ function startSectionIntroAnimations(animations) {
 
   // Each group consumes only the next entries in the original list, top to bottom.
   const rowPatterns = [
-    [8, 4], [4, 8], [6, 6], [7, 5], [4, 8], [5, 7], [6, 6], [5, 7], [4, 8],
-    [3, 5, 4], [6, 6], [5, 3, 4], [6, 6], [5, 7], [5, 4, 3], [5, 7], [5, 7]
+    [8, 4], [4, 8], [6, 6], [7, 5], [4, 8], [5, 7], [6, 6], [5, 7], [5, 7],
+    [6, 6], [7, 5], [5, 7], [7, 5], [6, 6], [5, 7], [5, 4, 3], [5, 7], [5, 7]
   ];
   const widths = [];
   const compactWidths = [];
@@ -7360,11 +7360,13 @@ function startSectionIntroAnimations(animations) {
 
     if (column === 0) widths.push('clamp(174px, 56vw, 278px)');
     else if (column === 1) widths.push('clamp(206px, 68vw, 326px)');
+    else if (column === 9) widths.push('clamp(248px, 29vw, 365px)');
     else if (hasCopy) widths.push('min(84vw, ' + Math.round(214 + Math.min(100, maxCopy * .43)) + 'px)');
     else if (widest >= 1.26) widths.push('clamp(182px, 66vw, 305px)');
     else widths.push('clamp(158px, 53vw, 235px)');
     if (column === 0) compactWidths.push('clamp(149px, 49vw, 233px)');
     else if (column === 1) compactWidths.push('clamp(179px, 59vw, 270px)');
+    else if (column === 9) compactWidths.push('clamp(185px, 70vw, 322px)');
     else if (hasCopy) compactWidths.push('min(76vw, ' + Math.round(190 + Math.min(80, maxCopy * .37)) + 'px)');
     else if (widest >= 1.26) compactWidths.push('clamp(159px, 58vw, 260px)');
     else compactWidths.push('clamp(139px, 47vw, 212px)');
