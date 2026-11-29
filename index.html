@@ -5016,7 +5016,6 @@ section[id]:not(#hero) {
         max-height: none;
         aspect-ratio: auto;
       }
-      #why .why-photo-motion { border-radius: 18px 18px 0 0; }
       #why.why-entering .why-photo-motion { z-index: 0; }
       #why .why-photo-motion > img { object-position: 51% 56%; }
       #why .why-photo-signature {
@@ -5041,8 +5040,12 @@ section[id]:not(#hero) {
         box-shadow: 0 2px 12px rgba(12,26,43,.15);
       }
       #why .why-emblem img { display: block; width: 100%; height: 100%; object-fit: contain; }
-      #why .why-photo-signature strong { font-size: clamp(.87rem, 3.8vw, 1.16rem); line-height: 1.1; }
-      #why .why-photo-signature small { font-size: .67rem; line-height: 1.15; }
+      #why .why-photo-signature strong {
+        font-size: clamp(.83rem, 3.5vw, 1.07rem);
+        font-weight: 700;
+        line-height: 1.15;
+        letter-spacing: .065em;
+      }
       #why .why-photo-title { font-size: clamp(1.55rem, 12cqw, 3.5rem); }
       #why .why-intro {
         position: relative;
@@ -5098,17 +5101,12 @@ section[id]:not(#hero) {
       }
       #why .why-mobile-purpose button {
         min-height: 40px;
-        border: 1px solid #adc2d3;
+        border: 1px solid #17365b;
         border-radius: 999px;
-        background: #fff;
-        color: #123153;
-        font: 700 .8rem / 1.1 'Century Gothic', 'DM Sans', sans-serif;
-        cursor: pointer;
-      }
-      #why .why-mobile-purpose button:first-child {
-        border-color: #17365b;
         background: #17365b;
         color: #fff;
+        font: 700 .8rem / 1.1 'Century Gothic', 'DM Sans', sans-serif;
+        cursor: pointer;
       }
       #why .why-mobile-purpose button:focus-visible, #why .why-mobile-dialog button:focus-visible {
         outline: 2px solid #1e70ae;
@@ -5208,8 +5206,7 @@ section[id]:not(#hero) {
           <img src="assets/images/equipo-calidad-21-en-obra.webp" alt="Integrante del equipo aplicando un recubrimiento en obra" width="777" height="1200" loading="lazy" decoding="async">
           <div class="why-photo-signature">
             <span class="why-emblem"><img src="assets/images/Calidad21logopng.png" alt="" width="54" height="54" decoding="async"></span>
-            <strong>CALIDAD 21</strong>
-            <small>Piscinas y fuentes</small>
+            <strong>UNA MIRADA INTEGRAL</strong>
           </div>
           <span class="why-photo-title" aria-hidden="true">NOSOTROS</span>
         </div>
