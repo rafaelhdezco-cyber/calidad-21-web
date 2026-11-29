@@ -6397,26 +6397,42 @@ section[id]:not(#hero) {
       #contact .contact-intro-full { display: none; }
       #contact .contact-intro-short { display: inline; }
       #contact .contact-form-wrap { display: none; }
-      #contact .contact-channels { padding-inline: clamp(4px, 2vw, 10px); }
+      #contact .contact-channels {
+        padding-inline: clamp(4px, 2vw, 10px);
+        text-align: center;
+      }
       #contact .contact-details {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px 10px;
-        margin-bottom: 15px;
+        max-width: 350px;
+        margin: 0 auto 15px;
       }
-      #contact .contact-detail { padding-left: 23px; }
+      #contact .contact-detail { padding-left: 0; }
       #contact .contact-detail :is(dt, dd) { margin: 0; }
+      #contact .contact-detail dt {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+      }
       #contact .contact-detail dt, #contact .contact-social-heading { font-size: .75rem; }
       #contact .contact-detail dd { margin-top: 2px; font-size: .87rem; line-height: 1.35; }
+      #contact .contact-detail dd :is(a, span) { margin-inline: auto; }
       #contact .contact-detail-mark {
         display: block;
-        inset: 1px auto auto 0;
+        position: static;
+        flex: 0 0 16px;
         width: 16px;
         height: 16px;
         transform: none;
       }
       #contact .contact-detail:is(:first-child, :last-child) { grid-column: 1 / -1; }
       #contact .contact-social-heading { margin: 0 0 6px; }
-      #contact .contact-social-actions { gap: clamp(6px, 3vw, 12px); }
+      #contact .contact-social-actions {
+        flex-wrap: nowrap;
+        justify-content: center;
+        gap: clamp(6px, 3vw, 12px);
+      }
     }
 
     @media (max-width: 360px) and (max-height: 620px) {
