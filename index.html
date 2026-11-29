@@ -5542,7 +5542,6 @@ section[id]:not(#hero) {
       #trayectoria .trajectory-copy { padding: 15px; }
     }
 
-    #trayectoria .trajectory-grid-hint,
     #trayectoria-press-preview { display: none; }
 
     @media (max-width: 650px) {
@@ -5550,12 +5549,6 @@ section[id]:not(#hero) {
       #trayectoria .trajectory-content { padding-inline: 0; }
       #trayectoria .trajectory-header { margin: 0 16px 13px; padding: 11px 0 0; }
       #trayectoria .trajectory-header h2 { font-size: var(--phone-section-title); line-height: 1.1; }
-      #trayectoria.trajectory-has-reader .trajectory-grid-hint {
-        display: block;
-        margin-top: 4px;
-        font-size: var(--phone-body);
-        line-height: var(--phone-body-line);
-      }
       #trayectoria .trajectory-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; }
       #trayectoria .trajectory-tile { position: relative; }
       #trayectoria .trajectory-copy {
@@ -5732,7 +5725,6 @@ section[id]:not(#hero) {
   <div class="container trajectory-content">
     <header class="trajectory-header">
       <h2 id="trayectoria-title">Trayectoria</h2>
-      <p class="trajectory-grid-hint">Toca una ficha para ampliarla.</p>
     </header>
     <ol class="trajectory-grid">
       <li class="trajectory-tile trajectory-copy">
