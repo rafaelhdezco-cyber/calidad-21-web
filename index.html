@@ -5695,38 +5695,13 @@ section[id]:not(#hero) {
       to { opacity: 1; transform: scale(1); }
     }
     /* Horizontal magazine layout: the list itself remains in chronological order. */
-    #trayectoria .trajectory-controls[hidden] { display: none; }
     #trayectoria.trajectory-mosaic .trajectory-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
-    #trayectoria .trajectory-controls {
-      display: flex;
-      align-items: center;
-      gap: 3px;
-      flex: 0 0 auto;
-    }
-    #trayectoria .trajectory-controls button {
-      display: grid;
-      place-items: center;
-      width: 42px;
-      height: 42px;
-      padding: 0;
-      border: 1px solid #cddbe6;
-      border-radius: 50%;
-      background: #fff;
-      color: var(--royal-dark);
-      cursor: pointer;
-    }
-    #trayectoria .trajectory-controls button:hover { background: #edf5fb; }
-    #trayectoria .trajectory-controls button[disabled] { opacity: .38; cursor: default; }
-    #trayectoria .trajectory-controls svg { width: 17px; height: 17px; pointer-events: none; }
-    #trayectoria .trajectory-controls .trajectory-play-icon { display: none; }
-    #trayectoria .trajectory-controls button[data-paused="true"] .trajectory-play-icon { display: block; }
-    #trayectoria .trajectory-controls button[data-paused="true"] .trajectory-pause-icon { display: none; }
-    #trayectoria :is(.trajectory-controls button, .trajectory-viewport):focus-visible {
+    #trayectoria .trajectory-viewport:focus-visible {
       outline: 2px solid #237eb4;
       outline-offset: 2px;
     }
@@ -5836,7 +5811,6 @@ section[id]:not(#hero) {
     }
     @media (max-width: 650px) {
       #trayectoria.trajectory-mosaic .trajectory-header { margin-bottom: 12px; }
-      #trayectoria .trajectory-controls { display: none; }
       /* El navegador gestiona el deslizamiento incluso si el gesto empieza sobre una ficha. */
       #trayectoria .trajectory-open { touch-action: auto; }
       #trayectoria.trajectory-mosaic .trajectory-grid {
@@ -5872,18 +5846,6 @@ section[id]:not(#hero) {
   <div class="container trajectory-content">
     <header class="trajectory-header">
       <h2 id="trayectoria-title">Trayectoria</h2>
-      <div class="trajectory-controls" role="group" aria-label="Navegación de la galería" hidden>
-        <button type="button" data-trajectory-step="-1" aria-controls="trajectory-gallery" aria-label="Retroceder en Trayectoria">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>
-        </button>
-        <button type="button" class="trajectory-auto-toggle" aria-controls="trajectory-gallery" aria-label="Pausar avance automático">
-          <svg class="trajectory-pause-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3v14H7zm7 0h3v14h-3z"/></svg>
-          <svg class="trajectory-play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-        </button>
-        <button type="button" data-trajectory-step="1" aria-controls="trajectory-gallery" aria-label="Avanzar en Trayectoria">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg>
-        </button>
-      </div>
     </header>
     <div id="trajectory-gallery" class="trajectory-viewport" role="region" aria-label="Galería horizontal de Trayectoria">
     <ol class="trajectory-grid">
@@ -7305,8 +7267,7 @@ function startSectionIntroAnimations(animations) {
   const section = document.getElementById('trayectoria');
   const viewport = section?.querySelector('.trajectory-viewport');
   const grid = viewport?.querySelector('.trajectory-grid');
-  const controls = section?.querySelector('.trajectory-controls');
-  if (!grid || !controls || !window.IntersectionObserver) return;
+  if (!grid || !window.IntersectionObserver) return;
   const tiles = [...grid.children];
   if (!tiles.length) return;
 
@@ -7390,18 +7351,13 @@ function startSectionIntroAnimations(animations) {
   viewport.append(repeated);
 
   viewport.tabIndex = 0;
-  controls.hidden = false;
   section.classList.add('trajectory-mosaic');
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const phone = window.matchMedia('(max-width: 650px)');
   const preview = document.getElementById('trayectoria-press-preview');
-  const prev = controls.querySelector('[data-trajectory-step="-1"]');
-  const next = controls.querySelector('[data-trajectory-step="1"]');
-  const toggle = controls.querySelector('.trajectory-auto-toggle');
   const textTiles = [...tiles, ...repeatedTiles].filter(tile => tile.classList.contains('trajectory-copy'));
   let inView = false;
-  let paused = reduced.matches;
   let max = 0;
   let cycle = 0;
   let pointer = null;
@@ -7412,19 +7368,11 @@ function startSectionIntroAnimations(animations) {
   let position = null;
   let lastWritten = null;
 
-  function updateControls() {
-    const nearStart = viewport.scrollLeft <= 1;
-    const nearEnd = max <= 1 || viewport.scrollLeft >= max - 1;
-    prev.disabled = nearStart;
-    next.disabled = nearEnd;
-    toggle.dataset.paused = String(paused || nearEnd);
-    toggle.setAttribute('aria-label', nearEnd ? 'Volver al inicio de Trayectoria' :
-      paused ? 'Reanudar avance automático' : 'Pausar avance automático');
-    toggle.disabled = max <= 1;
-  }
 
   function eligible() {
-    return inView && !paused && !document.hidden && !pointer &&
+    const focus = document.activeElement;
+    const keyboardFocus = focus && viewport.contains(focus) && focus.matches(':focus-visible');
+    return inView && !reduced.matches && !document.hidden && !pointer && !keyboardFocus &&
       !preview?.open && !document.body.classList.contains('preloading') &&
       !section.classList.contains('trajectory-intro-gated') && cycle > 1 && max >= cycle - 1;
   }
@@ -7531,7 +7479,6 @@ function startSectionIntroAnimations(animations) {
     max = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
     cycle = repeated.getBoundingClientRect().left - grid.getBoundingClientRect().left;
     position = null;
-    updateControls();
     schedule();
   }
 
@@ -7557,7 +7504,9 @@ function startSectionIntroAnimations(animations) {
     const tile = event.target.closest('.trajectory-copy');
     tile?.classList.add('trajectory-arrived');
     pair.get(tile)?.classList.add('trajectory-arrived');
+    schedule();
   });
+  viewport.addEventListener('focusout', () => queueMicrotask(schedule));
 
   const visibility = new IntersectionObserver(([entry]) => {
     inView = entry.isIntersecting && entry.intersectionRatio >= .3;
@@ -7567,7 +7516,6 @@ function startSectionIntroAnimations(animations) {
 
   viewport.addEventListener('scroll', () => {
     if (lastWritten === null || Math.abs(viewport.scrollLeft - lastWritten) > 1) rest();
-    updateControls();
     schedule();
   }, {passive: true});
   viewport.addEventListener('wheel', () => rest(), {passive: true});
@@ -7608,26 +7556,7 @@ function startSectionIntroAnimations(animations) {
     }
   }, true);
 
-  [prev, next].forEach(button => button.addEventListener('click', () => {
-    rest(1100);
-    viewport.scrollBy({
-      left: viewport.clientWidth * .8 * Number(button.dataset.trajectoryStep),
-      behavior: reduced.matches ? 'instant' : 'smooth'
-    });
-  }));
-  toggle.addEventListener('click', () => {
-    if (viewport.scrollLeft >= max - 1 && max > 1) {
-      viewport.scrollLeft = 0;
-      paused = reduced.matches;
-    } else paused = !paused;
-    updateControls();
-    rest(300);
-  });
-  reduced.addEventListener('change', () => {
-    paused = reduced.matches;
-    updateControls();
-    schedule();
-  });
+  reduced.addEventListener('change', schedule);
   document.addEventListener('visibilitychange', schedule);
   preview?.addEventListener('close', () => rest(600));
   const state = new MutationObserver(schedule);
