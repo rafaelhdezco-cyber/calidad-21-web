@@ -5752,7 +5752,7 @@ section[id]:not(#hero) {
     #trayectoria.trajectory-mosaic .trajectory-grid {
       width: max-content;
       min-width: 100%;
-      height: clamp(340px, 58svh, 580px);
+      height: clamp(395px, 67svh, 665px);
       align-items: stretch;
       grid-template-rows: repeat(12, minmax(0, 1fr));
       gap: 4px;
@@ -5825,11 +5825,15 @@ section[id]:not(#hero) {
       #trayectoria.trajectory-mosaic .trajectory-header { margin-bottom: 12px; }
       #trayectoria.trajectory-mosaic .trajectory-controls button { width: 37px; height: 37px; }
       #trayectoria.trajectory-mosaic .trajectory-grid {
-        height: clamp(330px, 65svh, 495px);
+        height: clamp(376px, 72svh, 575px);
         gap: 3px;
       }
       #trayectoria.trajectory-mosaic .trajectory-copy { padding: 10px; gap: 6px; }
       #trayectoria.trajectory-mosaic .trajectory-copy h3 { font-size: clamp(.87rem, 3.35vw, 1.06rem); }
+    }
+    @media (max-width: 650px) and (max-height: 620px) {
+      #trayectoria.trajectory-mosaic { padding-block: 14px; }
+      #trayectoria.trajectory-mosaic .trajectory-header { padding-top: 8px; margin-bottom: 9px; }
     }
   </style>
   <script>
