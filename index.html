@@ -4389,7 +4389,7 @@ section[id]:not(#hero) {
         transform: translateX(calc(var(--service-mobile-group, 0) * 100%));
         transition: transform .42s cubic-bezier(.3,.78,.26,1);
       }
-      #services .service-mobile-stage { min-width: 0; min-height: 0; overflow: hidden; touch-action: pan-y pinch-zoom; }
+      #services .service-mobile-stage { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); min-width: 0; min-height: 0; overflow: hidden; touch-action: pan-y pinch-zoom; }
       #services .service-mobile-stage img {
         -webkit-user-drag: none;
         user-select: none;
@@ -4397,6 +4397,7 @@ section[id]:not(#hero) {
       #services .service-mobile-panel {
         position: relative;
         isolation: isolate;
+        grid-area: 1 / 1;
         display: grid;
         grid-template-rows: auto minmax(0, 1fr);
         width: 100%;
@@ -4897,7 +4898,7 @@ section[id]:not(#hero) {
 
     #why.why-entering .why-photo-title { display: grid; }
 
-    #why .why-photo img {
+    #why .why-photo-motion > img {
       position: absolute;
       inset: 0;
       display: block;
@@ -4993,8 +4994,10 @@ section[id]:not(#hero) {
       #why .why-purpose-grid { grid-template-columns: 1fr; }
     }
 
+    #why .why-photo-signature,
     #why .why-mobile-purpose,
     #why .why-mobile-team,
+    #why .why-metric .why-mobile-metric,
     #why .why-mobile-dialog:not([open]) { display: none; }
 
     @media (max-width: 650px) {
@@ -5009,13 +5012,37 @@ section[id]:not(#hero) {
       }
       #why .why-photo {
         width: 100%;
-        height: clamp(153px, 39svh, 365px);
+        height: clamp(158px, 46svh, 410px);
         max-height: none;
         aspect-ratio: auto;
       }
       #why .why-photo-motion { border-radius: 18px 18px 0 0; }
       #why.why-entering .why-photo-motion { z-index: 0; }
-      #why .why-photo img { object-position: 51% 56%; }
+      #why .why-photo-motion > img { object-position: 51% 56%; }
+      #why .why-photo-signature {
+        position: absolute;
+        inset: 43% 0 auto;
+        display: grid;
+        justify-items: center;
+        gap: 3px;
+        color: #fff;
+        font-family: 'Century Gothic', 'DM Sans', sans-serif;
+        text-align: center;
+        text-shadow: 0 1px 4px #101d30, 0 2px 12px #101d30;
+      }
+      #why .why-photo-signature .why-emblem {
+        display: grid;
+        place-items: center;
+        width: clamp(48px, 15vw, 74px);
+        aspect-ratio: 1;
+        padding: 8px;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 2px 12px rgba(12,26,43,.15);
+      }
+      #why .why-emblem img { display: block; width: 100%; height: 100%; object-fit: contain; }
+      #why .why-photo-signature strong { font-size: clamp(.87rem, 3.8vw, 1.16rem); line-height: 1.1; }
+      #why .why-photo-signature small { font-size: .67rem; line-height: 1.15; }
       #why .why-photo-title { font-size: clamp(1.55rem, 12cqw, 3.5rem); }
       #why .why-intro {
         position: relative;
@@ -5024,18 +5051,15 @@ section[id]:not(#hero) {
         padding: 24px clamp(10px, 3.6vw, 20px) 5px;
         border-radius: 50% 50% 0 0 / 24px 24px 0 0;
         background: #fff;
-        gap: 9px;
+        gap: 7px;
         text-align: center;
+        font-family: 'Century Gothic', 'DM Sans', sans-serif;
       }
-      #why .why-intro-copy .label {
-        display: block;
-        margin: 0 0 4px;
-        font-size: .69rem;
-      }
-      #why .why-intro-copy .label::before { display: none; }
+      #why .why-intro-copy .label { display: none; }
       #why .why-intro-copy h2 {
         gap: 2px;
-        font-size: clamp(1.17rem, 5.7vw, 1.85rem);
+        font-size: clamp(1.22rem, 5.65vw, 1.85rem);
+        font-weight: 650;
         line-height: 1.09;
       }
       #why .why-intro-copy h2 br { display: none; }
@@ -5046,8 +5070,8 @@ section[id]:not(#hero) {
         display: block;
         max-width: 44ch;
         margin-inline: auto;
-        font-size: .8rem;
-        line-height: 1.36;
+        font-size: .78rem;
+        line-height: 1.38;
         text-wrap: pretty;
       }
       #why .why-intro-metrics {
@@ -5057,6 +5081,8 @@ section[id]:not(#hero) {
       }
       #why .why-metric strong { margin-bottom: 2px; font-size: 1.48rem; }
       #why .why-metric span { font-size: .71rem; line-height: 1.23; }
+      #why .why-metric .why-mobile-metric { display: block; }
+      #why .why-metric .why-desktop-metric { display: none; }
       #why .why-purpose {
         margin-top: 0;
         padding: 6px clamp(10px, 3.6vw, 20px) 3px;
@@ -5065,8 +5091,10 @@ section[id]:not(#hero) {
       #why[data-why-mobile-ready] .why-purpose-grid { display: none; }
       #why .why-mobile-purpose:not([hidden]) {
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 8px;
+        width: min(55%, 182px);
+        grid-template-columns: 1fr;
+        gap: 6px;
+        margin-inline: auto;
       }
       #why .why-mobile-purpose button {
         min-height: 40px;
@@ -5074,7 +5102,7 @@ section[id]:not(#hero) {
         border-radius: 999px;
         background: #fff;
         color: #123153;
-        font: 700 .8rem / 1.1 'DM Sans', sans-serif;
+        font: 700 .8rem / 1.1 'Century Gothic', 'DM Sans', sans-serif;
         cursor: pointer;
       }
       #why .why-mobile-purpose button:first-child {
@@ -5087,7 +5115,8 @@ section[id]:not(#hero) {
         outline-offset: 2px;
       }
       #why:is(.why-awaiting, .why-entering) .why-intro [data-why-reveal] { opacity: 1; }
-      #why:is(.why-awaiting, .why-entering) :is(.why-intro, .why-purpose) {
+      #why.why-awaiting :is(.why-intro, .why-purpose) { visibility: hidden; }
+      #why:is(.why-awaiting, .why-entering) :is(.why-photo-signature, .why-intro, .why-purpose) {
         opacity: 0;
         pointer-events: none;
       }
@@ -5124,9 +5153,10 @@ section[id]:not(#hero) {
     }
 
     @media (max-width: 650px) and (max-height: 610px) {
-      #why .why-photo { height: clamp(125px, 32svh, 195px); }
-      #why .why-intro { padding-top: 22px; gap: 7px; }
-      #why .why-intro-details { gap: 6px; }
+      #why .why-photo { height: clamp(132px, 35svh, 205px); }
+      #why .why-intro { padding-top: 21px; gap: 6px; }
+      #why .why-intro-details { gap: 5px; }
+      #why .why-mobile-purpose button { min-height: 36px; }
     }
   </style>
   <script>
@@ -5156,16 +5186,18 @@ section[id]:not(#hero) {
         <div class="why-intro-details">
           <div class="why-team-copy" data-why-reveal>
             <p class="why-desktop-team">Nuestro equipo de arquitectos e ingenieros diseña y construye piscinas y fuentes con atención directa. Contamos con formación en Operación de Piscinas, <strong>constancia DC-3</strong> y el estándar de competencia. Trabajamos conforme a la normativa aplicable, los criterios técnicos y los estándares de seguridad.</p>
-            <p class="why-mobile-team">Diseñamos y construimos piscinas y fuentes. Nuestro equipo de arquitectos e ingenieros cuenta con formación en Operación de Piscinas, <strong>constancia DC-3</strong> y estándar de competencia. Seguimos la normativa y los estándares de seguridad.</p>
+            <p class="why-mobile-team">Arquitectos e ingenieros especializados en piscinas y fuentes. Formación en operación, <strong>constancia DC-3</strong> y estándar de competencia. Seguimos la normativa y los estándares de seguridad.</p>
           </div>
           <div class="why-intro-metrics" data-why-reveal>
             <div class="why-metric">
               <strong>25+</strong>
-              <span>Años de experiencia especializada en piscinas y fuentes</span>
+              <span class="why-desktop-metric">Años de experiencia especializada en piscinas y fuentes</span>
+              <span class="why-mobile-metric">Años de experiencia</span>
             </div>
             <div class="why-metric">
               <strong>100+</strong>
-              <span>Proyectos ejecutados con seguimiento y atención personalizada</span>
+              <span class="why-desktop-metric">Proyectos ejecutados con seguimiento y atención personalizada</span>
+              <span class="why-mobile-metric">Proyectos realizados</span>
             </div>
           </div>
         </div>
@@ -5174,6 +5206,11 @@ section[id]:not(#hero) {
       <div class="why-photo">
         <div class="why-photo-motion">
           <img src="assets/images/equipo-calidad-21-en-obra.webp" alt="Integrante del equipo aplicando un recubrimiento en obra" width="777" height="1200" loading="lazy" decoding="async">
+          <div class="why-photo-signature">
+            <span class="why-emblem"><img src="assets/images/Calidad21logopng.png" alt="" width="54" height="54" decoding="async"></span>
+            <strong>CALIDAD 21</strong>
+            <small>Piscinas y fuentes</small>
+          </div>
           <span class="why-photo-title" aria-hidden="true">NOSOTROS</span>
         </div>
       </div>
@@ -6672,7 +6709,7 @@ function closeMobile() { mobileNav.classList.remove('open'); }
   const copy = [...section.querySelectorAll('[data-why-reveal]')];
   const navbar = document.querySelector('#navbar');
   const phone = window.matchMedia('(max-width: 650px)');
-  const mobileCopy = [section.querySelector('.why-intro'), section.querySelector('.why-purpose')];
+  const mobileCopy = [section.querySelector('.why-photo-signature'), section.querySelector('.why-intro'), section.querySelector('.why-purpose')];
   section.classList.add('why-intro-managed');
   let inView = false;
   let played = false;
@@ -7189,26 +7226,57 @@ function closeMobile() { mobileNav.classList.remove('open'); }
   let remaining = slideTime;
   let advanceTimer = null;
   let startedAt = 0;
-  let entrance;
+  let transition = null;
+  let queued = null;
   let gesture = null;
   let ignoreClickUntil = 0;
 
+  function warmPanel(panel) {
+    panel.querySelectorAll('img[loading="lazy"]').forEach(img => {
+      img.fetchPriority = 'low';
+      img.loading = 'eager';
+    });
+  }
+
+  panels[index].setAttribute('data-service-active', '');
+
   function show(next, direction) {
     if (next === index || !panels[next]) return;
-    if (entrance) entrance.cancel();
-    panels[index].hidden = true;
+    if (transition) { queued = { next, direction }; return; }
+    const previous = panels[index];
+    const upcoming = panels[next];
+    previous.removeAttribute('data-service-active');
     index = next;
-    panels[index].hidden = false;
-    const group = Number(panels[index].dataset.group);
+    upcoming.hidden = false;
+    upcoming.setAttribute('data-service-active', '');
+    const group = Number(upcoming.dataset.group);
     carousel.style.setProperty('--service-mobile-group', group);
     groups.forEach((button, i) => button.setAttribute('aria-pressed', String(i === group)));
-    if (!reducedMotion.matches && panels[index].animate) {
-      entrance = panels[index].animate(
-        [{ opacity: .48, transform: 'translateX(' + (8 * direction) + '%)' },
-         { opacity: 1, transform: 'translateX(0)' }],
-        { duration: 360, easing: 'cubic-bezier(.2,.71,.25,1)' }
-      );
+    if (reducedMotion.matches || !upcoming.animate) {
+      previous.hidden = true;
+      return;
     }
+
+    previous.inert = true;
+    previous.setAttribute('aria-hidden', 'true');
+    const motion = { duration: 335, easing: 'cubic-bezier(.22,.72,.28,1)', fill: 'both' };
+    const horizontal = distance => 'translateX(' + distance + '%)';
+    const state = { motions: [
+      previous.animate([{ transform: horizontal(0) }, { transform: horizontal(-100 * direction) }], motion),
+      upcoming.animate([{ transform: horizontal(100 * direction) }, { transform: horizontal(0) }], motion)
+    ] };
+    transition = state;
+    Promise.allSettled(state.motions.map(animation => animation.finished)).then(() => {
+      if (transition !== state) return;
+      transition = null;
+      previous.hidden = true;
+      previous.removeAttribute('aria-hidden');
+      previous.inert = false;
+      state.motions.forEach(animation => animation.cancel());
+      const pending = queued;
+      queued = null;
+      if (pending && mobile.matches) navigate(pending.next, pending.direction);
+    });
   }
 
   function stopTimer() {
@@ -7230,6 +7298,10 @@ function closeMobile() { mobileNav.classList.remove('open'); }
   function syncPlayback() {
     if (!canAdvance()) { stopTimer(); return; }
     if (advanceTimer !== null) return;
+    warmPanel(panels[index]);
+    warmPanel(panels[(index + 1) % panels.length]);
+    warmPanel(panels[(index - 1 + panels.length) % panels.length]);
+    groups.forEach(button => warmPanel(panels[Number(button.dataset.firstSlide)]));
     startedAt = performance.now();
     advanceTimer = window.setTimeout(() => {
       advanceTimer = null;
