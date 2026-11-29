@@ -4172,13 +4172,6 @@ section[id]:not(#hero) {
       font-size: .72rem;
       line-height: 1.45;
     }
-    #services .service-chemical-a { --left: 0%; --bottom: 25%; --width: 39%; --height: 72%; }
-    #services .service-chemical-b { --left: 21%; --bottom: 28%; --width: 39%; --height: 70%; }
-    #services .service-chemical-c { --left: 43%; --bottom: 26%; --width: 39%; --height: 74%; }
-    #services .service-chemical-d { --left: 65%; --bottom: 24%; --width: 36%; --height: 67%; }
-    #services .service-chemical-e { --left: 6%; --width: 40%; --height: 61%; }
-    #services .service-chemical-f { --left: 32%; --width: 40%; --height: 55%; }
-    #services .service-chemical-g { --left: 57%; --width: 37%; --height: 56%; }
     #services .service-accessory-net { --left: 52%; --bottom: 26%; --width: 46%; --height: 70%; }
     #services .service-accessory-brush { --left: 18%; --bottom: 32%; --width: 53%; --height: 55%; }
     #services .service-accessory-hose { --left: 0%; --width: 57%; --height: 61%; }
@@ -4316,19 +4309,15 @@ section[id]:not(#hero) {
       #services .service-product-montage { width: 100%; height: clamp(89px, 13svh, 116px); }
       #services .service-product-copy { border: 0; padding: 5px 0; margin: 0; }
     }
-    /* Contours follow the supplied cutouts while retaining their original labels. */
+    #services .service-montage--chemicals { max-width: 380px; }
+    #services .service-montage--chemicals::before { content: none; }
     #services .service-montage--chemicals img {
-      height: auto;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-position: center bottom;
       filter: none;
-      mix-blend-mode: normal;
     }
-    #services .service-chemical-a { clip-path: polygon(20% 7.4%, 19.3% 13.8%, 21.4% 18.1%, 19.8% 20.2%, 20% 28.8%, 23.3% 33.1%, 28.3% 84.5%, 30.2% 88.8%, 36.9% 93.1%, 62.9% 93.1%, 67.1% 91%, 71% 86.7%, 76.4% 33.1%, 79.3% 28.8%, 79.8% 20.2%, 78.1% 18.1%, 80.2% 13.8%, 79.3% 7.4%); }
-    #services .service-chemical-b { clip-path: polygon(36% 7.4%, 20.7% 11.7%, 20% 20.2%, 16.7% 33.1%, 17.1% 41.7%, 22.6% 76%, 26.7% 82.4%, 30.7% 84.5%, 65.5% 84.5%, 72.9% 82.4%, 76% 80.2%, 78.3% 76%, 86.2% 31%, 86% 24.5%, 83.1% 16%, 76.4% 9.5%, 71.2% 7.4%); }
-    #services .service-chemical-c { clip-path: polygon(29% 7.4%, 17.9% 9.5%, 17.1% 13.8%, 17.9% 24.5%, 20.7% 26.7%, 26.2% 82.4%, 31.7% 88.8%, 43.6% 93.1%, 56.9% 93.1%, 69% 88.8%, 73.3% 84.5%, 74.8% 80.2%, 80% 26.7%, 83.3% 22.4%, 83.6% 11.7%, 83.1% 9.5%, 72.6% 7.4%); }
-    #services .service-chemical-d { clip-path: polygon(24.3% 7.4%, 20.2% 9.5%, 16.4% 13.8%, 14% 22.4%, 13.3% 31%, 19.3% 86.7%, 22.9% 93.1%, 31.2% 97.4%, 41.7% 97.4%, 72.6% 95.2%, 80.2% 91%, 82.9% 86.7%, 88.6% 31%, 82.9% 9.5%, 74% 7.4%); }
-    #services .service-chemical-e { clip-path: polygon(42.9% 9.5%, 22.1% 11.7%, 15.5% 13.8%, 13.3% 20.2%, 14.3% 26.7%, 12.6% 28.8%, 16.4% 39.5%, 20.5% 43.8%, 27.4% 78.1%, 33.8% 84.5%, 38.1% 86.7%, 47.6% 88.8%, 55.7% 88.8%, 65.2% 86.7%, 69.5% 84.5%, 75.7% 78.1%, 84% 37.4%, 88.6% 33.1%, 90.2% 20.2%, 90% 16%, 88.1% 13.8%, 81.2% 11.7%, 60.2% 9.5%); }
-    #services .service-chemical-f { clip-path: polygon(35.7% 9.5%, 22.4% 11.7%, 20.2% 13.8%, 20% 22.4%, 24% 82.4%, 28.8% 88.8%, 40.2% 93.1%, 59.3% 93.1%, 66.9% 91%, 73.6% 86.7%, 76% 82.4%, 76.7% 76%, 80% 16%, 77.9% 11.7%, 66.7% 9.5%); }
-    #services .service-chemical-g { clip-path: polygon(33.6% 9.5%, 25.7% 11.7%, 23.3% 18.1%, 22.9% 24.5%, 26.9% 80.2%, 28.6% 82.4%, 34.8% 84.5%, 59.3% 84.5%, 72.9% 82.4%, 74% 80.2%, 80% 28.8%, 78.3% 22.4%, 79.5% 16%, 77.1% 11.7%, 62.1% 9.5%); }
     @media (min-width: 651px) and (max-height: 780px) {
       #services .service-scene--products { padding-block: var(--service-content-start) 20px; }
     }
@@ -4646,13 +4635,7 @@ section[id]:not(#hero) {
         <div class="service-scene-products">
           <div class="service-product-family">
             <div class="service-product-montage service-montage--chemicals">
-              <img class="service-chemical-a" src="assets/images/SERVICIOS/ESCENAS/hit-ok.png" alt="Hit OK, 20 kg" width="420" height="420" decoding="async">
-              <img class="service-chemical-b" src="assets/images/SERVICIOS/ESCENAS/krystal-blue.png" alt="Krystal Blue, 20 L" width="420" height="420" decoding="async">
-              <img class="service-chemical-c" src="assets/images/SERVICIOS/ESCENAS/tricloro-granular.png" alt="Tricloro granular, 20 kg" width="420" height="420" decoding="async">
-              <img class="service-chemical-d" src="assets/images/SERVICIOS/ESCENAS/algisol.png" alt="Algisol, 20 L" width="420" height="420" decoding="async">
-              <img class="service-chemical-e" src="assets/images/SERVICIOS/ESCENAS/clorizide.png" alt="Clorizide 91" width="420" height="420" decoding="async">
-              <img class="service-chemical-f" src="assets/images/SERVICIOS/ESCENAS/shock-correctivo.png" alt="Shock Correctivo, 1 kg" width="420" height="420" decoding="async">
-              <img class="service-chemical-g" src="assets/images/SERVICIOS/ESCENAS/cristalin.png" alt="Cristalin Platinum, 5 L" width="420" height="420" decoding="async">
+              <img src="assets/images/SERVICIOS/MOVIL/quimicos-estudio-v-luz.webp" width="1536" height="1024" alt="Tricloro Granular al frente, con Krystal Blue de 20 L, Hit OK, Subir pH y Algisol en un montaje de estudio." loading="lazy" decoding="async">
             </div>
           <div class="service-product-copy" data-scene-text>
             <p class="service-product-kicker">Químicos para el cuidado del agua</p>
@@ -4767,7 +4750,7 @@ section[id]:not(#hero) {
             <p class="service-mobile-note">Referencias: <strong>ISO 9001</strong> y <strong>NOM-018-STPS-2015</strong>.</p>
           </div>
           <div class="service-mobile-product-art">
-            <img class="service-mobile-chemicals-photo" src="assets/images/SERVICIOS/MOVIL/quimicos-estudio-v.webp" width="1536" height="1024" alt="Tricloro Granular al frente, con Krystal Blue de 20 L, Hit OK, Subir pH y Algisol en un montaje de estudio." loading="lazy" decoding="async">
+            <img class="service-mobile-chemicals-photo" src="assets/images/SERVICIOS/MOVIL/quimicos-estudio-v-luz.webp" width="1536" height="1024" alt="Tricloro Granular al frente, con Krystal Blue de 20 L, Hit OK, Subir pH y Algisol en un montaje de estudio." loading="lazy" decoding="async">
           </div>
         </article>
         <article id="service-mobile-accesorios" class="service-mobile-panel service-mobile-panel--product service-mobile-panel--photo" data-group="1" aria-labelledby="service-mobile-title-accesorios" hidden>
