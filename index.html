@@ -3065,6 +3065,13 @@ body.hero-ready #hero .hero-stats { transition-delay: 360ms; }
   font-weight: 500;
   letter-spacing: -0.02em;
 }
+#hero .hero-copy-title .brand-num {
+  font-family: 'Crimson Text', serif;
+  font-weight: 600;
+  font-variant-numeric: lining-nums;
+  margin-left: 0;
+  top: 0;
+}
 #hero .hero-copy-title em {
   display: block;
   font-style: italic;
@@ -3959,7 +3966,7 @@ section[id]:not(#hero) {
   <div class="container hero-content">
     <div class="hero-inner">
       <div class="hero-copy" data-hero-copy>
-        <h1 class="hero-copy-title"><strong>CALIDAD 21,</strong> <em>sin&oacute;nimo de tranquilidad</em></h1>
+        <h1 class="hero-copy-title"><strong>CALIDAD <span class="brand-num">21</span>,</strong> <em>sin&oacute;nimo de tranquilidad</em></h1>
         <p class="hero-copy-sub">
           Mantenimiento, rehabilitaci&oacute;n y dise&ntilde;o de piscinas, fuentes y jacuzzis, con venta de qu&iacute;micos, equipos y capacitaci&oacute;n t&eacute;cnica especializada.
         </p>
@@ -5771,6 +5778,9 @@ section[id]:not(#hero) {
       overflow: hidden;
     }
     #trayectoria.trajectory-mosaic .trajectory-tile > .trajectory-photo { height: 100%; overflow: hidden; }
+    #trayectoria.trajectory-mosaic .trajectory-real-framing > figure.trajectory-photo > img {
+      object-fit: contain;
+    }
     #trayectoria.trajectory-mosaic .trajectory-brand-emblem { width: min(34%, 90px); }
     #trayectoria.trajectory-mosaic .trajectory-brand-wordmark { width: min(63%, 176px); }
     #trayectoria.trajectory-mosaic .trajectory-brand-lockup { gap: 6px; }
@@ -6003,7 +6013,7 @@ section[id]:not(#hero) {
       </li>
       <li class="trajectory-tile">
         <figure class="trajectory-photo" data-photo-slot="proyecto-construccion-fuente">
-          <img src="assets/images/portfolio-c21/CONSTRUCCION FUENTE.jpg" alt="Fuente interior de mosaico azul con chorros iluminados" loading="lazy" decoding="async">
+          <img src="assets/images/portfolio-c21/CONSTRUCCION FUENTE.jpg" width="800" height="600" alt="Fuente interior de mosaico azul con chorros iluminados" loading="lazy" decoding="async">
           <figcaption>Construcción de fuente<span class="trajectory-photo-detail">Integración hidráulica, acabados e iluminación</span></figcaption>
         </figure>
       </li>
@@ -6013,25 +6023,25 @@ section[id]:not(#hero) {
       </li>
       <li class="trajectory-tile">
         <figure class="trajectory-photo" data-photo-slot="proyecto-mantenimiento-preventivo" style="--photo-focus: center 50%">
-          <img src="assets/images/MANTENIMIENTO PISCINA.png" alt="Piscina exterior junto a un patio y una fachada blanca" loading="lazy" decoding="async">
+          <img src="assets/images/MANTENIMIENTO PISCINA.png" width="1536" height="1024" alt="Piscina exterior junto a un patio y una fachada blanca" loading="lazy" decoding="async">
           <figcaption>Mantenimiento preventivo de piscina<span class="trajectory-photo-detail">Limpieza, balance químico y revisión general</span></figcaption>
         </figure>
       </li>
       <li class="trajectory-tile">
         <figure class="trajectory-photo" data-photo-slot="proyecto-rehabilitacion-integral">
-          <img src="assets/images/MANTENIMIENTO DE REHABILITACION PISCINA.png" alt="Piscina interior de agua turquesa junto a un área de descanso" loading="lazy" decoding="async">
+          <img src="assets/images/MANTENIMIENTO DE REHABILITACION PISCINA.png" width="1024" height="1536" alt="Piscina interior de agua turquesa junto a un área de descanso" loading="lazy" decoding="async">
           <figcaption>Rehabilitación integral de piscina<span class="trajectory-photo-detail">Recuperación de superficie, agua y funcionamiento</span></figcaption>
         </figure>
       </li>
       <li class="trajectory-tile">
         <figure class="trajectory-photo" data-photo-slot="proyecto-mantenimiento-piscina-jacuzzi">
-          <img src="assets/images/MANTENIMIENTO.png" alt="Piscina y jacuzzi interiores con ventanales verticales" loading="lazy" decoding="async">
+          <img src="assets/images/MANTENIMIENTO.png" width="1536" height="1024" alt="Piscina y jacuzzi interiores con ventanales verticales" loading="lazy" decoding="async">
           <figcaption>Mantenimiento de piscina y jacuzzi<span class="trajectory-photo-detail">Conservación integral para operación continua</span></figcaption>
         </figure>
       </li>
       <li class="trajectory-tile">
         <figure class="trajectory-photo" data-photo-slot="proyecto-mantenimiento-integral">
-          <img src="assets/images/PROYE 7.png" alt="Piscina rectangular techada con vista hacia edificios" loading="lazy" decoding="async">
+          <img src="assets/images/PROYE 7.png" width="1536" height="1024" alt="Piscina rectangular techada con vista hacia edificios" loading="lazy" decoding="async">
           <figcaption>Mantenimiento integral de piscina<span class="trajectory-photo-detail">Control del agua, limpieza y revisión operativa</span></figcaption>
         </figure>
       </li>
@@ -6071,7 +6081,7 @@ section[id]:not(#hero) {
       </li>
       <li class="trajectory-tile">
         <figure class="trajectory-photo" data-photo-slot="proyecto-cambio-veneciano" style="--photo-focus: center 44%">
-          <img src="assets/images/portfolio-c21/rehabilitacion-alberca-superficie.jpg" alt="Superficie de mosaico azul de una piscina durante la obra" loading="lazy" decoding="async">
+          <img src="assets/images/portfolio-c21/rehabilitacion-alberca-superficie.jpg" width="3120" height="4160" alt="Superficie de mosaico azul de una piscina durante la obra" loading="lazy" decoding="async">
           <figcaption>Cambio de mosaico veneciano<span class="trajectory-photo-detail">Renovación del recubrimiento en toda la superficie</span></figcaption>
         </figure>
       </li>
@@ -6081,7 +6091,7 @@ section[id]:not(#hero) {
       </li>
       <li class="trajectory-tile">
         <figure class="trajectory-photo" data-photo-slot="instalacion-equipos-1">
-          <img src="assets/images/portfolio-c21/REDISTRIBUCION EH INSTALACION DE CUARTO DE MAQUINAS.jpg" alt="Equipos instalados en un cuarto de máquinas" loading="lazy" decoding="async">
+          <img src="assets/images/portfolio-c21/REDISTRIBUCION EH INSTALACION DE CUARTO DE MAQUINAS.jpg" width="2592" height="1944" alt="Equipos instalados en un cuarto de máquinas" loading="lazy" decoding="async">
           <figcaption>Redistribución de cuarto de máquinas<span class="trajectory-photo-detail">Instalación, organización y puesta a punto de equipos</span></figcaption>
         </figure>
       </li>
@@ -7328,6 +7338,14 @@ function startSectionIntroAnimations(animations) {
   const compactWidths = [];
   const columns = [];
   const rowCount = 24;
+  const photoRatios = new Map();
+  for (const tile of tiles) {
+    const photo = tile.querySelector(':scope > figure.trajectory-photo > img');
+    if (!photo) continue;
+    const w = Number(photo.getAttribute('width'));
+    const h = Number(photo.getAttribute('height'));
+    photoRatios.set(tile, w > 0 && h > 0 ? w / h : 1.25);
+  }
   let cursor = 0;
   while (cursor < tiles.length) {
     const column = widths.length;
@@ -7463,6 +7481,24 @@ function startSectionIntroAnimations(animations) {
     schedule();
   }
 
+  function fitPhotoColumns() {
+    const canvas = grid.getBoundingClientRect().height;
+    const gap = parseFloat(getComputedStyle(grid).rowGap) || 0;
+    const small = phone.matches;
+    const base = small ? compactWidths : widths;
+    const fitted = columns.map(({entries}, i) => {
+      if (i < 2 || !entries.every(tile => photoRatios.has(tile))) return base[i];
+      const inverseRatios = entries.reduce((sum, tile) => sum + 1 / photoRatios.get(tile), 0);
+      const natural = (canvas - (entries.length - 1) * gap) / inverseRatios;
+      const limit = small ? Math.min(350, viewport.clientWidth * .92) : 435;
+      return Math.round(Math.max(small ? 136 : 174, Math.min(limit, natural))) + 'px';
+    }).join(' ');
+    if (grid.style.gridTemplateColumns !== fitted) {
+      grid.style.gridTemplateColumns = fitted;
+      repeated.style.gridTemplateColumns = fitted;
+    }
+  }
+
   function fitTextTiles() {
     const gap = parseFloat(getComputedStyle(grid).rowGap) || 0;
     const step = (grid.getBoundingClientRect().height + gap) / rowCount;
@@ -7485,11 +7521,13 @@ function startSectionIntroAnimations(animations) {
         return count;
       });
       if (used + remainingTiles.length * 3 > rowCount) return {entries, planned: spans};
-      const weight = remainingTiles.reduce((sum, i) => sum + spans[i], 0);
+      const allPhotos = remainingTiles.every(i => photoRatios.has(entries[i]));
+      const weightFor = i => allPhotos ? 1 / photoRatios.get(entries[i]) : spans[i];
+      const weight = remainingTiles.reduce((sum, i) => sum + weightFor(i), 0);
       let allotted = used;
       remainingTiles.forEach((i, n) => {
         planned[i] = n === remainingTiles.length - 1 ? rowCount - allotted
-          : Math.max(3, Math.min(rowCount - allotted - 3 * (remainingTiles.length - n - 1), Math.round((rowCount - used) * spans[i] / weight)));
+          : Math.max(3, Math.min(rowCount - allotted - 3 * (remainingTiles.length - n - 1), Math.round((rowCount - used) * weightFor(i) / weight)));
         allotted += planned[i];
       });
       return {entries, planned};
@@ -7507,7 +7545,17 @@ function startSectionIntroAnimations(animations) {
   }
 
   function measure() {
+    fitPhotoColumns();
     fitTextTiles();
+    const framing = [...photoRatios].map(([tile, ratio]) => {
+      const r = tile.getBoundingClientRect();
+      const frame = r.width / Math.max(1, r.height);
+      return [tile, Math.min(frame / ratio, ratio / frame) < .72];
+    });
+    framing.forEach(([tile, contain]) => {
+      tile.classList.toggle('trajectory-real-framing', contain);
+      pair.get(tile)?.classList.toggle('trajectory-real-framing', contain);
+    });
     max = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
     cycle = repeated.getBoundingClientRect().left - grid.getBoundingClientRect().left;
     position = null;
