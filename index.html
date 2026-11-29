@@ -3870,10 +3870,11 @@ section[id]:not(#hero) {
     margin-bottom: 20px;
   }
   #footer .footer-brand { grid-column: 1 / -1; }
-  #footer .footer-col h4 { margin-bottom: 6px; font-size: var(--phone-caption); }
+  #footer .footer-slogan { font-size: .9rem; line-height: 1.4; }
+  #footer .footer-col h4 { margin-bottom: 6px; font-size: .7rem; }
   #footer .footer-links { gap: 6px; }
-  #footer .footer-links a { font-size: var(--phone-body); overflow-wrap: anywhere; }
-  #footer .footer-copy { font-size: var(--phone-caption); }
+  #footer .footer-links a { font-size: .8125rem; line-height: 1.45; overflow-wrap: anywhere; }
+  #footer .footer-copy { font-size: .6875rem; line-height: 1.45; }
 }
 
 /* On upright phones the brand header sits above the moving logos, not over them. */
@@ -4024,6 +4025,9 @@ section[id]:not(#hero) {
       padding: 0;
       background: #fff;
       overflow: hidden;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      #services.services-entry-pending:not(:focus-within) { opacity: 0; }
     }
     #services .service-scenes { display: grid; isolation: isolate; overflow: hidden; touch-action: pan-y; }
     #services .service-scene {
@@ -7698,6 +7702,70 @@ function startSectionIntroAnimations(animations) {
     resetContent();
     opener?.focus({ preventScroll: true });
     opener = undefined;
+  });
+})();
+
+(function initServicesEntrance() {
+  const section = document.getElementById('services');
+  if (!section?.animate) return;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const pendingClass = 'services-entry-pending';
+  let lastY = Math.max(window.scrollY, 0);
+  let frame = 0;
+  let entrance;
+
+  function setPending(pending) {
+    section.classList.toggle(pendingClass, pending && !reduced.matches);
+  }
+
+  if (location.hash !== '#services' && section.getBoundingClientRect().top >= window.innerHeight * .72) {
+    setPending(true);
+  }
+
+  function update() {
+    frame = 0;
+    const y = Math.max(window.scrollY, 0);
+    const direction = Math.sign(y - lastY);
+    lastY = y;
+    const {top, bottom} = section.getBoundingClientRect();
+    const height = window.innerHeight;
+    if (reduced.matches || bottom <= 0) {
+      setPending(false);
+      return;
+    }
+    if (top >= height) {
+      entrance?.cancel();
+      setPending(true);
+      return;
+    }
+    if (!section.classList.contains(pendingClass)) return;
+    if (direction > 0 && top < height * .96) {
+      entrance = section.animate([{opacity: 0}, {opacity: 1}], {
+        duration: 680,
+        easing: 'cubic-bezier(.22,.61,.36,1)'
+      });
+      setPending(false);
+    } else if (direction <= 0 && top < height * .72) {
+      setPending(false);
+    }
+  }
+
+  function requestUpdate() {
+    if (!frame) frame = window.requestAnimationFrame(update);
+  }
+
+  window.addEventListener('scroll', requestUpdate, {passive: true});
+  window.addEventListener('resize', requestUpdate, {passive: true});
+  window.addEventListener('pageshow', event => {
+    if (!event.persisted) return;
+    lastY = Math.max(window.scrollY, 0);
+    entrance?.cancel();
+    setPending(section.getBoundingClientRect().top >= window.innerHeight);
+  });
+  section.addEventListener('focusin', () => setPending(false));
+  reduced.addEventListener('change', () => {
+    if (reduced.matches) entrance?.cancel();
+    requestUpdate();
   });
 })();
 
