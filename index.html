@@ -5843,7 +5843,9 @@ section[id]:not(#hero) {
     }
     @media (max-width: 650px) {
       #trayectoria.trajectory-mosaic .trajectory-header { margin-bottom: 12px; }
-      #trayectoria.trajectory-mosaic .trajectory-controls button { width: 37px; height: 37px; }
+      #trayectoria .trajectory-controls { display: none; }
+      /* El navegador gestiona el deslizamiento incluso si el gesto empieza sobre una ficha. */
+      #trayectoria .trajectory-open { touch-action: auto; }
       #trayectoria.trajectory-mosaic .trajectory-grid {
         height: clamp(328px, 62svh, 505px);
         grid-template-columns: var(--trajectory-compact-columns);
