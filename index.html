@@ -4221,11 +4221,10 @@ section[id]:not(#hero) {
       isolation: isolate;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      width: min(100%, 450px);
+      width: 100%;
       min-width: 0;
     }
-    #services .service-scene-tab,
-    #services .service-scene-toggle {
+    #services .service-scene-tab {
       position: relative;
       z-index: 1;
       min-height: 44px;
@@ -4260,11 +4259,6 @@ section[id]:not(#hero) {
       border-radius: 999px;
       background: #112a4f;
     }
-    #services .service-scene-toggle {
-      flex: 0 0 44px;
-      border-radius: 50%;
-    }
-    #services .service-scene-toggle[hidden] { display: none; }
     #services .service-scene-quote:focus-visible,
     #services .service-scene-controls button:focus-visible {
       outline: 2px solid #3c81ae;
@@ -4600,7 +4594,6 @@ section[id]:not(#hero) {
       <button type="button" class="service-scene-tab" aria-label="Productos: químicos, equipos e instalaciones" aria-controls="service-products">Productos</button>
       <button type="button" class="service-scene-tab" aria-label="Construcción y remodelación" aria-controls="service-construction">Remodelación</button>
     </div>
-    <button type="button" class="service-scene-toggle" aria-label="Pausar carrusel" hidden>Ⅱ</button>
   </div>
   <div class="service-scenes">
     <article class="service-scene service-scene--photo is-current" id="service-maintenance" aria-labelledby="service-maintenance-title">
@@ -7918,21 +7911,21 @@ function startSectionIntroAnimations(animations) {
   const controls = section.querySelector('.service-scene-tabs');
   const tabs = Array.from(controls.querySelectorAll('.service-scene-tab'));
   const indicatorFill = controls.querySelector('.service-scene-indicator-fill');
-  const toggle = section.querySelector('.service-scene-toggle');
+  const toolbar = controls.parentElement;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let active = 0;
   let inView = false;
-  let paused = reducedMotion.matches;
   let moving = false;
   let timer;
   let touchStart = null;
   let pillAnimation;
+  let wheelGesture;
 
   function schedule() {
     window.clearTimeout(timer);
-    if (!inView || paused || moving || document.hidden) return;
+    if (!inView || reducedMotion.matches || moving || document.hidden) return;
     timer = window.setTimeout(function () {
-      if (stage.contains(document.activeElement)) {
+      if (stage.contains(document.activeElement) || controls.querySelector(':focus-visible')) {
         schedule();
         return;
       }
@@ -8011,26 +8004,38 @@ function startSectionIntroAnimations(animations) {
     });
   }
 
-  function updateToggle() {
-    toggle.textContent = paused ? '▶' : 'Ⅱ';
-    toggle.setAttribute('aria-label', paused ? 'Reproducir carrusel' : 'Pausar carrusel');
+  function step(direction) {
+    select((active + direction + panels.length) % panels.length, direction);
   }
 
   tabs.forEach(function (tab, index) {
     tab.addEventListener('click', function () { select(index, index >= active ? 1 : -1); });
   });
-  toggle.hidden = false;
-  updateToggle();
-  toggle.addEventListener('click', function () {
-    paused = !paused;
-    updateToggle();
-    schedule();
-  });
-  reducedMotion.addEventListener('change', function (event) {
-    paused = event.matches;
-    updateToggle();
-    schedule();
-  });
+  reducedMotion.addEventListener('change', schedule);
+
+  section.addEventListener('wheel', function (event) {
+    // A horizontal touchpad gesture changes one slide; vertical scroll and pinch zoom stay native.
+    if (event.ctrlKey || event.metaKey || !stage.getClientRects().length) return;
+    const mode = event.deltaMode;
+    const {deltaX: x, deltaY: y} = event;
+    if (!x || Math.abs(x) <= Math.abs(y) * 1.25) return;
+    if (event.cancelable) event.preventDefault();
+
+    const now = performance.now();
+    if (!wheelGesture || now - wheelGesture.last > 220) {
+      wheelGesture = {last: now, distance: 0, consumed: false};
+      schedule();
+    }
+    wheelGesture.last = now;
+    if (wheelGesture.consumed) return;
+
+    const stepSize = mode === 1 ? 16 : mode === 2 ? stage.clientWidth : 1;
+    if (Math.sign(wheelGesture.distance) !== Math.sign(x)) wheelGesture.distance = 0;
+    wheelGesture.distance += x * stepSize;
+    if (Math.abs(wheelGesture.distance) < 46) return;
+    wheelGesture.consumed = true;
+    step(wheelGesture.distance > 0 ? 1 : -1);
+  }, { passive: false });
   document.addEventListener('visibilitychange', schedule);
   stage.addEventListener('focusout', schedule);
   stage.addEventListener('touchstart', function (event) {
@@ -8045,15 +8050,13 @@ function startSectionIntroAnimations(animations) {
     const vertical = finger.clientY - touchStart.y;
     touchStart = null;
     if (Math.abs(horizontal) < 55 || Math.abs(horizontal) <= Math.abs(vertical) * 1.4) return;
-    const direction = horizontal < 0 ? 1 : -1;
-    select((active + direction + panels.length) % panels.length, direction);
+    step(horizontal < 0 ? 1 : -1);
   }, { passive: true });
   const observer = new IntersectionObserver(function (entries) {
     inView = entries[0].isIntersecting;
     schedule();
   }, { threshold: 0.35 });
   observer.observe(stage);
-  const toolbar = controls.parentElement;
   // On narrow screens keep the fixed WhatsApp shortcut clear of the carousel buttons.
   const clearance = new IntersectionObserver(([entry]) => {
     document.body.classList.toggle('service-controls-near-bottom', entry.isIntersecting);
