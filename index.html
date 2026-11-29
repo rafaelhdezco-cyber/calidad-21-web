@@ -5392,6 +5392,13 @@ section[id]:not(#hero) {
       text-shadow: 0 2px 12px rgba(7,22,41,.62);
     }
 
+    @media (max-width: 650px) {
+      #trayectoria .trajectory-intro-title {
+        font-size: min(clamp(1.25rem, 6.6vw, 1.875rem), calc(var(--intro-square, 300px) * .16));
+        white-space: nowrap;
+      }
+    }
+
     #trayectoria .trajectory-copy {
       display: grid;
       align-content: center;
@@ -6940,14 +6947,28 @@ function closeMobile() { mobileNav.classList.remove('open'); }
     const available = Math.min(region.height, window.innerHeight - navHeight);
     const reference = document.getElementById('why');
     const referenceHeight = Math.min(reference ? reference.getBoundingClientRect().height : region.height, available);
-    // Match the square frame used for the Nosotros introduction.
-    const square = Math.round(Math.min(360, region.width - 44, referenceHeight * .66));
-    if (dest.width <= 0 || square < 140) {
+    const title = document.createElement('span');
+    title.className = 'trajectory-intro-title';
+    const titleWord = document.createElement('span');
+    titleWord.textContent = 'TRAYECTORIA';
+    title.append(titleWord);
+    const compact = window.matchMedia('(max-width: 650px)').matches;
+    // On phones, size both sides from the actual word plus a small, equal gutter.
+    let square = Math.round(Math.min(360, region.width - 44, referenceHeight * .66));
+    if (compact) {
+      title.style.cssText = 'inset:0 auto auto 0;width:max-content;visibility:hidden;';
+      section.append(title);
+      const wordWidth = titleWord.getBoundingClientRect().width;
+      title.remove();
+      title.removeAttribute('style');
+      square = Math.floor(Math.min(Math.ceil(wordWidth) + 24, region.width - 24, available - 8));
+    }
+    if (dest.width <= 0 || square < (compact ? 105 : 140)) {
       finish();
       return;
     }
     const halfCloseWidth = Math.min(282, region.width * .58, available * .48) / 2;
-    const closeWidth = Math.min(square * .90, Math.max(dest.width * 1.06, halfCloseWidth));
+    const closeWidth = Math.min(square * (compact ? .54 : .90), Math.max(dest.width * 1.06, halfCloseWidth));
 
     played = true;
     const layer = document.createElement('div');
@@ -6959,10 +6980,6 @@ function closeMobile() { mobileNav.classList.remove('open'); }
     veil.className = 'trajectory-intro-veil';
     const plate = document.createElement('div');
     plate.className = 'trajectory-intro-square';
-    const title = document.createElement('span');
-    title.className = 'trajectory-intro-title';
-    title.textContent = 'TRAYECTORIA';
-
     const mark = emblem.cloneNode(false);
     mark.classList.add('trajectory-intro-mark');
     mark.style.width = dest.width + 'px';
