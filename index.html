@@ -5529,13 +5529,6 @@ section[id]:not(#hero) {
       line-height: 1.3;
     }
 
-    @media (prefers-reduced-motion: no-preference) {
-      #trayectoria :is(figure.trajectory-photo, .trajectory-last-row) {
-        opacity: var(--trajectory-reveal, 1);
-        transition: opacity 125ms ease-out;
-      }
-    }
-
     #trayectoria :is(#trayectoria-mantenimiento, #trayectoria-galeria-title, #trayectoria-equipos) { scroll-margin-top: 88px; }
 
     @media (max-width: 980px) {
@@ -5710,6 +5703,134 @@ section[id]:not(#hero) {
       from { opacity: 0; transform: scale(.96); }
       to { opacity: 1; transform: scale(1); }
     }
+    /* Horizontal magazine layout: the list itself remains in chronological order. */
+    #trayectoria .trajectory-controls[hidden] { display: none; }
+    #trayectoria.trajectory-mosaic .trajectory-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    #trayectoria .trajectory-controls {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      flex: 0 0 auto;
+    }
+    #trayectoria .trajectory-controls button {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      border: 1px solid #cddbe6;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--royal-dark);
+      cursor: pointer;
+    }
+    #trayectoria .trajectory-controls button:hover { background: #edf5fb; }
+    #trayectoria .trajectory-controls button[disabled] { opacity: .38; cursor: default; }
+    #trayectoria .trajectory-controls svg { width: 17px; height: 17px; pointer-events: none; }
+    #trayectoria .trajectory-controls .trajectory-play-icon { display: none; }
+    #trayectoria .trajectory-controls button[data-paused="true"] .trajectory-play-icon { display: block; }
+    #trayectoria .trajectory-controls button[data-paused="true"] .trajectory-pause-icon { display: none; }
+    #trayectoria :is(.trajectory-controls button, .trajectory-viewport):focus-visible {
+      outline: 2px solid #237eb4;
+      outline-offset: 2px;
+    }
+    #trayectoria.trajectory-mosaic .trajectory-viewport {
+      width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      overscroll-behavior-inline: contain;
+      scroll-behavior: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #a8bdd0 transparent;
+    }
+    #trayectoria.trajectory-mosaic .trajectory-viewport.is-dragging { cursor: grabbing; user-select: none; }
+    #trayectoria.trajectory-mosaic .trajectory-grid {
+      width: max-content;
+      min-width: 100%;
+      height: clamp(340px, 58svh, 580px);
+      align-items: stretch;
+      grid-template-rows: repeat(12, minmax(0, 1fr));
+      gap: 4px;
+      padding: 0;
+      margin: 0;
+    }
+    #trayectoria.trajectory-mosaic .trajectory-tile {
+      height: 100%;
+      width: 100%;
+      aspect-ratio: auto;
+      overflow: hidden;
+    }
+    #trayectoria.trajectory-mosaic .trajectory-tile > .trajectory-photo { height: 100%; overflow: hidden; }
+    #trayectoria.trajectory-mosaic .trajectory-brand-emblem { width: min(34%, 90px); }
+    #trayectoria.trajectory-mosaic .trajectory-brand-wordmark { width: min(63%, 176px); }
+    #trayectoria.trajectory-mosaic .trajectory-brand-lockup { gap: 6px; }
+    #trayectoria.trajectory-mosaic .trajectory-copy {
+      --story-background: #edf4f8;
+      --story-ink: #153153;
+      --story-copy: #2d4b68;
+      isolation: isolate;
+      align-content: safe center;
+      gap: 8px;
+      padding: clamp(10px, 1.48vw, 21px);
+      background: transparent;
+    }
+    #trayectoria.trajectory-mosaic .trajectory-copy:nth-child(4n + 1) {
+      --story-background: #163655;
+      --story-ink: #fff;
+      --story-copy: #e1eef7;
+      background: transparent;
+    }
+    #trayectoria.trajectory-mosaic .trajectory-copy::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background: var(--story-background);
+    }
+    #trayectoria.trajectory-mosaic .trajectory-copy h3 {
+      display: block;
+      overflow: visible;
+      color: var(--story-ink);
+      font-size: clamp(.93rem, 1.35vw, 1.22rem);
+      line-height: 1.15;
+    }
+    #trayectoria.trajectory-mosaic .trajectory-grid .trajectory-copy p {
+      display: block;
+      overflow: visible;
+      color: var(--story-copy);
+      font-size: clamp(.77rem, 1.02vw, .92rem);
+      line-height: 1.4;
+      text-wrap: pretty;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      #trayectoria.trajectory-mosaic .trajectory-copy::before {
+        transform-origin: left center;
+        transition: transform .62s cubic-bezier(.2,.65,.26,1);
+      }
+      #trayectoria.trajectory-mosaic .trajectory-copy > :is(h3,p) {
+        transition: opacity .44s ease-out .12s, transform .52s ease-out .12s;
+      }
+      #trayectoria.trajectory-mosaic .trajectory-copy:not(.trajectory-arrived)::before { transform: scaleX(.55); }
+      #trayectoria.trajectory-mosaic .trajectory-copy:not(.trajectory-arrived) > :is(h3,p) {
+        opacity: 0;
+        transform: translateX(12px);
+      }
+    }
+    @media (max-width: 650px) {
+      #trayectoria.trajectory-mosaic .trajectory-header { margin-bottom: 12px; }
+      #trayectoria.trajectory-mosaic .trajectory-controls button { width: 37px; height: 37px; }
+      #trayectoria.trajectory-mosaic .trajectory-grid {
+        height: clamp(330px, 65svh, 495px);
+        gap: 3px;
+      }
+      #trayectoria.trajectory-mosaic .trajectory-copy { padding: 10px; gap: 6px; }
+      #trayectoria.trajectory-mosaic .trajectory-copy h3 { font-size: clamp(.87rem, 3.35vw, 1.06rem); }
+    }
   </style>
   <script>
     // Arm before the heading or grid can paint, including while the site preloader fades out.
@@ -5729,7 +5850,20 @@ section[id]:not(#hero) {
   <div class="container trajectory-content">
     <header class="trajectory-header">
       <h2 id="trayectoria-title">Trayectoria</h2>
+      <div class="trajectory-controls" role="group" aria-label="Navegación de la galería" hidden>
+        <button type="button" data-trajectory-step="-1" aria-controls="trajectory-gallery" aria-label="Retroceder en Trayectoria">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>
+        </button>
+        <button type="button" class="trajectory-auto-toggle" aria-controls="trajectory-gallery" aria-label="Pausar avance automático">
+          <svg class="trajectory-pause-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3v14H7zm7 0h3v14h-3z"/></svg>
+          <svg class="trajectory-play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <button type="button" data-trajectory-step="1" aria-controls="trajectory-gallery" aria-label="Avanzar en Trayectoria">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg>
+        </button>
+      </div>
     </header>
+    <div id="trajectory-gallery" class="trajectory-viewport" role="region" aria-label="Galería horizontal de Trayectoria">
     <ol class="trajectory-grid">
       <li class="trajectory-tile trajectory-copy">
         <h3>Los inicios del Ing. Rafael Hernández Meneses</h3>
@@ -5938,6 +6072,7 @@ section[id]:not(#hero) {
       <li class="trajectory-tile trajectory-photo trajectory-slot" data-photo-slot="instalacion-equipos-2" aria-hidden="true"></li>
       <li class="trajectory-tile trajectory-photo trajectory-slot" data-photo-slot="instalacion-equipos-3" aria-hidden="true"></li>
     </ol>
+    </div>
   </div>
 </section>
 <dialog id="trayectoria-press-preview" aria-labelledby="trajectory-preview-title">
@@ -7025,6 +7160,9 @@ function startSectionIntroAnimations(animations) {
     window.clearTimeout(assetTimer);
     assetTimer = undefined;
 
+    // Bring the founding logo back to its first column before measuring its landing point.
+    const gallery = section.querySelector('.trajectory-viewport');
+    if (gallery) gallery.scrollLeft = 0;
     const dest = emblem.getBoundingClientRect();
     const navHeight = navbar ? navbar.getBoundingClientRect().height : 0;
     const available = Math.min(region.height, window.innerHeight - navHeight);
@@ -7156,71 +7294,229 @@ function startSectionIntroAnimations(animations) {
   section.classList.add('trajectory-intro-managed');
 })();
 
-(function initTrajectoryScroll() {
-  const grid = document.querySelector('#trayectoria .trajectory-grid');
-  if (!grid) return;
-  const tiles = Array.from(grid.children, tile => ({
-    tile, photo: tile.querySelector('figure.trajectory-photo'), seen: 0
-  }));
+(function initTrajectoryMosaic() {
+  const section = document.getElementById('trayectoria');
+  const viewport = section?.querySelector('.trajectory-viewport');
+  const grid = viewport?.querySelector('.trajectory-grid');
+  const controls = section?.querySelector('.trajectory-controls');
+  if (!grid || !controls || !window.IntersectionObserver) return;
+  const tiles = [...grid.children];
   if (!tiles.length) return;
 
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const navbar = document.getElementById('navbar');
-  let frame = null;
+  // Each group consumes only the next entries in the original list, top to bottom.
+  const rowPatterns = [
+    [8, 4], [4, 8], [6, 6], [7, 5], [4, 8], [5, 7], [6, 6], [5, 7], [4, 8],
+    [3, 5, 4], [6, 6], [5, 3, 4], [6, 6], [5, 7], [5, 4, 3], [5, 7], [5, 7]
+  ];
+  const widths = [];
+  let cursor = 0;
+  while (cursor < tiles.length) {
+    const column = widths.length;
+    const pattern = (rowPatterns[column] || [7, 5]).slice(0, tiles.length - cursor);
+    // Expand the final entry to avoid a dead strip if entries are added or removed later.
+    pattern[pattern.length - 1] += 12 - pattern.reduce((sum, size) => sum + size, 0);
+    const entries = tiles.slice(cursor, cursor + pattern.length);
+    let row = 1;
+    let maxCopy = 0;
+    let widest = 0;
+    let hasCopy = false;
+    entries.forEach((tile, i) => {
+      const text = tile.querySelector(':scope > p');
+      if (text) {
+        hasCopy = true;
+        maxCopy = Math.max(maxCopy, text.textContent.trim().length);
+      }
+      const image = tile.querySelector('figure > img');
+      if (image) {
+        const w = Number(image.getAttribute('width'));
+        const h = Number(image.getAttribute('height'));
+        if (w && h) widest = Math.max(widest, w / h);
+      }
+      tile.style.gridColumn = String(column + 1);
+      tile.style.gridRow = row + ' / span ' + pattern[i];
+      row += pattern[i];
+    });
 
-  function ease(progress) {
-    const value = Math.max(0, Math.min(1, progress));
-    return Math.round(value * value * (3 - 2 * value) * 1000) / 1000;
+    if (column === 0) widths.push('clamp(174px, 56vw, 278px)');
+    else if (column === 1) widths.push('clamp(206px, 68vw, 326px)');
+    else if (hasCopy) widths.push('min(84vw, ' + Math.round(214 + Math.min(100, maxCopy * .43)) + 'px)');
+    else if (widest >= 1.26) widths.push('clamp(182px, 66vw, 305px)');
+    else widths.push('clamp(158px, 53vw, 235px)');
+    cursor += entries.length;
+  }
+  grid.style.gridTemplateColumns = widths.join(' ');
+  viewport.tabIndex = 0;
+  controls.hidden = false;
+  section.classList.add('trajectory-mosaic');
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const phone = window.matchMedia('(max-width: 650px)');
+  const preview = document.getElementById('trayectoria-press-preview');
+  const prev = controls.querySelector('[data-trajectory-step="-1"]');
+  const next = controls.querySelector('[data-trajectory-step="1"]');
+  const toggle = controls.querySelector('.trajectory-auto-toggle');
+  const textTiles = tiles.filter(tile => tile.classList.contains('trajectory-copy'));
+  let inView = false;
+  let paused = reduced.matches;
+  let max = 0;
+  let pointer = null;
+  let suppressClickUntil = 0;
+  let resumeAfter = 0;
+  let frame = 0;
+  let previousTime = 0;
+  let position = null;
+  let lastWritten = null;
+
+  function updateControls() {
+    const nearStart = viewport.scrollLeft <= 1;
+    const nearEnd = max <= 1 || viewport.scrollLeft >= max - 1;
+    prev.disabled = nearStart;
+    next.disabled = nearEnd;
+    toggle.dataset.paused = String(paused || nearEnd);
+    toggle.setAttribute('aria-label', nearEnd ? 'Volver al inicio de Trayectoria' :
+      paused ? 'Reanudar avance automático' : 'Pausar avance automático');
+    toggle.disabled = max <= 1;
   }
 
-  function update() {
-    frame = null;
-    if (reducedMotion.matches) return;
+  function eligible() {
+    return inView && !paused && !document.hidden && !pointer &&
+      !preview?.open && !document.body.classList.contains('preloading') &&
+      !section.classList.contains('trajectory-intro-gated') && viewport.scrollLeft < max - 1;
+  }
 
-    const viewportBottom = window.innerHeight;
-    const viewportTop = navbar ? Math.max(0, navbar.getBoundingClientRect().bottom) : 0;
-    const visibleHeight = Math.max(1, viewportBottom - viewportTop);
-    const inset = Math.min(54, visibleHeight * .095);
-    const fadeDistance = Math.min(185, visibleHeight * .28);
-    const top = viewportTop + inset;
-    const bottom = viewportBottom - inset;
-    const belowViewport = grid.getBoundingClientRect().top >= viewportBottom;
-    const bounds = tiles.map(({ tile }) => tile.getBoundingClientRect());
-    const lastRowTop = bounds[bounds.length - 1].top;
+  function schedule() {
+    if (!eligible()) {
+      if (frame) window.cancelAnimationFrame(frame);
+      frame = 0;
+      previousTime = 0;
+      position = null;
+      return;
+    }
+    if (!frame) frame = window.requestAnimationFrame(advance);
+  }
 
-    tiles.forEach((item, index) => {
-      const { tile, photo } = item;
-      const rect = bounds[index];
-      // Recompute the last row from layout so it stays correct at every grid breakpoint.
-      const isLastRow = Math.abs(rect.top - lastRowTop) < 1;
-      tile.classList.toggle('trajectory-last-row', isLastRow);
+  function advance(now) {
+    frame = 0;
+    if (!eligible()) { schedule(); return; }
+    const dt = previousTime ? Math.min(now - previousTime, 45) : 0;
+    previousTime = now;
+    if (now >= resumeAfter) {
+      if (position === null) position = viewport.scrollLeft;
+      position = Math.min(max, position + dt * (phone.matches ? .021 : .026));
+      viewport.scrollLeft = position;
+      lastWritten = viewport.scrollLeft;
+      if (lastWritten >= max - 1) updateControls();
+    }
+    schedule();
+  }
 
-      if (belowViewport) item.seen = 0;
-      else item.seen = Math.max(item.seen, ease((bottom - rect.top) / fadeDistance));
+  function rest(milliseconds = 850) {
+    resumeAfter = performance.now() + milliseconds;
+    position = null;
+    previousTime = 0;
+    lastWritten = null;
+    schedule();
+  }
 
-      const rowExit = isLastRow ? ease((rect.bottom - top) / fadeDistance) : 1;
-      const reveal = Math.round(item.seen * rowExit * 1000) / 1000;
-      // Use the tile for the final row, including text and unfilled photo slots.
-      if (isLastRow) {
-        tile.style.setProperty('--trajectory-reveal', reveal);
-        if (photo) photo.style.setProperty('--trajectory-reveal', 1);
-      } else {
-        tile.style.removeProperty('--trajectory-reveal');
-        if (photo) photo.style.setProperty('--trajectory-reveal', reveal);
+  function measure() {
+    max = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+    updateControls();
+    schedule();
+  }
+
+  const textObserver = new IntersectionObserver(records => {
+    records.forEach(record => {
+      if (record.isIntersecting && record.intersectionRatio >= .2) {
+        record.target.classList.add('trajectory-arrived');
+        textObserver.unobserve(record.target);
       }
     });
-  }
+  }, {root: viewport, threshold: .2});
+  // The first column fades in with the intro; the others open as they arrive.
+  textTiles.forEach(tile => {
+    if (tile.style.gridColumn === '1') tile.classList.add('trajectory-arrived');
+    else textObserver.observe(tile);
+  });
+  viewport.addEventListener('focusin', event => {
+    event.target.closest('.trajectory-copy')?.classList.add('trajectory-arrived');
+  });
 
-  function queueUpdate() {
-    if (!reducedMotion.matches && frame === null) frame = window.requestAnimationFrame(update);
-  }
+  const visibility = new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting && entry.intersectionRatio >= .3;
+    schedule();
+  }, {threshold: [0, .3]});
+  visibility.observe(viewport);
 
-  window.addEventListener('scroll', queueUpdate, { passive: true });
-  window.addEventListener('resize', queueUpdate);
-  window.addEventListener('pageshow', queueUpdate);
-  reducedMotion.addEventListener('change', queueUpdate);
-  if (window.ResizeObserver) new ResizeObserver(queueUpdate).observe(grid);
-  update();
+  viewport.addEventListener('scroll', () => {
+    if (lastWritten === null || Math.abs(viewport.scrollLeft - lastWritten) > 1) rest();
+    updateControls();
+    schedule();
+  }, {passive: true});
+  viewport.addEventListener('wheel', () => rest(), {passive: true});
+  viewport.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    pointer = {id: event.pointerId, type: event.pointerType, x: event.clientX, left: viewport.scrollLeft, dragging: false};
+    rest();
+  }, {passive: true});
+  window.addEventListener('pointermove', event => {
+    if (!pointer || pointer.id !== event.pointerId || pointer.type !== 'mouse') return;
+    const dx = event.clientX - pointer.x;
+    if (!pointer.dragging && Math.abs(dx) < 7) return;
+    if (!pointer.dragging) {
+      pointer.dragging = true;
+      viewport.classList.add('is-dragging');
+      try { viewport.setPointerCapture(event.pointerId); } catch (_) {}
+    }
+    event.preventDefault();
+    viewport.scrollLeft = pointer.left - dx;
+  }, {passive: false});
+  function release(event) {
+    if (!pointer || (event.pointerId !== undefined && event.pointerId !== pointer.id)) return;
+    if (pointer.dragging) suppressClickUntil = performance.now() + 400;
+    pointer = null;
+    viewport.classList.remove('is-dragging');
+    rest();
+  }
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture', 'blur']) {
+    window.addEventListener(type, release, {passive: true, capture: true});
+  }
+  viewport.addEventListener('click', event => {
+    if (event.detail > 0 && performance.now() < suppressClickUntil) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  }, true);
+
+  [prev, next].forEach(button => button.addEventListener('click', () => {
+    rest(1100);
+    viewport.scrollBy({
+      left: viewport.clientWidth * .8 * Number(button.dataset.trajectoryStep),
+      behavior: reduced.matches ? 'instant' : 'smooth'
+    });
+  }));
+  toggle.addEventListener('click', () => {
+    if (viewport.scrollLeft >= max - 1 && max > 1) {
+      viewport.scrollLeft = 0;
+      paused = reduced.matches;
+    } else paused = !paused;
+    updateControls();
+    rest(300);
+  });
+  reduced.addEventListener('change', () => {
+    paused = reduced.matches;
+    updateControls();
+    schedule();
+  });
+  document.addEventListener('visibilitychange', schedule);
+  preview?.addEventListener('close', () => rest(600));
+  const state = new MutationObserver(schedule);
+  state.observe(section, {attributes: true, attributeFilter: ['class']});
+  state.observe(document.body, {attributes: true, attributeFilter: ['class']});
+  if (preview) state.observe(preview, {attributes: true, attributeFilter: ['open']});
+  if (window.ResizeObserver) new ResizeObserver(measure).observe(viewport);
+  else window.addEventListener('resize', measure, {passive: true});
+  document.fonts?.ready.then(measure);
+  measure();
 })();
 
 (function initTrajectoryPreview() {
