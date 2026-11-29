@@ -48,6 +48,24 @@ body {
   line-height: 1.65;
 }
 
+/* Keep the popup sharp; only its top-layer backdrop is frosted. */
+dialog::backdrop {
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open]::backdrop {
+    animation: dialog-backdrop-in 320ms cubic-bezier(.22,.61,.36,1) both;
+  }
+}
+@keyframes dialog-backdrop-in {
+  from {
+    background-color: transparent;
+    -webkit-backdrop-filter: blur(0px);
+    backdrop-filter: blur(0px);
+  }
+}
+
 /* ─── SCROLLBAR ─── */
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: var(--off-white); }
