@@ -6731,16 +6731,20 @@ window.addEventListener('load', function() {
   }
 
   function renderHeroFrame() {
+    rafId = null;
     currentProgress += (targetProgress - currentProgress) * 0.12;
     if (Math.abs(targetProgress - currentProgress) < 0.0006) currentProgress = targetProgress;
     applyHeroState(currentProgress);
-    rafId = window.requestAnimationFrame(renderHeroFrame);
+    if (currentProgress !== targetProgress) rafId = window.requestAnimationFrame(renderHeroFrame);
   }
 
   function syncHeroToScroll() {
     var heroTop = hero.offsetTop || 0;
     var maxScroll = hero.offsetHeight * 0.9;
     targetProgress = clamp((window.scrollY - heroTop) / maxScroll, 0, 1);
+    if (rafId === null && currentProgress !== targetProgress) {
+      rafId = window.requestAnimationFrame(renderHeroFrame);
+    }
   }
 
   window.addEventListener('scroll', syncHeroToScroll, { passive: true });
@@ -6752,9 +6756,7 @@ window.addEventListener('load', function() {
     syncHeroToScroll();
   });
   applyHeroState(0);
-  if (!rafId) {
-    rafId = window.requestAnimationFrame(renderHeroFrame);
-  }
+  syncHeroToScroll();
 })();
 
 document.querySelectorAll('.btn').forEach(btn => {
@@ -7995,8 +7997,9 @@ function startSectionIntroAnimations(animations) {
       { opacity: 0 }, { opacity: 0, offset: 0.5 }, { opacity: 1, offset: 0.93 }, { opacity: 1 }
     ]);
 
-    window.setTimeout(function () { setCurrent(index); }, duration / 2);
-    newSlide.finished.then(function () {
+    const midpoint = window.setTimeout(function () { setCurrent(index); }, duration / 2);
+    Promise.allSettled([oldSlide.finished, newSlide.finished]).then(function () {
+      window.clearTimeout(midpoint);
       previous.classList.remove('is-current');
       next.classList.replace('is-entering', 'is-current');
       setCurrent(index);
@@ -8023,8 +8026,8 @@ function startSectionIntroAnimations(animations) {
     if (!x || Math.abs(x) <= Math.abs(y) * 1.25) return;
     if (event.cancelable) event.preventDefault();
 
-    const now = performance.now();
-    if (!wheelGesture || now - wheelGesture.last > 220) {
+    const now = event.timeStamp;
+    if (!wheelGesture || now - wheelGesture.last > 260) {
       wheelGesture = {last: now, distance: 0, consumed: false};
       schedule();
     }
@@ -8262,10 +8265,13 @@ function startSectionIntroAnimations(animations) {
       var viewportCenter = window.innerWidth / 2;
       var effectRadius = Math.min(window.innerWidth * 0.47, 720);
 
-      cards.forEach(function(card, index) {
+      // Batch geometry reads before writing styles to avoid repeated layout work.
+      var centers = cards.map(function(card) {
         var rect = card.getBoundingClientRect();
-        var cardCenter = rect.left + rect.width / 2;
-        var distance = Math.abs(cardCenter - viewportCenter);
+        return rect.left + rect.width / 2;
+      });
+      cards.forEach(function(card, index) {
+        var distance = Math.abs(centers[index] - viewportCenter);
         var proximity = Math.max(0, 1 - distance / effectRadius);
         var eased = proximity * proximity * (3 - 2 * proximity);
         var baseScale = baseScales[index % baseScales.length];
