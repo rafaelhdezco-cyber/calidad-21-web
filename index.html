@@ -5778,8 +5778,8 @@ section[id]:not(#hero) {
       overflow: hidden;
     }
     #trayectoria.trajectory-mosaic .trajectory-tile > .trajectory-photo { height: 100%; overflow: hidden; }
-    #trayectoria.trajectory-mosaic .trajectory-real-framing > figure.trajectory-photo > img {
-      object-fit: contain;
+    #trayectoria.trajectory-mosaic .trajectory-tile > figure.trajectory-photo > img {
+      object-fit: cover;
     }
     #trayectoria.trajectory-mosaic .trajectory-brand-emblem { width: min(34%, 90px); }
     #trayectoria.trajectory-mosaic .trajectory-brand-wordmark { width: min(63%, 176px); }
@@ -7547,15 +7547,6 @@ function startSectionIntroAnimations(animations) {
   function measure() {
     fitPhotoColumns();
     fitTextTiles();
-    const framing = [...photoRatios].map(([tile, ratio]) => {
-      const r = tile.getBoundingClientRect();
-      const frame = r.width / Math.max(1, r.height);
-      return [tile, Math.min(frame / ratio, ratio / frame) < .72];
-    });
-    framing.forEach(([tile, contain]) => {
-      tile.classList.toggle('trajectory-real-framing', contain);
-      pair.get(tile)?.classList.toggle('trajectory-real-framing', contain);
-    });
     max = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
     cycle = repeated.getBoundingClientRect().left - grid.getBoundingClientRect().left;
     position = null;
