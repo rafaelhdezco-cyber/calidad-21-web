@@ -5740,6 +5740,9 @@ section[id]:not(#hero) {
       outline-offset: 2px;
     }
     #trayectoria.trajectory-mosaic .trajectory-viewport {
+      display: flex;
+      align-items: start;
+      column-gap: clamp(64px, 18vw, 140px);
       width: 100%;
       overflow-x: auto;
       overflow-y: hidden;
@@ -5750,6 +5753,7 @@ section[id]:not(#hero) {
     }
     #trayectoria.trajectory-mosaic .trajectory-viewport.is-dragging { cursor: grabbing; user-select: none; }
     #trayectoria.trajectory-mosaic .trajectory-grid {
+      flex: 0 0 auto;
       width: max-content;
       min-width: 100%;
       height: clamp(395px, 67svh, 665px);
@@ -7368,6 +7372,22 @@ function startSectionIntroAnimations(animations) {
   }
   grid.style.setProperty('--trajectory-columns', widths.join(' '));
   grid.style.setProperty('--trajectory-compact-columns', compactWidths.join(' '));
+
+  // The duplicate starts after the blank gap; resetting there keeps the same pixels in view.
+  const repeated = grid.cloneNode(true);
+  repeated.setAttribute('aria-hidden', 'true');
+  repeated.querySelectorAll('[id]').forEach(node => node.removeAttribute('id'));
+  repeated.querySelectorAll('[aria-labelledby]').forEach(node => node.removeAttribute('aria-labelledby'));
+  repeated.querySelectorAll('a, button, input, select, textarea, [tabindex]').forEach(node => { node.tabIndex = -1; });
+  const repeatedTiles = [...repeated.children];
+  const pair = new Map();
+  tiles.forEach((tile, index) => {
+    pair.set(tile, repeatedTiles[index]);
+    pair.set(repeatedTiles[index], tile);
+    repeatedTiles[index].addEventListener('click', () => tile.querySelector('.trajectory-open')?.click());
+  });
+  viewport.append(repeated);
+
   viewport.tabIndex = 0;
   controls.hidden = false;
   section.classList.add('trajectory-mosaic');
@@ -7378,10 +7398,11 @@ function startSectionIntroAnimations(animations) {
   const prev = controls.querySelector('[data-trajectory-step="-1"]');
   const next = controls.querySelector('[data-trajectory-step="1"]');
   const toggle = controls.querySelector('.trajectory-auto-toggle');
-  const textTiles = tiles.filter(tile => tile.classList.contains('trajectory-copy'));
+  const textTiles = [...tiles, ...repeatedTiles].filter(tile => tile.classList.contains('trajectory-copy'));
   let inView = false;
   let paused = reduced.matches;
   let max = 0;
+  let cycle = 0;
   let pointer = null;
   let suppressClickUntil = 0;
   let resumeAfter = 0;
@@ -7404,7 +7425,7 @@ function startSectionIntroAnimations(animations) {
   function eligible() {
     return inView && !paused && !document.hidden && !pointer &&
       !preview?.open && !document.body.classList.contains('preloading') &&
-      !section.classList.contains('trajectory-intro-gated') && viewport.scrollLeft < max - 1;
+      !section.classList.contains('trajectory-intro-gated') && cycle > 1 && max >= cycle - 1;
   }
 
   function schedule() {
@@ -7425,10 +7446,9 @@ function startSectionIntroAnimations(animations) {
     previousTime = now;
     if (now >= resumeAfter) {
       if (position === null) position = viewport.scrollLeft;
-      position = Math.min(max, position + dt * (phone.matches ? .021 : .026));
+      position = (position + dt * (phone.matches ? .021 : .026)) % cycle;
       viewport.scrollLeft = position;
       lastWritten = viewport.scrollLeft;
-      if (lastWritten >= max - 1) updateControls();
     }
     schedule();
   }
@@ -7477,6 +7497,8 @@ function startSectionIntroAnimations(animations) {
       entries.forEach((tile, index) => {
         const placement = row + ' / span ' + planned[index];
         if (tile.style.gridRow !== placement) tile.style.gridRow = placement;
+        const twin = pair.get(tile);
+        if (twin && twin.style.gridRow !== placement) twin.style.gridRow = placement;
         row += planned[index];
       });
     });
@@ -7485,6 +7507,8 @@ function startSectionIntroAnimations(animations) {
   function measure() {
     fitTextTiles();
     max = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+    cycle = repeated.getBoundingClientRect().left - grid.getBoundingClientRect().left;
+    position = null;
     updateControls();
     schedule();
   }
@@ -7494,6 +7518,11 @@ function startSectionIntroAnimations(animations) {
       if (record.isIntersecting && record.intersectionRatio >= .2) {
         record.target.classList.add('trajectory-arrived');
         textObserver.unobserve(record.target);
+        const twin = pair.get(record.target);
+        if (twin) {
+          twin.classList.add('trajectory-arrived');
+          textObserver.unobserve(twin);
+        }
       }
     });
   }, {root: viewport, threshold: .2});
@@ -7503,7 +7532,9 @@ function startSectionIntroAnimations(animations) {
     else textObserver.observe(tile);
   });
   viewport.addEventListener('focusin', event => {
-    event.target.closest('.trajectory-copy')?.classList.add('trajectory-arrived');
+    const tile = event.target.closest('.trajectory-copy');
+    tile?.classList.add('trajectory-arrived');
+    pair.get(tile)?.classList.add('trajectory-arrived');
   });
 
   const visibility = new IntersectionObserver(([entry]) => {
