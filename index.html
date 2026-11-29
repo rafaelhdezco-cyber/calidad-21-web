@@ -5102,9 +5102,9 @@ section[id]:not(#hero) {
       #why[data-why-mobile-ready] .why-purpose-grid { display: none; }
       #why .why-mobile-purpose:not([hidden]) {
         display: grid;
-        width: min(55%, 182px);
-        grid-template-columns: 1fr;
-        gap: 6px;
+        width: min(88%, 330px);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
         margin-inline: auto;
       }
       #why .why-mobile-purpose button {
@@ -5164,6 +5164,13 @@ section[id]:not(#hero) {
       #why .why-intro { padding-top: calc(var(--why-arc-depth) - 3px); gap: 6px; }
       #why .why-intro-details { gap: 5px; }
       #why .why-mobile-purpose button { min-height: 36px; }
+    }
+    @media (max-width: 360px) and (max-height: 610px) {
+      #why .why-mobile-purpose:not([hidden]) {
+        position: relative;
+        inset-inline-start: -16px;
+        width: min(74%, 212px);
+      }
     }
   </style>
   <script>
