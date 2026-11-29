@@ -14,9 +14,10 @@
 <link rel="icon" type="image/png" href="assets/images/Calidad21logopng.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Crimson+Text:wght@400;600&family=DM+Sans:wght@300;400;500&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
 <style>
 :root {
+  --site-font: 'Century Gothic', 'Avenir Next', var(--site-font);
   --royal: #1a3a6e;
   --royal-dark: #0f2347;
   --royal-deep: #091829;
@@ -40,7 +41,7 @@
 html { scroll-behavior: smooth; font-size: 16px; }
 
 body {
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--site-font);
   color: var(--text-dark);
   background: var(--white);
   overflow-x: hidden;
@@ -53,10 +54,10 @@ body {
 ::-webkit-scrollbar-thumb { background: var(--sky); border-radius: 3px; }
 
 /* ─── TYPOGRAPHY ─── */
-.display { font-family: 'Cormorant Garamond', serif; }
-.serif { font-family: 'Playfair Display', serif; }
+.display { font-family: var(--site-font); }
+.serif { font-family: var(--site-font); }
 
-h1,h2,h3 { font-family: 'Cormorant Garamond', serif; line-height: 1.15; }
+h1,h2,h3 { font-family: var(--site-font); line-height: 1.15; }
 h1 { font-size: clamp(2.8rem, 6vw, 5rem); font-weight: 400; }
 h2 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 400; }
 h3 { font-size: clamp(1.3rem, 2.5vw, 1.8rem); font-weight: 500; }
@@ -70,7 +71,7 @@ p { font-size: 1rem; color: var(--text-mid); }
 /* ─── LABELS ─── */
 .label {
   display: inline-block;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--site-font);
   font-size: 0.7rem;
   font-weight: 500;
   letter-spacing: 0.18em;
@@ -86,7 +87,7 @@ p { font-size: 1rem; color: var(--text-mid); }
   gap: 10px;
   padding: 14px 32px;
   border-radius: 60px;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--site-font);
   font-size: 0.95rem;
   font-weight: 500;
   cursor: pointer;
@@ -177,7 +178,7 @@ p { font-size: 1rem; color: var(--text-mid); }
   align-items: baseline;
 }
 .nav-logo-name {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--site-font);
   font-size: 1.25rem;
   font-weight: 600;
   color: var(--royal-dark);
@@ -185,14 +186,14 @@ p { font-size: 1rem; color: var(--text-mid); }
   letter-spacing: 0.02em;
 }
 .brand-num {
-  font-family: 'Crimson Text', serif;
+  font-family: var(--site-font);
   font-size: 1em;
   margin-left: 2px;
   position: relative;
   top: -0.02em;
 }
 .nav-logo-sub {
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--site-font);
   font-size: 0.6rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -259,7 +260,7 @@ p { font-size: 1rem; color: var(--text-mid); }
 }
 .mobile-nav.open { transform: translateX(0); }
 .mobile-nav a {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--site-font);
   font-size: 2rem;
   color: var(--white);
   text-decoration: none;
@@ -414,7 +415,7 @@ p { font-size: 1rem; color: var(--text-mid); }
 }
 .hero-stat {}
 .hero-stat-num {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--site-font);
   font-size: 2.5rem;
   font-weight: 400;
   color: var(--white);
@@ -473,7 +474,7 @@ p { font-size: 1rem; color: var(--text-mid); }
 }
 .hero-badge-text { display: flex; flex-direction: column; }
 .hero-badge-num {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--site-font);
   font-size: 1.4rem;
   font-weight: 600;
   color: var(--royal);
@@ -762,7 +763,7 @@ p { font-size: 1rem; color: var(--text-mid); }
 /* ── Group label ── */
 #services .services-group-label {
   display: inline-block;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--site-font);
   font-size: 0.68rem;
   font-weight: 500;
   letter-spacing: 0.18em;
@@ -977,7 +978,7 @@ p { font-size: 1rem; color: var(--text-mid); }
 }
 .port-item:hover .port-overlay { opacity: 1; }
 .port-overlay h4 {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--site-font);
   font-size: 1.3rem;
   color: var(--white);
   font-weight: 400;
@@ -1072,7 +1073,7 @@ p { font-size: 1rem; color: var(--text-mid); }
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--site-font);
   font-size: 1.1rem;
   font-weight: 600;
   flex-shrink: 0;
@@ -1094,7 +1095,7 @@ p { font-size: 1rem; color: var(--text-mid); }
 .why-stat-card:hover { transform: translateY(-4px); }
 .why-stat-card.accent { background: var(--royal); }
 .why-stat-num {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--site-font);
   font-size: 3rem;
   font-weight: 400;
   color: var(--royal);
@@ -1112,7 +1113,7 @@ p { font-size: 1rem; color: var(--text-mid); }
   padding: 20px 24px;
 }
 .why-quote {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--site-font);
   font-size: 1.2rem;
   font-style: italic;
   color: var(--royal-dark);
@@ -1225,7 +1226,7 @@ p { font-size: 1rem; color: var(--text-mid); }
   padding: 13px 16px;
   border: 1.5px solid rgba(26,58,110,0.1);
   border-radius: 10px;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--site-font);
   font-size: 0.92rem;
   color: var(--text-dark);
   background: var(--off-white);
@@ -1262,7 +1263,7 @@ p { font-size: 1rem; color: var(--text-mid); }
 .footer-brand .nav-logo-name { color: var(--white); }
 .footer-brand .nav-logo-sub { color: rgba(255,255,255,0.4); }
 .footer-slogan {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--site-font);
   font-style: italic;
   font-size: 1rem;
   color: rgba(255,255,255,0.4);
@@ -1286,7 +1287,7 @@ p { font-size: 1rem; color: var(--text-mid); }
 }
 .footer-social-btn:hover { background: rgba(74,159,212,0.2); color: var(--sky-light); }
 .footer-col h4 {
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--site-font);
   font-size: 0.78rem;
   font-weight: 500;
   letter-spacing: 0.15em;
@@ -2383,7 +2384,7 @@ html { scroll-behavior: smooth; }
 
 .site-preloader-title {
   margin: 0;
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--site-font);
   font-size: clamp(2.6rem, 6vw, 4.2rem);
   font-weight: 600;
   line-height: 0.95;
@@ -2399,7 +2400,7 @@ html { scroll-behavior: smooth; }
 
 .site-preloader-subtitle {
   margin-top: 18px;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--site-font);
   font-size: clamp(1.02rem, 2vw, 1.18rem);
   font-weight: 500;
   letter-spacing: 0.54em;
@@ -2772,7 +2773,7 @@ body:not(.preloading) .site-preloader {
 .brand-support-title {
   margin: 0 0 17px;
   color: var(--royal-dark);
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--site-font);
   font-size: clamp(2rem, 3.8vw, 3.55rem);
   font-weight: 800;
   line-height: 0.98;
@@ -3874,7 +3875,7 @@ section[id]:not(#hero) {
     grid-auto-columns: 108px;
     gap: 8px 18px;
     padding-block: 7px 10px;
-    animation-duration: 76s;
+    animation-duration: 46s;
   }
   #brand-support .brand-logo-card {
     width: 108px;
@@ -3884,6 +3885,9 @@ section[id]:not(#hero) {
     filter: none;
     transition: none;
   }
+  #brand-support .brand-logo-card:nth-child(4n + 2) { transform: translateX(-63px); }
+  #brand-support .brand-logo-card:nth-child(4n + 3) { transform: translateX(-28px); }
+  #brand-support .brand-logo-card:nth-child(4n + 4) { transform: translateX(-92px); }
   #brand-support .brand-logo-card img { max-height: 43px; }
 }
 </style>
@@ -4058,7 +4062,7 @@ section[id]:not(#hero) {
     #services .service-scene h3 {
       margin: 0 0 5px;
       color: inherit;
-      font-family: 'DM Sans', sans-serif;
+      font-family: var(--site-font);
       font-size: clamp(.94rem, 1.5vw, 1.15rem);
       font-weight: 700;
       line-height: 1.2;
@@ -4208,7 +4212,7 @@ section[id]:not(#hero) {
     }
     #services .service-scene-tab {
       padding-inline: 4px;
-      font: 500 clamp(.70rem, 2.95vw, .9rem) / 1.15 'DM Sans', sans-serif;
+      font: 500 clamp(.70rem, 2.95vw, .9rem) / 1.15 var(--site-font);
       white-space: nowrap;
       transition: color .20s ease-out;
     }
@@ -4371,7 +4375,7 @@ section[id]:not(#hero) {
         border: 0;
         color: #17365b;
         background: transparent;
-        font: 600 clamp(.75rem, 3.2vw, .875rem) / 1.1 'DM Sans', sans-serif;
+        font: 600 clamp(.75rem, 3.2vw, .875rem) / 1.1 var(--site-font);
         white-space: nowrap;
         cursor: pointer;
         transition: color .18s ease-out;
@@ -4415,7 +4419,7 @@ section[id]:not(#hero) {
       #services .service-mobile-kicker {
         margin: 0 0 5px;
         color: #284f76;
-        font: 700 .75rem / 1.23 'DM Sans', sans-serif;
+        font: 700 .75rem / 1.23 var(--site-font);
         letter-spacing: .055em;
         text-transform: uppercase;
       }
@@ -4423,7 +4427,7 @@ section[id]:not(#hero) {
         max-width: 19ch;
         margin: 0 auto;
         color: #142a4a;
-        font: 750 clamp(1.5rem, 6.6vw, 2.05rem) / 1.06 'DM Sans', sans-serif;
+        font: 750 clamp(1.5rem, 6.6vw, 2.05rem) / 1.06 var(--site-font);
         letter-spacing: -.04em;
         text-wrap: balance;
       }
@@ -4453,7 +4457,7 @@ section[id]:not(#hero) {
         border-radius: 999px;
         color: #fff;
         background: #006dc1;
-        font: 700 .875rem / 1.2 'DM Sans', sans-serif;
+        font: 700 .875rem / 1.2 var(--site-font);
         text-decoration: none;
       }
       #services .service-mobile-carousel :is(button, a):focus-visible {
@@ -4553,6 +4557,11 @@ section[id]:not(#hero) {
         object-fit: cover;
         object-position: center 62%;
       }
+
+      #services #service-mobile-equipos .service-mobile-product-art {
+        margin-block-start: clamp(12px, 2.3svh, 20px);
+      }
+      #services #service-mobile-equipos .service-mobile-product-photo { object-position: center 67%; }
 
       #services #service-mobile-accesorios {
         grid-template: minmax(0,1fr) / minmax(0,1fr);
@@ -4888,7 +4897,7 @@ section[id]:not(#hero) {
       place-items: center;
       color: #fff;
       background: radial-gradient(ellipse at center, rgba(7,22,41,.55), rgba(7,22,41,.2));
-      font-family: 'Century Gothic', 'DM Sans', sans-serif;
+      font-family: var(--site-font);
       font-size: clamp(1.85rem, 14cqw, 4.65rem);
       font-weight: 700;
       line-height: 1;
@@ -4898,7 +4907,7 @@ section[id]:not(#hero) {
 
     #why.why-entering .why-photo-title { display: grid; }
 
-    #why .why-photo-motion > img {
+    #why .why-photo-motion > picture > img {
       position: absolute;
       inset: 0;
       display: block;
@@ -4912,7 +4921,7 @@ section[id]:not(#hero) {
       display: grid;
       gap: clamp(12px, 2vw, 24px);
       color: var(--royal-dark);
-      font-family: 'Century Gothic', 'DM Sans', sans-serif;
+      font-family: var(--site-font);
       font-weight: 400;
       font-size: clamp(1.85rem, 3.8vw, 3.55rem);
       line-height: 1.08;
@@ -4938,7 +4947,7 @@ section[id]:not(#hero) {
     #why .why-metric strong {
       display: block;
       color: var(--royal);
-      font-family: 'Cormorant Garamond', serif;
+      font-family: var(--site-font);
       font-size: clamp(1.75rem, 3vw, 2.3rem);
       line-height: 1;
       margin-bottom: 5px;
@@ -4964,7 +4973,7 @@ section[id]:not(#hero) {
     }
 
     #why .why-purpose-block h3 {
-      font-family: 'DM Sans', sans-serif;
+      font-family: var(--site-font);
       margin-bottom: 6px;
       color: var(--royal);
       font-size: 0.8rem;
@@ -5019,7 +5028,7 @@ section[id]:not(#hero) {
         aspect-ratio: auto;
       }
       #why.why-entering .why-photo-motion { z-index: 0; }
-      #why .why-photo-motion > img { object-position: 51% 67%; }
+      #why .why-photo-motion > picture > img { object-position: 51% 67%; }
       #why .why-photo-signature {
         position: absolute;
         inset: 32% 0 auto;
@@ -5027,7 +5036,7 @@ section[id]:not(#hero) {
         justify-items: center;
         gap: 3px;
         color: #fff;
-        font-family: 'Century Gothic', 'DM Sans', sans-serif;
+        font-family: var(--site-font);
         text-align: center;
         text-shadow: 0 1px 4px #101d30, 0 2px 12px #101d30;
       }
@@ -5054,7 +5063,7 @@ section[id]:not(#hero) {
         background: linear-gradient(to bottom, transparent var(--why-arc-depth), #fff var(--why-arc-depth));
         gap: 7px;
         text-align: center;
-        font-family: 'Century Gothic', 'DM Sans', sans-serif;
+        font-family: var(--site-font);
       }
       #why .why-intro::before {
         content: '';
@@ -5113,7 +5122,7 @@ section[id]:not(#hero) {
         border-radius: 999px;
         background: #17365b;
         color: #fff;
-        font: 700 .8rem / 1.1 'Century Gothic', 'DM Sans', sans-serif;
+        font: 700 .8rem / 1.1 var(--site-font);
         cursor: pointer;
       }
       #why .why-mobile-purpose button:focus-visible, #why .why-mobile-dialog button:focus-visible {
@@ -5145,7 +5154,7 @@ section[id]:not(#hero) {
       }
       #why .why-mobile-dialog::backdrop { background: rgba(12,28,47,.57); }
       #why .why-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-      #why .why-dialog-head h3 { color: #17365b; font: 700 1.25rem / 1.1 'DM Sans', sans-serif; }
+      #why .why-dialog-head h3 { color: #17365b; font: 700 1.25rem / 1.1 var(--site-font); }
       #why .why-dialog-head button {
         width: 42px;
         height: 42px;
@@ -5219,7 +5228,10 @@ section[id]:not(#hero) {
 
       <div class="why-photo">
         <div class="why-photo-motion">
-          <img src="assets/images/equipo-calidad-21-en-obra.webp" alt="Integrante del equipo aplicando un recubrimiento en obra" width="777" height="1200" loading="lazy" decoding="async">
+          <picture>
+            <source media="(max-width: 650px)" srcset="assets/images/bruno-nosotros-obra.webp" width="1009" height="1558">
+            <img src="assets/images/equipo-calidad-21-en-obra.webp" alt="Aplicación de recubrimiento en una obra de CALIDAD 21" width="777" height="1200" loading="lazy" decoding="async">
+          </picture>
           <div class="why-photo-signature">
             <span class="why-emblem"><img src="assets/images/Calidad21logopng.png" alt="" width="54" height="54" decoding="async"></span>
             <strong class="why-photo-brand">CALIDAD 21</strong>
@@ -5268,7 +5280,6 @@ section[id]:not(#hero) {
     }
 
     @media (prefers-reduced-motion: no-preference) {
-      #trayectoria .trajectory-content { transition: opacity 550ms cubic-bezier(.2,.7,.26,1); }
       #trayectoria.trajectory-intro-gated .trajectory-content {
         opacity: 0;
         pointer-events: none;
@@ -5284,7 +5295,7 @@ section[id]:not(#hero) {
 
     #trayectoria .trajectory-header h2 {
       color: var(--royal-dark);
-      font-family: 'Century Gothic', 'DM Sans', sans-serif;
+      font-family: var(--site-font);
       font-size: clamp(2rem, 4.2vw, 3.5rem);
       line-height: .98;
       letter-spacing: -.035em;
@@ -5384,7 +5395,7 @@ section[id]:not(#hero) {
       place-items: center;
       color: #fff;
       background: radial-gradient(ellipse at center, rgba(7,22,41,.43), rgba(7,22,41,.18) 55%, rgba(7,22,41,.04));
-      font-family: 'Century Gothic', 'DM Sans', sans-serif;
+      font-family: var(--site-font);
       font-size: clamp(1.25rem, calc(var(--intro-square) * .105), 2.6rem);
       font-weight: 700;
       line-height: 1;
@@ -5409,7 +5420,7 @@ section[id]:not(#hero) {
 
     #trayectoria .trajectory-copy h3 {
       color: var(--royal-dark);
-      font-family: 'DM Sans', sans-serif;
+      font-family: var(--site-font);
       font-size: clamp(1rem, 1.4vw, 1.26rem);
       font-weight: 700;
       line-height: 1.2;
@@ -5609,27 +5620,51 @@ section[id]:not(#hero) {
     }
     #trayectoria.trajectory-intro-gated .trajectory-open { visibility: hidden; }
     #trayectoria .trajectory-open:focus-visible { outline: 2px solid #226aa2; outline-offset: -3px; }
-    #trayectoria-press-preview:not([hidden]) {
+    body:has(#trayectoria-press-preview[open]) { overflow: hidden; }
+    #trayectoria-press-preview[open] {
       position: fixed;
-      z-index: 2600;
       inset: 0;
       display: grid;
       place-items: center;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      border: 0;
       padding: 16px;
-      background: rgba(8,20,39,.62);
-      pointer-events: none;
-      user-select: none;
+      background: transparent;
+      overflow: hidden;
+      overscroll-behavior: contain;
     }
+    #trayectoria-press-preview::backdrop { background: rgba(8,20,39,.62); }
     #trayectoria-press-preview .trajectory-press-card {
+      position: relative;
       display: flex;
       flex-direction: column;
       width: min(100%, 510px);
       max-height: calc(100dvh - 36px);
-      overflow: hidden;
+      overflow: auto;
+      overscroll-behavior: contain;
       background: #fff;
       color: var(--royal-dark);
       box-shadow: 0 12px 48px rgba(7,22,41,.29);
     }
+    #trayectoria-press-preview .trajectory-preview-close {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      z-index: 2;
+      width: 40px;
+      height: 40px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(14,34,61,.86);
+      color: #fff;
+      font: 600 1.3rem / 1 var(--site-font);
+      cursor: pointer;
+    }
+    #trayectoria-press-preview .trajectory-preview-close:focus-visible { outline: 2px solid #358ad0; outline-offset: 2px; }
     #trayectoria-press-preview .trajectory-press-media > img {
       display: block;
       width: 100%;
@@ -5653,18 +5688,18 @@ section[id]:not(#hero) {
     #trayectoria-press-preview .trajectory-press-name {
       padding: 11px 16px;
       color: inherit;
-      font: 700 .95rem / 1.35 'DM Sans', sans-serif;
+      font: 700 .95rem / 1.35 var(--site-font);
       overflow-wrap: anywhere;
     }
     #trayectoria-press-preview .trajectory-press-card.is-text .trajectory-press-name {
       order: -1;
-      padding: clamp(18px, 5vw, 36px) clamp(18px, 5vw, 36px) 0;
+      padding: clamp(18px, 5vw, 36px) max(52px, 6vw) 0 clamp(18px, 5vw, 36px);
       font-size: clamp(1.3rem, 5vw, 1.65rem);
       line-height: 1.12;
     }
     #trayectoria-press-preview .trajectory-press-copy {
       padding: 6px 16px 15px;
-      font: 400 .9rem / 1.5 'DM Sans', sans-serif;
+      font: 400 .9rem / 1.5 var(--site-font);
       color: #284362;
     }
     #trayectoria-press-preview .is-text .trajectory-press-copy {
@@ -5672,7 +5707,7 @@ section[id]:not(#hero) {
       font-size: 1rem;
     }
     @media (prefers-reduced-motion: no-preference) {
-      #trayectoria-press-preview:not([hidden]) .trajectory-press-card { animation: trajectory-press-in .2s ease-out; }
+      #trayectoria-press-preview[open] .trajectory-press-card { animation: trajectory-press-in .2s ease-out; }
     }
     @keyframes trajectory-press-in {
       from { opacity: 0; transform: scale(.96); }
@@ -5697,7 +5732,7 @@ section[id]:not(#hero) {
   <div class="container trajectory-content">
     <header class="trajectory-header">
       <h2 id="trayectoria-title">Trayectoria</h2>
-      <p class="trajectory-grid-hint">Mantén presionada una ficha para ampliarla.</p>
+      <p class="trajectory-grid-hint">Toca una ficha para ampliarla.</p>
     </header>
     <ol class="trajectory-grid">
       <li class="trajectory-tile trajectory-copy">
@@ -5909,12 +5944,13 @@ section[id]:not(#hero) {
     </ol>
   </div>
 </section>
-<div id="trayectoria-press-preview" aria-hidden="true" hidden>
+<dialog id="trayectoria-press-preview" aria-labelledby="trajectory-preview-title">
   <div class="trajectory-press-card">
+    <button class="trajectory-preview-close" type="button" aria-label="Cerrar vista previa">×</button>
     <div class="trajectory-press-media"></div>
-    <p class="trajectory-press-name"></p>
+    <p id="trajectory-preview-title" class="trajectory-press-name"></p>
   </div>
-</div>
+</dialog>
 
 <!-- ─── CONTACT ─── -->
 <section id="contact" class="section" aria-labelledby="contact-title">
@@ -5936,7 +5972,7 @@ section[id]:not(#hero) {
     #contact .contact-info, #contact .contact-form-wrap { min-width: 0; }
 
     #contact .contact-info h2 {
-      font-family: 'DM Sans', sans-serif;
+      font-family: var(--site-font);
       font-size: clamp(2.45rem, 4.9vw, 3.75rem);
       font-weight: 500;
       letter-spacing: -.055em;
@@ -6717,6 +6753,13 @@ function closeMobile() { mobileNav.classList.remove('open'); }
   update();
 })();
 
+const SECTION_INTRO_DURATION = 3600;
+
+function startSectionIntroAnimations(animations) {
+  const start = document.timeline?.currentTime;
+  if (typeof start === 'number') animations.forEach(animation => { animation.startTime = start; });
+}
+
 (function initAboutEntrance() {
   const section = document.querySelector('#why');
   if (!section || !window.IntersectionObserver || !Element.prototype.animate) return;
@@ -6736,6 +6779,9 @@ function closeMobile() { mobileNav.classList.remove('open'); }
   let played = false;
   let runId = 0;
   let animations = [];
+  let activeWidth = 0;
+  let mobileRunning = false;
+  let deferredExit = null;
 
   const entry = new IntersectionObserver(function ([record]) {
     if (phone.matches) return;
@@ -6749,9 +6795,20 @@ function closeMobile() { mobileNav.classList.remove('open'); }
     if (inView) begin();
   }, { rootMargin: '0px 0px -61% 0px' });
 
-  // Rearm only after the whole section leaves the viewport, not at the trigger line.
+  // Visually leaving during a swipe does not cut the mobile intro short.
   const exit = new IntersectionObserver(function ([record]) {
-    if (record.isIntersecting) return;
+    if (record.isIntersecting) {
+      deferredExit = null;
+      return;
+    }
+    if (mobileRunning) {
+      deferredExit = record;
+      return;
+    }
+    rearm(record);
+  });
+
+  function rearm(record) {
     clearEntrance();
     const leavingAbove = record.boundingClientRect.bottom <= 0;
     // In mobile, don't interrupt someone scrolling back upward from the next section.
@@ -6760,7 +6817,7 @@ function closeMobile() { mobileNav.classList.remove('open'); }
         record.boundingClientRect.top >= record.rootBounds.bottom) {
       section.classList.add('why-awaiting');
     }
-  });
+  }
 
   const loader = new MutationObserver(function () {
     if (document.body.classList.contains('preloading')) return;
@@ -6768,19 +6825,31 @@ function closeMobile() { mobileNav.classList.remove('open'); }
     if (inView) begin();
   });
 
+  function onResize() {
+    // Browser toolbars change height during touch scrolling, not the photo's inline geometry.
+    if (mobileRunning && Math.abs(section.getBoundingClientRect().width - activeWidth) < 2) return;
+    clearEntrance();
+  }
+
   function clearEntrance() {
+    const exitRecord = deferredExit;
+    deferredExit = null;
+    mobileRunning = false;
     runId++;
     section.classList.remove('why-awaiting', 'why-entering');
     animations.forEach(animation => animation.cancel());
     animations = [];
-    window.removeEventListener('resize', clearEntrance);
+    window.removeEventListener('resize', onResize);
+    if (exitRecord) rearm(exitRecord);
   }
 
   async function begin() {
     if (played || reducedMotion.matches || document.body.classList.contains('preloading')) return;
     played = true;
     const thisRun = ++runId;
-    window.addEventListener('resize', clearEntrance, { once: true });
+    mobileRunning = phone.matches;
+    activeWidth = section.getBoundingClientRect().width;
+    window.addEventListener('resize', onResize);
 
     // Wait briefly for the full-resolution image before showing its entrance.
     if (!image.complete || !image.naturalWidth) {
@@ -6818,8 +6887,15 @@ function closeMobile() { mobileNav.classList.remove('open'); }
     }
     const extraTitleHold = 1500;
     const entranceDuration = 1420;
-    const glide = { duration: extraTitleHold + entranceDuration, fill: 'both', easing: 'linear' };
-    const at = fraction => (extraTitleHold + entranceDuration * fraction) / glide.duration;
+    const glideEnd = extraTitleHold + entranceDuration;
+    const revealTargets = isPhone ? mobileCopy : copy;
+    const revealStart = isPhone ? glideEnd : extraTitleHold + 720;
+    const stagger = isPhone ? 95 : 135;
+    const revealLength = isPhone ? 520 : 465;
+    const baseEnd = Math.max(glideEnd, revealStart + (revealTargets.length - 1) * stagger + revealLength);
+    const scaleTime = ms => ms * SECTION_INTRO_DURATION / baseEnd;
+    const glide = { duration: scaleTime(glideEnd), fill: 'both', easing: 'linear' };
+    const at = fraction => (extraTitleHold + entranceDuration * fraction) / glideEnd;
 
     section.classList.remove('why-awaiting');
     section.classList.add('why-entering');
@@ -6840,12 +6916,13 @@ function closeMobile() { mobileNav.classList.remove('open'); }
         { opacity: 0, offset: at(.62) },
         { opacity: 0 }
       ], glide),
-      ...(isPhone ? mobileCopy : copy).map((element, index) => element.animate([
+      ...revealTargets.map((element, index) => element.animate([
         { opacity: 0, transform: isPhone ? 'translateY(8px)' : 'translateY(15px)' },
         { opacity: 1, transform: 'translateY(0)' }
-      ], { delay: isPhone ? glide.duration + index * 95 : extraTitleHold + 720 + index * 135,
-           duration: isPhone ? 520 : 465, fill: 'both', easing: 'ease-out' }))
+      ], { delay: scaleTime(revealStart + index * stagger),
+           duration: scaleTime(revealLength), fill: 'both', easing: 'ease-out' }))
     ];
+    startSectionIntroAnimations(currentAnimations);
 
     await Promise.allSettled(currentAnimations.map(animation => animation.finished));
     if (thisRun === runId) clearEntrance();
@@ -6877,8 +6954,9 @@ function closeMobile() { mobileNav.classList.remove('open'); }
   if (!section || !window.IntersectionObserver || !Element.prototype.animate) return;
 
   const header = section.querySelector('.trajectory-header');
+  const gridContent = section.querySelector('.trajectory-content');
   const tile = section.querySelector('.trajectory-brand-tile');
-  if (!header || !tile) return;
+  if (!header || !gridContent || !tile) return;
   const emblem = tile.querySelector('.trajectory-brand-emblem');
   const art = emblem.querySelector('img');
   if (!art) return;
@@ -6888,6 +6966,8 @@ function closeMobile() { mobileNav.classList.remove('open'); }
   let played = false;
   let running = null;
   let assetTimer;
+  let deferredExit = null;
+  const phone = window.matchMedia('(max-width: 650px)');
   let previousScrollY = Math.max(0, window.scrollY);
   let scrollingUp = false;
   const gate = hide => section.classList.toggle('trajectory-intro-gated', hide && !reducedMotion.matches);
@@ -6898,24 +6978,31 @@ function closeMobile() { mobileNav.classList.remove('open'); }
     previousScrollY = scrollY;
   }, { passive: true });
 
+  function onResize() {
+    if (running?.compact && Math.abs(section.getBoundingClientRect().width - running.width) < 2) return;
+    finish();
+  }
+
   function stop() {
     if (!running) return;
     const previous = running;
     running = null;
-    window.clearTimeout(previous.revealTimer);
     previous.animations.forEach(animation => animation.cancel());
     emblem.append(art);
     previous.layer.remove();
     tile.classList.remove('trajectory-brand-in-motion');
-    window.removeEventListener('resize', finish);
+    window.removeEventListener('resize', onResize);
   }
 
   function finish() {
     played = true;
     window.clearTimeout(assetTimer);
     assetTimer = undefined;
-    stop();
+    const exitRecord = deferredExit;
+    deferredExit = null;
     gate(false);
+    stop();
+    if (exitRecord) rearm(exitRecord);
   }
 
   function play() {
@@ -6952,7 +7039,7 @@ function closeMobile() { mobileNav.classList.remove('open'); }
     const titleWord = document.createElement('span');
     titleWord.textContent = 'TRAYECTORIA';
     title.append(titleWord);
-    const compact = window.matchMedia('(max-width: 650px)').matches;
+    const compact = phone.matches;
     // On phones, size both sides from the actual word plus a small, equal gutter.
     let square = Math.round(Math.min(360, region.width - 44, referenceHeight * .66));
     if (compact) {
@@ -7003,19 +7090,24 @@ function closeMobile() { mobileNav.classList.remove('open'); }
     section.append(layer);
     mark.append(art);
     tile.classList.add('trajectory-brand-in-motion');
+    const revealLength = 550;
+    const glideEnd = SECTION_INTRO_DURATION - revealLength;
+    const timing = (delay, duration, easing = 'linear') => ({
+      delay: glideEnd * delay / 2080, duration: glideEnd * duration / 2080, fill: 'both', easing
+    });
     const animations = [
-      mark.animate([{ transform: start }, { transform: start, offset: .46, easing: 'cubic-bezier(.62,.03,.21,1)' }, { transform: end }], { duration: 2080, fill: 'both' }),
-      title.animate([{ opacity: 1 }, { opacity: 0 }], { delay: 880, duration: 375, fill: 'both', easing: 'ease-out' }),
-      plate.animate([{ opacity: 1 }, { opacity: 0 }], { delay: 1010, duration: 645, fill: 'both', easing: 'ease-in-out' }),
-      veil.animate([{ opacity: 1 }, { opacity: 0 }], { delay: 1010, duration: 800, fill: 'both', easing: 'ease-in-out' })
+      mark.animate([{ transform: start }, { transform: start, offset: .46, easing: 'cubic-bezier(.62,.03,.21,1)' }, { transform: end }], timing(0, 2080)),
+      title.animate([{ opacity: 1 }, { opacity: 0 }], timing(880, 375, 'ease-out')),
+      plate.animate([{ opacity: 1 }, { opacity: 0 }], timing(1010, 645, 'ease-in-out')),
+      veil.animate([{ opacity: 1 }, { opacity: 0 }], timing(1010, 800, 'ease-in-out')),
+      // The mark stays in place until the grid has completely faded in behind it.
+      gridContent.animate([{ opacity: 0 }, { opacity: 1 }], { delay: glideEnd, duration: revealLength, fill: 'both', easing: 'cubic-bezier(.2,.7,.26,1)' })
     ];
-    const run = running = { layer, animations };
-    window.addEventListener('resize', finish, { once: true });
+    const run = running = { layer, animations, compact, width: region.width };
+    startSectionIntroAnimations(animations);
+    window.addEventListener('resize', onResize);
     Promise.allSettled(animations.map(animation => animation.finished)).then(() => {
-      if (running !== run) return;
-      // Keep the mark in its final position as the heading and grid fade in behind it.
-      gate(false);
-      run.revealTimer = window.setTimeout(() => { if (running === run) finish(); }, 570);
+      if (running === run) finish();
     });
   }
 
@@ -7026,16 +7118,25 @@ function closeMobile() { mobileNav.classList.remove('open'); }
 
   const departure = new IntersectionObserver(function ([record]) {
     if (record.isIntersecting) {
+      deferredExit = null;
       play();
       return;
     }
+    if (running?.compact) {
+      deferredExit = record;
+      return;
+    }
+    rearm(record);
+  });
+
+  function rearm(record) {
     played = false;
     window.clearTimeout(assetTimer);
     assetTimer = undefined;
     stop();
     // Keep the grid ready to read when it is above the viewport and the visitor returns upward.
     gate(record.boundingClientRect.top >= window.innerHeight);
-  });
+  }
 
   const loader = new MutationObserver(function () {
     if (document.body.classList.contains('preloading')) return;
@@ -7126,25 +7227,26 @@ function closeMobile() { mobileNav.classList.remove('open'); }
   update();
 })();
 
-(function initTrajectoryPressPreview() {
+(function initTrajectoryPreview() {
   const section = document.getElementById('trayectoria');
   const grid = section?.querySelector('.trajectory-grid');
   const preview = document.getElementById('trayectoria-press-preview');
-  if (!grid || !preview) return;
+  if (!grid || typeof preview?.showModal !== 'function') return;
   const card = preview.querySelector('.trajectory-press-card');
   const previewMedia = preview.querySelector('.trajectory-press-media');
   const previewName = preview.querySelector('.trajectory-press-name');
-  let press = null;
+  const close = preview.querySelector('.trajectory-preview-close');
+  let opener;
 
-  function stopPress() {
-    if (press) window.clearTimeout(press.timer);
-    press = null;
-    preview.hidden = true;
+  function resetContent() {
     previewMedia.replaceChildren();
+    card.querySelector(':scope > .trajectory-press-copy')?.remove();
   }
 
-  function previewEntry(entry) {
-    if (section.classList.contains('trajectory-intro-gated')) return;
+  function previewEntry(entry, button) {
+    if (preview.open || section.classList.contains('trajectory-intro-gated')) return;
+    resetContent();
+    opener = button;
     card.classList.toggle('is-text', !entry.image && !entry.montage);
     if (entry.image) {
       const image = document.createElement('img');
@@ -7165,26 +7267,7 @@ function closeMobile() { mobileNav.classList.remove('open'); }
       else previewMedia.append(paragraph);
     }
     previewName.textContent = entry.name;
-    preview.hidden = false;
-  }
-
-  function clear() {
-    stopPress();
-    card.querySelector(':scope > .trajectory-press-copy')?.remove();
-  }
-
-  function startPress(event, entry) {
-    if (!event.isPrimary || event.button !== 0 ||
-        section.classList.contains('trajectory-intro-gated')) return;
-    clear();
-    const pending = press = {
-      id: event.pointerId, x: event.clientX, y: event.clientY, shown: false
-    };
-    pending.timer = window.setTimeout(() => {
-      if (press !== pending) return;
-      pending.shown = true;
-      previewEntry(entry);
-    }, 380);
+    preview.showModal();
   }
 
   for (const tile of grid.children) {
@@ -7206,38 +7289,24 @@ function closeMobile() { mobileNav.classList.remove('open'); }
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'trajectory-open';
-    button.setAttribute('aria-label', 'Mantén presionado para ampliar: ' + entry.name);
+    button.setAttribute('aria-label', 'Ampliar: ' + entry.name);
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.setAttribute('aria-controls', preview.id);
     if (entry.copy) button.setAttribute('aria-description', entry.copy);
-    button.addEventListener('pointerdown', event => startPress(event, entry), {passive:true});
-    button.addEventListener('contextmenu', event => event.preventDefault());
-    button.addEventListener('keydown', event => {
-      if (event.key !== ' ' && event.key !== 'Enter') return;
-      event.preventDefault();
-      if (event.repeat) return;
-      clear();
-      press = { key: event.key, shown: true };
-      previewEntry(entry);
-    });
-    button.addEventListener('blur', () => { if (press?.key) clear(); });
+    button.addEventListener('click', () => previewEntry(entry, button));
     tile.append(button);
   }
   section.classList.add('trajectory-has-reader');
 
-  window.addEventListener('pointerdown', event => {
-    if (press && event.pointerId !== press.id) clear();
-  }, {capture:true, passive:true});
-  window.addEventListener('pointermove', event => {
-    if (press?.id === event.pointerId && !press.shown &&
-        Math.hypot(event.clientX - press.x, event.clientY - press.y) > 12) clear();
-  }, {capture:true, passive:true});
-  for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) {
-    window.addEventListener(event, e => { if (press?.id === e.pointerId) clear(); }, {capture:true, passive:true});
-  }
-  window.addEventListener('keyup', event => { if (press?.key === event.key) clear(); });
-  window.addEventListener('scroll', clear, {passive:true});
-  window.addEventListener('blur', clear);
-  window.addEventListener('pagehide', clear);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) clear(); });
+  close.addEventListener('click', () => preview.close());
+  preview.addEventListener('click', event => {
+    if (event.target === preview) preview.close();
+  });
+  preview.addEventListener('close', () => {
+    resetContent();
+    opener?.focus({ preventScroll: true });
+    opener = undefined;
+  });
 })();
 
 (function initPhoneServiceScenes() {
