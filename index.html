@@ -5007,6 +5007,8 @@ section[id]:not(#hero) {
       }
       #why > .container { max-width: 510px; padding-inline: clamp(9px, 3.4vw, 20px); }
       #why .why-section-shell {
+        --why-arc-depth: max(36px, 11.5cqw);
+        container-type: inline-size;
         grid-template-columns: minmax(0,1fr);
         gap: 0;
       }
@@ -5047,13 +5049,22 @@ section[id]:not(#hero) {
       #why .why-intro {
         position: relative;
         z-index: 1;
-        margin-top: -24px;
-        padding: 24px clamp(10px, 3.6vw, 20px) 5px;
-        border-radius: 50% 50% 0 0 / 24px 24px 0 0;
-        background: #fff;
+        margin-top: calc(0px - var(--why-arc-depth));
+        padding: var(--why-arc-depth) clamp(10px, 3.6vw, 20px) 5px;
+        background: linear-gradient(to bottom, transparent var(--why-arc-depth), #fff var(--why-arc-depth));
         gap: 7px;
         text-align: center;
         font-family: 'Century Gothic', 'DM Sans', sans-serif;
+      }
+      #why .why-intro::before {
+        content: '';
+        position: absolute;
+        inset: 0 0 auto;
+        z-index: -1;
+        height: var(--why-arc-depth);
+        background: #fff;
+        clip-path: circle(118cqw at 50% 118cqw);
+        pointer-events: none;
       }
       #why .why-intro-copy .label { display: none; }
       #why .why-intro-copy h2 {
@@ -5149,7 +5160,8 @@ section[id]:not(#hero) {
 
     @media (max-width: 650px) and (max-height: 610px) {
       #why .why-photo { height: clamp(132px, 35svh, 205px); }
-      #why .why-intro { padding-top: 21px; gap: 6px; }
+      #why .why-photo-signature { inset: auto 0 calc(var(--why-arc-depth) + 8px); }
+      #why .why-intro { padding-top: calc(var(--why-arc-depth) - 3px); gap: 6px; }
       #why .why-intro-details { gap: 5px; }
       #why .why-mobile-purpose button { min-height: 36px; }
     }
