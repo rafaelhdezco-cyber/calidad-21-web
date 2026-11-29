@@ -7453,9 +7453,12 @@ function startSectionIntroAnimations(animations) {
     schedule();
   }, {passive: true});
   viewport.addEventListener('wheel', () => rest(), {passive: true});
+  viewport.addEventListener('contextmenu', event => {
+    if (pointer?.type === 'touch') event.preventDefault();
+  });
   viewport.addEventListener('pointerdown', event => {
     if (!event.isPrimary || event.button !== 0) return;
-    pointer = {id: event.pointerId, type: event.pointerType, x: event.clientX, left: viewport.scrollLeft, dragging: false};
+    pointer = {id: event.pointerId, type: event.pointerType, x: event.clientX, left: viewport.scrollLeft, at: performance.now(), dragging: false};
     rest();
   }, {passive: true});
   window.addEventListener('pointermove', event => {
@@ -7472,7 +7475,7 @@ function startSectionIntroAnimations(animations) {
   }, {passive: false});
   function release(event) {
     if (!pointer || (event.pointerId !== undefined && event.pointerId !== pointer.id)) return;
-    if (pointer.dragging) suppressClickUntil = performance.now() + 400;
+    if (pointer.dragging || performance.now() - pointer.at >= 360) suppressClickUntil = performance.now() + 400;
     pointer = null;
     viewport.classList.remove('is-dragging');
     rest();
