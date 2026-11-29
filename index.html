@@ -2387,7 +2387,7 @@ html { scroll-behavior: smooth; }
 
 .site-preloader-title {
   margin: 0;
-  font-family: var(--site-font);
+  font-family: 'Cormorant Garamond', serif;
   font-size: clamp(2.6rem, 6vw, 4.2rem);
   font-weight: 600;
   line-height: 0.95;
@@ -2401,9 +2401,10 @@ html { scroll-behavior: smooth; }
   transition: opacity 0.45s ease, transform 0.45s ease, filter 0.45s ease;
 }
 
+.site-preloader-title .brand-num { font-family: 'Crimson Text', serif; }
 .site-preloader-subtitle {
   margin-top: 18px;
-  font-family: var(--site-font);
+  font-family: 'DM Sans', sans-serif;
   font-size: clamp(1.02rem, 2vw, 1.18rem);
   font-weight: 500;
   letter-spacing: 0.54em;
@@ -5754,7 +5755,8 @@ section[id]:not(#hero) {
       min-width: 100%;
       height: clamp(395px, 67svh, 665px);
       align-items: stretch;
-      grid-template-rows: repeat(12, minmax(0, 1fr));
+      grid-template-rows: repeat(24, minmax(0, 1fr));
+      grid-template-columns: var(--trajectory-columns);
       gap: 4px;
       padding: 0;
       margin: 0;
@@ -5829,11 +5831,14 @@ section[id]:not(#hero) {
       #trayectoria.trajectory-mosaic .trajectory-header { margin-bottom: 12px; }
       #trayectoria.trajectory-mosaic .trajectory-controls button { width: 37px; height: 37px; }
       #trayectoria.trajectory-mosaic .trajectory-grid {
-        height: clamp(376px, 72svh, 575px);
+        height: clamp(328px, 62svh, 505px);
+        grid-template-columns: var(--trajectory-compact-columns);
         gap: 3px;
       }
       #trayectoria.trajectory-mosaic .trajectory-copy { padding: 10px; gap: 6px; }
-      #trayectoria.trajectory-mosaic .trajectory-copy h3 { font-size: clamp(.87rem, 3.35vw, 1.06rem); }
+      #trayectoria.trajectory-mosaic .trajectory-copy h3 { font-size: clamp(.81rem, 3.05vw, .97rem); }
+      #trayectoria.trajectory-mosaic .trajectory-grid .trajectory-copy p { font-size: .72rem; line-height: 1.37; }
+      #trayectoria.trajectory-mosaic .trajectory-grid .trajectory-photo figcaption { font-size: .7rem; }
     }
     @media (max-width: 650px) and (max-height: 620px) {
       #trayectoria.trajectory-mosaic { padding-block: 14px; }
@@ -7317,6 +7322,9 @@ function startSectionIntroAnimations(animations) {
     [3, 5, 4], [6, 6], [5, 3, 4], [6, 6], [5, 7], [5, 4, 3], [5, 7], [5, 7]
   ];
   const widths = [];
+  const compactWidths = [];
+  const columns = [];
+  const rowCount = 24;
   let cursor = 0;
   while (cursor < tiles.length) {
     const column = widths.length;
@@ -7324,6 +7332,8 @@ function startSectionIntroAnimations(animations) {
     // Expand the final entry to avoid a dead strip if entries are added or removed later.
     pattern[pattern.length - 1] += 12 - pattern.reduce((sum, size) => sum + size, 0);
     const entries = tiles.slice(cursor, cursor + pattern.length);
+    const spans = pattern.map(size => size * 2);
+    columns.push({entries, spans});
     let row = 1;
     let maxCopy = 0;
     let widest = 0;
@@ -7341,8 +7351,8 @@ function startSectionIntroAnimations(animations) {
         if (w && h) widest = Math.max(widest, w / h);
       }
       tile.style.gridColumn = String(column + 1);
-      tile.style.gridRow = row + ' / span ' + pattern[i];
-      row += pattern[i];
+      tile.style.gridRow = row + ' / span ' + spans[i];
+      row += spans[i];
     });
 
     if (column === 0) widths.push('clamp(174px, 56vw, 278px)');
@@ -7350,9 +7360,15 @@ function startSectionIntroAnimations(animations) {
     else if (hasCopy) widths.push('min(84vw, ' + Math.round(214 + Math.min(100, maxCopy * .43)) + 'px)');
     else if (widest >= 1.26) widths.push('clamp(182px, 66vw, 305px)');
     else widths.push('clamp(158px, 53vw, 235px)');
+    if (column === 0) compactWidths.push('clamp(149px, 49vw, 233px)');
+    else if (column === 1) compactWidths.push('clamp(179px, 59vw, 270px)');
+    else if (hasCopy) compactWidths.push('min(76vw, ' + Math.round(190 + Math.min(80, maxCopy * .37)) + 'px)');
+    else if (widest >= 1.26) compactWidths.push('clamp(159px, 58vw, 260px)');
+    else compactWidths.push('clamp(139px, 47vw, 212px)');
     cursor += entries.length;
   }
-  grid.style.gridTemplateColumns = widths.join(' ');
+  grid.style.setProperty('--trajectory-columns', widths.join(' '));
+  grid.style.setProperty('--trajectory-compact-columns', compactWidths.join(' '));
   viewport.tabIndex = 0;
   controls.hidden = false;
   section.classList.add('trajectory-mosaic');
@@ -7426,7 +7442,49 @@ function startSectionIntroAnimations(animations) {
     schedule();
   }
 
+  function fitTextTiles() {
+    const gap = parseFloat(getComputedStyle(grid).rowGap) || 0;
+    const step = (grid.getBoundingClientRect().height + gap) / rowCount;
+    if (step <= 0) return;
+    const plans = columns.map(({entries, spans}) => {
+      let used = 0;
+      const remainingTiles = [];
+      const planned = entries.map((tile, i) => {
+        if (!tile.classList.contains('trajectory-copy')) {
+          remainingTiles.push(i);
+          return 0;
+        }
+        const css = getComputedStyle(tile);
+        const text = [...tile.querySelectorAll(':scope > :is(h3,p)')];
+        const content = text.reduce((sum, child) => sum + child.getBoundingClientRect().height, 0);
+        const space = parseFloat(css.paddingTop) + parseFloat(css.paddingBottom) +
+          (parseFloat(css.rowGap) || 0) * Math.max(0, text.length - 1) + 5;
+        const count = Math.max(4, Math.ceil((content + space + gap) / step));
+        used += count;
+        return count;
+      });
+      if (used + remainingTiles.length * 3 > rowCount) return {entries, planned: spans};
+      const weight = remainingTiles.reduce((sum, i) => sum + spans[i], 0);
+      let allotted = used;
+      remainingTiles.forEach((i, n) => {
+        planned[i] = n === remainingTiles.length - 1 ? rowCount - allotted
+          : Math.max(3, Math.min(rowCount - allotted - 3 * (remainingTiles.length - n - 1), Math.round((rowCount - used) * spans[i] / weight)));
+        allotted += planned[i];
+      });
+      return {entries, planned};
+    });
+    plans.forEach(({entries, planned}) => {
+      let row = 1;
+      entries.forEach((tile, index) => {
+        const placement = row + ' / span ' + planned[index];
+        if (tile.style.gridRow !== placement) tile.style.gridRow = placement;
+        row += planned[index];
+      });
+    });
+  }
+
   function measure() {
+    fitTextTiles();
     max = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
     updateControls();
     schedule();
