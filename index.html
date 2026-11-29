@@ -6002,10 +6002,7 @@ section[id]:not(#hero) {
 
     @media (max-width: 650px), (orientation: landscape) and (max-height: 500px) and (hover: none) and (pointer: coarse) {
       #contact.section {
-        display: flex;
-        align-items: center;
-        min-height: calc(100svh - var(--contact-nav-offset, 64px));
-        padding: clamp(15px, 5.2svh, 46px) 0;
+        padding: clamp(20px, 5.6vw, 28px) 0;
         scroll-margin-top: var(--contact-nav-offset, 64px);
         background: linear-gradient(160deg, #edf4f9 0%, #f7f9fb 62%, #eef4f8 100%);
       }
@@ -6035,12 +6032,7 @@ section[id]:not(#hero) {
       #contact .contact-intro-full { display: none; }
       #contact .contact-intro-short { display: inline; }
       #contact .contact-form-wrap { display: none; }
-      #contact .contact-channels {
-        padding: clamp(12px, 4vw, 18px);
-        border: 1px solid #dce6ee;
-        background: #fff;
-        box-shadow: 0 6px 20px rgba(19,52,81,.07);
-      }
+      #contact .contact-channels { padding-inline: clamp(4px, 2vw, 10px); }
       #contact .contact-details {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px 10px;
@@ -6063,12 +6055,11 @@ section[id]:not(#hero) {
     }
 
     @media (max-width: 360px) and (max-height: 620px) {
-      #contact.section { padding-block: 11px; }
       #contact .contact-info .contact-intro { margin-bottom: 12px; }
     }
 
     @media (orientation: landscape) and (max-height: 500px) and (hover: none) and (pointer: coarse) {
-      #contact.section { align-items: center; padding-block: 8px; }
+      #contact.section { padding-block: 14px; }
       #contact .container { max-width: 780px; }
       #contact .contact-info {
         display: grid;
