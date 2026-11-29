@@ -5022,7 +5022,7 @@ section[id]:not(#hero) {
       #why .why-photo-motion > img { object-position: 51% 56%; }
       #why .why-photo-signature {
         position: absolute;
-        inset: 43% 0 auto;
+        inset: 32% 0 auto;
         display: grid;
         justify-items: center;
         gap: 3px;
@@ -5043,8 +5043,8 @@ section[id]:not(#hero) {
       }
       #why .why-emblem img { display: block; width: 100%; height: 100%; object-fit: contain; }
       #why .why-photo-signature strong { font-weight: 700; line-height: 1.1; }
-      #why .why-photo-brand { font-size: clamp(.87rem, 3.8vw, 1.16rem); }
-      #why .why-photo-overline { font-size: clamp(.64rem, 2.6vw, .78rem); letter-spacing: .065em; }
+      #why .why-photo-brand { font-size: clamp(1.07rem, 5vw, 1.43rem); }
+      #why .why-photo-overline { font-size: clamp(.78rem, 3.75vw, 1rem); letter-spacing: .065em; }
       #why .why-photo-title { font-size: clamp(1.55rem, 12cqw, 3.5rem); }
       #why .why-intro {
         position: relative;
@@ -5160,7 +5160,7 @@ section[id]:not(#hero) {
 
     @media (max-width: 650px) and (max-height: 610px) {
       #why .why-photo { height: clamp(132px, 35svh, 205px); }
-      #why .why-photo-signature { inset: auto 0 calc(var(--why-arc-depth) + 8px); }
+      #why .why-photo-signature { inset: clamp(19px, 8svh, 48px) 0 auto; }
       #why .why-intro { padding-top: calc(var(--why-arc-depth) - 3px); gap: 6px; }
       #why .why-intro-details { gap: 5px; }
       #why .why-mobile-purpose button { min-height: 36px; }
